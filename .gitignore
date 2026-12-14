@@ -30,3 +30,6 @@ next-env.d.ts
 *.tsbuildinfo
 # Logotipos de Renfe copiados para la maqueta: fuera del repositorio hasta que respondan la pregunta A2
 public/marca/
+
+# Hilo de trabajo local (no se publica)
+_hilo/
