@@ -16,6 +16,7 @@ import { POST as postCerrar } from "@/app/api/averias/[id]/cerrar/route";
 import { Alta, AveriaDemo, Hora, type Resultado, type VistaCierre, type VistaClasificacion, type VistaRegistro, type VistaViajera } from "@/lib/demo/vista";
 import { Averia } from "@/lib/dominio";
 import { LONGITUD_MAXIMA } from "@/lib/modelo/clasificar";
+import { EntradaReporte, estadoReporte } from "@/lib/reglas/reporte";
 import { limitador } from "@/lib/servidor/http";
 import { VARIABLE_CLAVE_OPERADOR } from "@/lib/servidor/http";
 import { rutaSinEscalones, vistaClasificacion, vistaRegistro, vistaViajera, type VistaRuta } from "@/lib/servidor/vistas";
@@ -167,4 +168,14 @@ export async function accionRuta(entrada: z.input<typeof EntradaRuta>): Promise<
   } catch (e) {
     return { ok: false, error: `No se pudo calcular la ruta: ${(e as Error).message}` };
   }
+}
+
+// ---------- Reportar incidencia (Pulso · simulado) ----------
+
+export async function accionReportar(entrada: z.input<typeof EntradaReporte>): Promise<Resultado<{ verificada: boolean; etiqueta: string }>> {
+  const p = EntradaReporte.safeParse(entrada);
+  if (!p.success) return mal(p.error);
+  const bloqueo = await limitar(limiteResto);
+  if (bloqueo) return { ok: false, error: bloqueo };
+  return { ok: true, dato: estadoReporte(p.data.previos + 1, p.data.confirmadaIris) };
 }

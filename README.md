@@ -70,6 +70,9 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
   `localStorage`). Usuarios ficticios.
 - **Próximos trenes:** en el resultado de una ruta, los 4 siguientes de esa línea y sentido desde la hora del reloj de
   la demo, del GTFS real de Renfe, con «tren accesible» en icono y texto. Fuente: «Horario GTFS de Renfe (CC BY 4.0)».
+- **Reportar incidencia (Pulso · simulado):** en `/camino`, estación, qué falla, cuál (de `estaciones.json`) y texto
+  de 280 caracteres como máximo, validado con zod en el servidor. Queda «pendiente de confirmar» hasta 3 reportes o la
+  confirmación del personal en IRIS; nunca cambia una ruta a «accesible». Sin datos personales.
 - **SOS:** botón fijo en la cabecera de la viajera. Abre un diálogo modal (foco atrapado, Escape cierra) con «Llamar al
   112» (real), «Avisar al personal de la estación · simulado» y «Solicitar asistencia Renfe Atendo».
 

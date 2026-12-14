@@ -655,3 +655,9 @@ export function rutaSinEscalones(origen: string, destino: string, reloj: string,
     texto: sinConfirmar ? "Hay datos sin confirmar: no damos el viaje por accesible hasta confirmarlos. Si lo necesitas, pide asistencia." : "Hemos comprobado estación, ascensor y tren.",
   };
 }
+
+/** Elementos de cada estación del modelo (`estaciones.json`) para «Reportar incidencia»: ascensores, escaleras y tramos sin escalones. */
+export function elementosReporte(): Record<string, string[]> {
+  const { modelo } = datos();
+  return Object.fromEntries(modelo.estaciones.map((e) => [e.stop_id, [...e.ascensores, ...(e.escaleras ?? []), ...(e.sin_escalones ?? [])].map((c) => c.id)]));
+}
