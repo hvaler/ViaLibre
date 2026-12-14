@@ -1,0 +1,112 @@
+stop_id,estacion,lineas,crtm_grado,crtm_texto,gtfs_wheelchair_boarding,coinciden,lat,lon
+98305,Madrid-Aeropuerto T4,C-1,N,no accesible,1,NO,40.4924023,-3.5932297
+70103,Alcalá de Henares,"C-2, C-7, C-8a, C-8b",N,no accesible,2,sí,40.4890814,-3.3662457
+70107,Alcalá de Henares-Universidad,"C-2, C-8a, C-8b",N,no accesible,2,sí,40.5054303,-3.3353258
+19003,Alcobendas-San Sebastián de los Reyes,C-4,T,total,1,sí,40.5465765,-3.6351731
+35605,Alcorcón,C-5,P,parcial,1,NO,40.3502269,-3.8317018
+12002,Alpedrete,C-8b,N,no accesible,2,sí,40.6581044,-4.0349719
+35600,Aluche,C-5,N,no accesible,2,sí,40.3856677,-3.7607343
+60200,Aranjuez,C-3,N,no accesible,1,NO,40.0350257,-3.6182534
+10001,Aravaca,"C-10, C-7",P,parcial,1,NO,40.4484551,-3.7855547
+70403,Arcos de Jalón,,T,total,2,NO,41.2158540,-2.2789980
+70500,Ariza,,T,total,2,NO,41.3098000,-2.0594110
+10409,Arévalo,,T,total,2,NO,41.0471230,-4.7019880
+70002,Asamblea de Madrid-Entrevías,"C-2, C-7, C-8a, C-8b",N,no accesible,1,NO,40.3818618,-3.6680454
+70105,Azuqueca,"C-2, C-8a, C-8b",P,parcial,1,NO,40.5610770,-3.2653970
+10010,El Barrial-Centro Comercial Pozuelo,"C-10, C-7",N,no accesible,1,NO,40.4653918,-3.8076854
+17009,Universidad-Cantoblanco,C-4,T,total,1,sí,40.5438416,-3.7001551
+60109,El Casar,C-3,T,total,1,sí,40.3185223,-3.7098062
+12006,Cercedilla,"C-8b, C-9",P,parcial,1,NO,40.7376129,-4.0662985
+60105,Ciempozuelos,C-3,N,no accesible,2,sí,40.1592011,-3.6101851
+12004,Collado Mediano,C-8b,N,no accesible,2,sí,40.6928982,-4.0359271
+17005,Colmenar Viejo,C-4,T,total,1,sí,40.6452094,-3.7766142
+70108,Coslada,"C-2, C-7, C-8a, C-8b",P,parcial,1,NO,40.4232370,-3.5611109
+12023,Los Cotos,C-9,N,no accesible,1,NO,40.8223419,-3.9644961
+35603,Cuatro Vientos,C-5,P,parcial,1,NO,40.3777651,-3.7915100
+18004,Delicias,C-10,P,parcial,1,NO,40.4004375,-3.6927766
+35702,Doce de Octubre,C-5,N,no accesible,2,sí,40.3789210,-3.6986988
+35609,Embajadores,C-5,P,parcial,1,NO,40.4046484,-3.7025790
+10203,El Escorial,C-8a,P,parcial,1,NO,40.5853675,-4.1324053
+12010,El Espinar,,T,total,2,NO,40.7408520,-4.1894820
+17001,Fuencarral,C-4,T,total,1,sí,40.5015603,-3.6825042
+35002,Fuenlabrada,C-5,P,parcial,1,NO,40.2833784,-3.7994429
+98003,Fuente de la Mora,C-1,T,total,1,sí,40.4847200,-3.6630608
+10104,Galapagar-La Navata,"C-10, C-8a, C-8b",N,no accesible,2,sí,40.6003138,-3.9822590
+70111,La Garena,"C-2, C-7, C-8a, C-8b",P,parcial,1,NO,40.4805448,-3.3930055
+37002,Getafe-Centro,C-4,T,total,1,sí,40.3100045,-3.7339878
+60102,Getafe-Industrial,C-3,N,no accesible,2,sí,40.3057176,-3.7078359
+37011,Getafe-Sector 3,C-4,T,total,1,sí,40.2883893,-3.7374991
+17003,El Goloso,C-4,N,no accesible,2,sí,40.5588966,-3.7139714
+70200,Guadalajara,"C-2, C-8a, C-8b",N,no accesible,1,NO,40.6441928,-3.1822602
+10302,Guimorcondo,,T,total,2,NO,40.6490620,-4.6149870
+10300,Herradón-La Cañada,,T,total,2,NO,40.5992750,-4.4950390
+35012,Humanes,C-5,P,parcial,1,NO,40.2558101,-3.8287055
+35608,Laguna,C-5,N,no accesible,2,sí,40.3990603,-3.7442305
+35001,Leganés,C-5,P,parcial,1,NO,40.3286430,-3.7713161
+12014,Navas de Riofrío-La Losa,,T,total,2,NO,40.8566730,-4.1411030
+18000,Madrid-Atocha Cercanías,"C-10, C-2, C-3, C-4, C-5, C-7, C-8a, C-8b",T,total,1,sí,40.4066191,-3.6894391
+17000,Madrid-Chamartín-Clara Campoamor,"C-1, C-10, C-2, C-3, C-4, C-7, C-8a, C-8b",T,total,1,sí,40.4711789,-3.6829524
+35601,Maestra Justa Freire-Polidep. Aluche,C-5,N,no accesible,2,sí,40.3836379,-3.7686869
+10007,Majadahonda,"C-10, C-7",P,parcial,1,NO,40.4742885,-3.8462931
+37010,Las Margaritas,C-4,T,total,1,sí,40.3230989,-3.7272863
+10101,Las Matas,"C-10, C-8a, C-8b",P,parcial,1,NO,40.5523869,-3.8967664
+70104,Meco,"C-2, C-8a, C-8b",N,no accesible,1,NO,40.5346731,-3.2986806
+10500,Medina del Campo,,T,total,1,sí,41.3176170,-4.9099230
+97200,Mirasierra-Paco de Lucía,"C-7, C-8a, C-8b",T,total,1,sí,40.4997590,-3.7092505
+12005,Los Molinos-Guadarrama,C-8b,N,no accesible,1,NO,40.7066407,-4.0671991
+35701,MÉNDEZ ÁLVARO,"C-10, C-5",P,parcial,,NO,,
+35606,Móstoles,C-5,P,parcial,1,NO,40.3286626,-3.8636221
+35607,Móstoles-El Soto,C-5,N,no accesible,2,sí,40.3310640,-3.8824560
+10208,Navalperal,,T,total,2,NO,40.5911520,-4.4083820
+10207,Las Navas del Marqués,,T,total,2,NO,40.5892050,-4.3622590
+12001,Los Negrales,C-8b,N,no accesible,1,NO,40.6385670,-4.0218746
+18002,Madrid-Nuevos Ministerios,"C-10, C-2, C-3, C-4, C-7, C-8a, C-8b",T,total,1,sí,40.4466271,-3.6923468
+35703,Orcasitas,C-5,N,no accesible,1,NO,40.3671021,-3.7042307
+12012,Otero-Herreros,,T,total,2,NO,40.8009700,-4.2035040
+37012,Parla,C-4,T,total,1,sí,40.2410986,-3.7692699
+35011,Parque Polvoranca,C-5,P,parcial,1,NO,40.3125738,-3.7834937
+10100,Pinar de las Rozas,"C-10, C-8a, C-8b",N,no accesible,2,sí,40.5222672,-3.8822477
+60103,Pinto,C-3,N,no accesible,1,NO,40.2428555,-3.7035303
+18005,Pirámides,C-10,P,parcial,1,NO,40.4025341,-3.7113623
+97100,Pitis,"C-7, C-8a, C-8b",P,parcial,1,NO,40.4954173,-3.7261603
+70003,El Pozo,"C-2, C-7, C-8a, C-8b",N,no accesible,1,NO,40.3760377,-3.6561407
+10002,Pozuelo,"C-10, C-7",N,no accesible,1,NO,40.4474569,-3.8002779
+10000,Madrid-Príncipe Pío,"C-10, C-7",N,no accesible,1,NO,40.4214895,-3.7189689
+35704,Puente Alcocer,C-5,N,no accesible,2,sí,40.3504482,-3.7051154
+12020,Puerto de Navacerrada,C-9,N,no accesible,1,NO,40.7844678,-4.0047744
+97201,Madrid-Ramón y Cajal,"C-7, C-8a, C-8b",N,no accesible,2,sí,40.4881473,-3.6948037
+18001,Madrid-Recoletos,"C-10, C-2, C-7, C-8a, C-8b",N,no accesible,1,NO,40.4233731,-3.6909310
+35610,Las Retamas,C-5,P,parcial,1,NO,40.3421153,-3.8424636
+10205,Robledo de Chavela,C-8a,T,total,1,sí,40.5208244,-4.2467592
+10005,Las Rozas,"C-10, C-7",N,no accesible,2,sí,40.4942887,-3.8681747
+60107,San Cristóbal de los Ángeles,C-3,T,total,2,NO,40.3424144,-3.6839795
+60101,San Cristóbal Industrial,C-3,P,parcial,1,NO,40.3318587,-3.6989600
+70101,San Fernando de Henares,"C-2, C-7, C-8a, C-8b",N,no accesible,2,sí,40.4427805,-3.5339866
+35604,San José de Valderas,C-5,N,no accesible,1,NO,40.3566130,-3.8155730
+10201,San Yago,C-8a,N,no accesible,1,NO,40.6178953,-4.0310749
+70109,Santa Eugenia,"C-2, C-7, C-8a, C-8b",N,no accesible,1,NO,40.3869545,-3.6089855
+10206,Santa María de la Alameda-Peguerinos,C-8a,T,total,1,sí,40.5690010,-4.2691255
+12100,Segovia,,T,total,2,NO,40.9340300,-4.1136500
+35010,La Serna-Fuenlabrada,C-5,P,parcial,2,NO,40.2968173,-3.7926235
+70302,Sigüenza,,T,total,2,NO,41.0714170,-2.6464070
+18101,Sol,"C-3, C-4",T,total,1,sí,40.4168665,-3.7028765
+70112,Soto del Henares,"C-2, C-7, C-8a, C-8b",T,total,1,sí,40.4639640,-3.4414076
+92102,TOLEDO,,T,total,,NO,,
+70102,Torrejón de Ardoz,"C-2, C-7, C-8a, C-8b",N,no accesible,1,NO,40.4547895,-3.4797300
+10103,Torrelodones,"C-10, C-8a, C-8b",P,parcial,1,NO,40.5745540,-3.9566013
+17004,Tres Cantos,C-4,P,parcial,1,NO,40.5987417,-3.7155585
+19001,Universidad Pontificia de Comillas,C-4,T,total,1,sí,40.5539697,-3.6836997
+98304,Valdebebas,C-1,T,total,1,sí,40.4821016,-3.6162874
+19002,Valdelasfuentes,C-4,T,total,1,sí,40.5474339,-3.6543237
+60104,Valdemoro,C-3,T,total,1,sí,40.1960779,-3.6649372
+10600,Valladolid-Campo Grande,,T,total,1,sí,41.6421670,-4.7269860
+70005,Vallecas,"C-2, C-7, C-8a, C-8b",P,parcial,2,NO,40.3823640,-3.6230420
+70100,Vicálvaro,"C-2, C-7, C-8a, C-8b",N,no accesible,1,NO,40.4012524,-3.5958970
+10200,Villalba de Guadarrama,"C-10, C-8a, C-8b",P,parcial,1,NO,40.6264893,-4.0080301
+37001,Madrid-Villaverde Alto,"C-4, C-5",T,total,1,sí,40.3415895,-3.7123508
+60100,Madrid-Villaverde Bajo,"C-3, C-4",T,total,1,sí,40.3526762,-3.6838977
+10204,Zarzalejo,C-8a,T,total,1,sí,40.5389272,-4.1580662
+35009,Zarzaquemada,C-5,P,parcial,1,NO,40.3408526,-3.7482632
+10202,Las Zorreras-Navalquejigo,C-8a,N,no accesible,1,NO,40.6093116,-4.0463626
+35602,Las Águilas,C-5,N,no accesible,2,sí,40.3810220,-3.7801636
+10400,Ávila,,T,total,1,sí,40.6572550,-4.6833120

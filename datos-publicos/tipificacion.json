@@ -1,0 +1,14 @@
+{
+  "muestra": 200,
+  "semilla": 20261214,
+  "reglas": {
+    "acierto_subcategoria_pct": 93.5,
+    "n_con_codigo_ASCEN_ESCM_en_CI": 89,
+    "acierto_codigo_pct": 84.3,
+    "codigo_propuesto_pct": 84.3
+  },
+  "claude": {
+    "ejecutado": false,
+    "motivo": "Sin autorización de la organización (VL_IA_AUTORIZADA≠1)"
+  }
+}

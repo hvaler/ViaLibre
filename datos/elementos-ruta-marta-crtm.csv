@@ -1,0 +1,46 @@
+stop_id,estacion,elemento,denominacion,nivel,observaciones,acceso_pmr_codigo
+35001,Leganés,acceso,Acceso Renfe Leganés,0,Correspondencia Metro,N
+35001,Leganés,acceso,Acceso Renfe Leganés,0,,N
+35001,Leganés,anden,Sentido FUENLABRADA-HUMANES,0,Via 2,A
+35001,Leganés,anden,Sentido VILLAVERDE ALTO,0,Via 2,A
+35001,Leganés,anden,LEGANES,0,,N
+35001,Leganés,vestibulo,Leganés,0,,N
+18003,Méndez Álvaro,acceso,Acceso Renfe Méndez Álvaro,-1,Acceso Estación Sur de Autobuses,N
+18003,Méndez Álvaro,acceso,Acceso Renfe Méndez Álvaro,-1,,N
+18003,Méndez Álvaro,acceso,Acceso Renfe Méndez Álvaro,-1,Correspondencia con Metro,N
+18003,Méndez Álvaro,acceso,Acceso Renfe Mendez Alvaro,0,,N
+18003,Méndez Álvaro,acceso,Acceso Renfe Méndez Álvaro,0,,N
+18003,Méndez Álvaro,anden,Sentido PRINCIPE PIO,-2,Via 2,A
+18003,Méndez Álvaro,anden,Sentido ATOCHA,0,Via 2,A
+18003,Méndez Álvaro,anden,Sentido PRINCIPE PIO,0,Via 1,A
+18003,Méndez Álvaro,anden,MENDEZ ALVARO,0,Via 1: Principe Pio-Atocha,S
+18003,Méndez Álvaro,vestibulo,Méndez Álvaro,-1,,N
+18003,Méndez Álvaro,vestibulo,Mendez Alvaro,0,,N
+18000,Atocha,acceso,Acceso Renfe Atocha,-1,Cupula,A
+18000,Atocha,acceso,Subacceso Renfe Atocha - Metro Atocha,-1,Correspondencia con Metro,A
+18000,Atocha,acceso,Alfonso XII,0,Acceso de Metro,A
+18000,Atocha,acceso,Paseo Infanta Isabel,0,Acceso de Metro,A
+18000,Atocha,anden,Sentido RECOLETOS-CHAMARTIN-VILLALBA-EL ESCORIAL/CERCEDILLA,-3,Via 2,A
+18000,Atocha,anden,Sentido RECOLETOS-CHAMARTIN-PITIS,-3,Via 1,A
+18000,Atocha,anden,Sentido ALCALA DE HENARES-GUADALAJARA,-3,Vía 3,A
+18000,Atocha,anden,Larga y media distancia,-3,Vía 5,A
+18000,Atocha,anden,Sentido MÓSTOLES-EL SOTO,-3,Vía 8,A
+18000,Atocha,anden,Sentido FUENLABRADA/HUMANES,-3,Vía 9,A
+18000,Atocha,anden,Sin servicio,-3,Vía 10,A
+18000,Atocha,anden,Sentido PRINCIPE PÍO-LAS ROZAS-VILLALBA,-3,Vía 4,A
+18000,Atocha,anden,Sentido CHAMARTIN-COLMENAR VIEJO/ALCOBENDAS-S.S.REYES,-3,Vía 6,A
+18000,Atocha,anden,Sentido VILLAVERDE-PARLA/ARANJUEZ,-3,Vía 7,A
+18000,Atocha,vestibulo,Atocha,-1,,A
+18000,Atocha,vestibulo,Metro,-1,Correspondencia con Metro,A
+18101,Sol,acceso,RENFE Sol,0,,N
+18101,Sol,anden,Sentido CHAMARTIN-COLMENAR VIEJO/ALCOBENDAS-SSREYES,-2,Vía 1,A
+18101,Sol,anden,Sentido ATOCHA-PARLA,-2,Vía 2,A
+18101,Sol,vestibulo,RENFE Puerta del Sol,0,,N
+18002,Nuevos Ministerios,acceso,Nuevos Ministerios,0,,N
+18002,Nuevos Ministerios,anden,Sentido RECOLETOS-ATOCHA,-2,Via 4,A
+18002,Nuevos Ministerios,anden,Sentido RECOLETOS-ATOCHA,-2,Via 2,A
+18002,Nuevos Ministerios,anden,Sentido CHAMARTIN,-2,Via 1,A
+18002,Nuevos Ministerios,anden,Sentido CHAMARTIN,-2,Via 3,A
+18002,Nuevos Ministerios,anden,Sentido ATOCHA-PARLA,-3,Via 8,A
+18002,Nuevos Ministerios,anden,Sentido CHAMARTIN,-3,Via 6,A
+18002,Nuevos Ministerios,vestibulo,Nuevos Ministerios,0,,A

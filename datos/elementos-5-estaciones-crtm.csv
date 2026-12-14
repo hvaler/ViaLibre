@@ -1,0 +1,39 @@
+stop_id,estacion,elemento,denominacion,nivel,observaciones,acceso_pmr_codigo
+18000,Atocha,acceso,Acceso Renfe Atocha,-1,Cupula,A
+18000,Atocha,acceso,Alfonso XII,0,Acceso de Metro,A
+18000,Atocha,acceso,Subacceso Renfe Atocha - Metro Atocha,-1,Correspondencia con Metro,A
+18000,Atocha,acceso,Paseo Infanta Isabel,0,Acceso de Metro,A
+97100,Pitis,acceso,Pitis,0,,A
+18002,Nuevos Ministerios,acceso,Nuevos Ministerios,0,,N
+18101,Sol,acceso,RENFE Sol,0,,N
+97200,Mirasierra-Paco de Lucía,acceso,Costa Brava,0,,S
+97200,Mirasierra-Paco de Lucía,acceso,Monasterio de El Paular,0,,S
+18000,Atocha,vestíbulo,Atocha,-1,,A
+18002,Nuevos Ministerios,vestíbulo,Nuevos Ministerios,0,,A
+97100,Pitis,vestíbulo,Pitis,-1,,A
+18000,Atocha,vestíbulo,Metro,-1,Correspondencia con Metro,A
+18101,Sol,vestíbulo,RENFE Puerta del Sol,0,,N
+97200,Mirasierra-Paco de Lucía,vestíbulo,Mirasierra-Paco de Lucia,0,,A
+18000,Atocha,andén,Sentido RECOLETOS-CHAMARTIN-VILLALBA-EL ESCORIAL/CERCEDILLA,-3,Via 2,A
+18000,Atocha,andén,Sentido RECOLETOS-CHAMARTIN-PITIS,-3,Via 1,A
+18002,Nuevos Ministerios,andén,Sentido ATOCHA-PARLA,-3,Via 8,A
+18002,Nuevos Ministerios,andén,Sentido CHAMARTIN,-3,Via 6,A
+97100,Pitis,andén,Sentido EL ESCORIAL,0,Vía 1,A
+97100,Pitis,andén,Sentido ATOCHA-CHAMARTIN,0,Vía 2,A
+97100,Pitis,andén,Pitis,0,Vía 3,A
+18002,Nuevos Ministerios,andén,Sentido RECOLETOS-ATOCHA,-2,Via 4,A
+18002,Nuevos Ministerios,andén,Sentido RECOLETOS-ATOCHA,-2,Via 2,A
+18002,Nuevos Ministerios,andén,Sentido CHAMARTIN,-2,Via 1,A
+18101,Sol,andén,Sentido CHAMARTIN-COLMENAR VIEJO/ALCOBENDAS-SSREYES,-2,Vía 1,A
+18101,Sol,andén,Sentido ATOCHA-PARLA,-2,Vía 2,A
+18000,Atocha,andén,Sentido ALCALA DE HENARES-GUADALAJARA,-3,Vía 3,A
+18000,Atocha,andén,Larga y media distancia,-3,Vía 5,A
+18000,Atocha,andén,Sentido MÓSTOLES-EL SOTO,-3,Vía 8,A
+18000,Atocha,andén,Sentido FUENLABRADA/HUMANES,-3,Vía 9,A
+18000,Atocha,andén,Sin servicio,-3,Vía 10,A
+18000,Atocha,andén,Sentido PRINCIPE PÍO-LAS ROZAS-VILLALBA,-3,Vía 4,A
+18000,Atocha,andén,Sentido CHAMARTIN-COLMENAR VIEJO/ALCOBENDAS-S.S.REYES,-3,Vía 6,A
+18000,Atocha,andén,Sentido VILLAVERDE-PARLA/ARANJUEZ,-3,Vía 7,A
+18002,Nuevos Ministerios,andén,Sentido CHAMARTIN,-2,Via 3,A
+97200,Mirasierra-Paco de Lucía,andén,Sentido EL ESCORIAL,+1,Vía 1,A
+97200,Mirasierra-Paco de Lucía,andén,Sentido ATOCHA-CHAMARTIN,+1,Vía 2,A

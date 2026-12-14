@@ -1,0 +1,112 @@
+stop_id,nombre_crtm,nombre_gtfs,lineas,grado_crtm,wheelchair_boarding_gtfs,estado
+60101,SAN CRISTÓBAL INDUSTRIAL,San Cristóbal Industrial,C-3,P,1,parcial (CRTM) · accesible (GTFS)
+60107,SAN CRISTÓBAL DE LOS ANGELES,San Cristóbal de los Ángeles,C-3,T,2,no coinciden
+19002,VALDELASFUENTES,Valdelasfuentes,C-4,T,1,coinciden
+19001,UNIVERSIDAD P. COMILLAS,Universidad Pontificia de Comillas,C-4,T,1,coinciden
+17009,CANTOBLANCO UNIVERSIDAD,Universidad-Cantoblanco,C-4,T,1,coinciden
+17001,FUENCARRAL,Fuencarral,C-4,T,1,coinciden
+35009,ZARZAQUEMADA,Zarzaquemada,C-5,P,1,parcial (CRTM) · accesible (GTFS)
+18001,RECOLETOS,Madrid-Recoletos,"C-10, C-2, C-7, C-8a, C-8b",N,1,no coinciden
+35702,DOCE DE OCTUBRE,Doce de Octubre,C-5,N,2,coinciden
+10103,TORRELODONES,Torrelodones,"C-10, C-8a, C-8b",P,1,parcial (CRTM) · accesible (GTFS)
+70107,ALCALÁ DE HENARES UNIVERSIDAD,Alcalá de Henares-Universidad,"C-2, C-8a, C-8b",N,2,coinciden
+12020,PUERTO NAVACERRADA,Puerto de Navacerrada,C-9,N,1,no coinciden
+70105,AZUQUECA,Azuqueca,"C-2, C-8a, C-8b",P,1,parcial (CRTM) · accesible (GTFS)
+70104,MECO,Meco,"C-2, C-8a, C-8b",N,1,no coinciden
+10007,MAJADAHONDA,Majadahonda,"C-10, C-7",P,1,parcial (CRTM) · accesible (GTFS)
+10010,"BARRIAL-C.COM.POZUELO, EL",El Barrial-Centro Comercial Pozuelo,"C-10, C-7",N,1,no coinciden
+10101,"MATAS, LAS",Las Matas,"C-10, C-8a, C-8b",P,1,parcial (CRTM) · accesible (GTFS)
+10100,PINAR DE LAS ROZAS,Pinar de las Rozas,"C-10, C-8a, C-8b",N,2,coinciden
+10005,"ROZAS, LAS",Las Rozas,"C-10, C-7",N,2,coinciden
+70111,"GARENA, LA",La Garena,"C-2, C-7, C-8a, C-8b",P,1,parcial (CRTM) · accesible (GTFS)
+70101,SAN FERNANDO,San Fernando de Henares,"C-2, C-7, C-8a, C-8b",N,2,coinciden
+35604,SAN JOSÉ DE VALDERAS,San José de Valderas,C-5,N,1,no coinciden
+35704,PUENTE ALCOCER,Puente Alcocer,C-5,N,2,coinciden
+70003,"POZO, EL",El Pozo,"C-2, C-7, C-8a, C-8b",N,1,no coinciden
+70005,VALLECAS,Vallecas,"C-2, C-7, C-8a, C-8b",P,2,parcial (CRTM) · no accesible (GTFS)
+18002,NUEVOS MINISTERIOS,Madrid-Nuevos Ministerios,"C-10, C-2, C-3, C-4, C-7, C-8a, C-8b",T,1,coinciden
+37001,VILLAVERDE ALTO,Madrid-Villaverde Alto,"C-4, C-5",T,1,coinciden
+18000,MADRID ATOCHA CERCANÍAS,Madrid-Atocha Cercanías,"C-10, C-2, C-3, C-4, C-5, C-7, C-8a, C-8b",T,1,coinciden
+12014,"LOSA-NAVAS DE RIOFRIO, LA",Navas de Riofrío-La Losa,,T,2,no coinciden
+10208,NAVALPERAL,Navalperal,,T,2,no coinciden
+12006,CERCEDILLA,Cercedilla,"C-8b, C-9",P,1,parcial (CRTM) · accesible (GTFS)
+35703,ORCASITAS,Orcasitas,C-5,N,1,no coinciden
+35012,HUMANES,Humanes,C-5,P,1,parcial (CRTM) · accesible (GTFS)
+12010,"ESPINAR, EL",El Espinar,,T,2,no coinciden
+35010,"SERNA, LA",La Serna-Fuenlabrada,C-5,P,2,parcial (CRTM) · no accesible (GTFS)
+37011,GETAFE SECTOR 3,Getafe-Sector 3,C-4,T,1,coinciden
+37010,"MARGARITAS-UNIVERSIDAD, LAS",Las Margaritas,C-4,T,1,coinciden
+60100,VILLAVERDE BAJO,Madrid-Villaverde Bajo,"C-3, C-4",T,1,coinciden
+10200,VILLALBA DE GUADARRAMA,Villalba de Guadarrama,"C-10, C-8a, C-8b",P,1,parcial (CRTM) · accesible (GTFS)
+10400,ÁVILA,Ávila,,T,1,coinciden
+70403,ARCOS DE JALÓN,Arcos de Jalón,,T,2,no coinciden
+12023,COTOS,Los Cotos,C-9,N,1,no coinciden
+12100,SEGOVIA,Segovia,,T,2,no coinciden
+70302,SIGÜENZA,Sigüenza,,T,2,no coinciden
+92102,TOLEDO,,,T,,sin dato en el GTFS
+98305,AEROPUERTO T4,Madrid-Aeropuerto T4,C-1,N,1,no coinciden
+10500,MEDINA DEL CAMPO,Medina del Campo,,T,1,coinciden
+10207,"NAVAS DEL MARQUÉS, LAS",Las Navas del Marqués,,T,2,no coinciden
+10409,ARÉVALO,Arévalo,,T,2,no coinciden
+10002,POZUELO,Pozuelo,"C-10, C-7",N,1,no coinciden
+70200,GUADALAJARA,Guadalajara,"C-2, C-8a, C-8b",N,1,no coinciden
+17005,COLMENAR VIEJO,Colmenar Viejo,C-4,T,1,coinciden
+17004,TRES CANTOS,Tres Cantos,C-4,P,1,parcial (CRTM) · accesible (GTFS)
+17003,"GOLOSO, EL",El Goloso,C-4,N,2,coinciden
+97201,RAMÓN Y CAJAL,Madrid-Ramón y Cajal,"C-7, C-8a, C-8b",N,2,coinciden
+10206,SANTA MARÍA DE LA ALAMEDA,Santa María de la Alameda-Peguerinos,C-8a,T,1,coinciden
+10205,ROBLEDO DE CHAVELA,Robledo de Chavela,C-8a,T,1,coinciden
+10202,"ZORRERAS, LAS",Las Zorreras-Navalquejigo,C-8a,N,1,no coinciden
+10201,SAN YAGO,San Yago,C-8a,N,1,no coinciden
+70002,ASAMBLEA DE MADRID-ENTREVÍAS,Asamblea de Madrid-Entrevías,"C-2, C-7, C-8a, C-8b",N,1,no coinciden
+70109,SANTA EUGENIA,Santa Eugenia,"C-2, C-7, C-8a, C-8b",N,1,no coinciden
+70103,ALCALÁ DE HENARES,Alcalá de Henares,"C-2, C-7, C-8a, C-8b",N,2,coinciden
+70102,TORREJÓN DE ARDOZ,Torrejón de Ardoz,"C-2, C-7, C-8a, C-8b",N,1,no coinciden
+35600,ALUCHE,Aluche,C-5,N,2,coinciden
+35609,EMBAJADORES,Embajadores,C-5,P,1,parcial (CRTM) · accesible (GTFS)
+37012,PARLA,Parla,C-4,T,1,coinciden
+10000,PRÍNCIPE PÍO,Madrid-Príncipe Pío,"C-10, C-7",N,1,no coinciden
+35701,MÉNDEZ ÁLVARO,,"C-10, C-5",P,,sin dato en el GTFS
+98003,FUENTE DE LA MORA,Fuente de la Mora,C-1,T,1,coinciden
+70500,ARIZA,Ariza,,T,2,no coinciden
+35610,"RETAMAS, LAS",Las Retamas,C-5,P,1,parcial (CRTM) · accesible (GTFS)
+10204,ZARZALEJO,Zarzalejo,C-8a,T,1,coinciden
+12004,COLLADO MEDIANO,Collado Mediano,C-8b,N,2,coinciden
+12005,"MOLINOS, LOS",Los Molinos-Guadarrama,C-8b,N,1,no coinciden
+12002,ALPEDRETE,Alpedrete,C-8b,N,2,coinciden
+12001,"NEGRALES, LOS",Los Negrales,C-8b,N,1,no coinciden
+10104,GALAPAGAR-LA NAVATA,Galapagar-La Navata,"C-10, C-8a, C-8b",N,2,coinciden
+10302,GUIMORCONDO,Guimorcondo,,T,2,no coinciden
+35601,MAESTRA JUSTA FREIRE-POLIDEPORTIVO ALUCHE,Maestra Justa Freire-Polidep. Aluche,C-5,N,2,coinciden
+10203,"ESCORIAL, EL",El Escorial,C-8a,P,1,parcial (CRTM) · accesible (GTFS)
+35011,PARQUE POLVORANCA,Parque Polvoranca,C-5,P,1,parcial (CRTM) · accesible (GTFS)
+35607,MÓSTOLES EL SOTO,Móstoles-El Soto,C-5,N,2,coinciden
+18101,SOL,Sol,"C-3, C-4",T,1,coinciden
+60109,"CASAR, EL",El Casar,C-3,T,1,coinciden
+37002,GETAFE CENTRO,Getafe-Centro,C-4,T,1,coinciden
+10300,HERRADÓN-LA CAÑADA,Herradón-La Cañada,,T,2,no coinciden
+17000,MADRID CHAMARTÍN-CLARA CAMPOAMOR,Madrid-Chamartín-Clara Campoamor,"C-1, C-10, C-2, C-3, C-4, C-7, C-8a, C-8b",T,1,coinciden
+70100,VICÁLVARO,Vicálvaro,"C-2, C-7, C-8a, C-8b",N,1,no coinciden
+12012,OTERO-HERREROS,Otero-Herreros,,T,2,no coinciden
+35603,CUATRO VIENTOS,Cuatro Vientos,C-5,P,1,parcial (CRTM) · accesible (GTFS)
+18004,DELICIAS,Delicias,C-10,P,1,parcial (CRTM) · accesible (GTFS)
+18005,PIRÁMIDES,Pirámides,C-10,P,1,parcial (CRTM) · accesible (GTFS)
+60200,ARANJUEZ,Aranjuez,C-3,N,1,no coinciden
+60105,CIEMPOZUELOS,Ciempozuelos,C-3,N,2,coinciden
+60104,VALDEMORO,Valdemoro,C-3,T,1,coinciden
+60103,PINTO,Pinto,C-3,N,1,no coinciden
+60102,GETAFE INDUSTRIAL,Getafe-Industrial,C-3,N,2,coinciden
+35608,LAGUNA,Laguna,C-5,N,2,coinciden
+97100,PITIS,Pitis,"C-7, C-8a, C-8b",P,1,parcial (CRTM) · accesible (GTFS)
+70108,COSLADA,Coslada,"C-2, C-7, C-8a, C-8b",P,1,parcial (CRTM) · accesible (GTFS)
+35001,LEGANES,Leganés,C-5,P,1,parcial (CRTM) · accesible (GTFS)
+35605,ALCORCÓN,Alcorcón,C-5,P,1,parcial (CRTM) · accesible (GTFS)
+35606,MÓSTOLES,Móstoles,C-5,P,1,parcial (CRTM) · accesible (GTFS)
+35602,"ÁGUILAS, LAS",Las Águilas,C-5,N,2,coinciden
+19003,ALCOBENDAS-S.S. DE LOS REYES,Alcobendas-San Sebastián de los Reyes,C-4,T,1,coinciden
+35002,FUENLABRADA,Fuenlabrada,C-5,P,1,parcial (CRTM) · accesible (GTFS)
+10001,ARAVACA,Aravaca,"C-10, C-7",P,1,parcial (CRTM) · accesible (GTFS)
+10600,VALLADOLID,Valladolid-Campo Grande,,T,1,coinciden
+70112,SOTO DEL HENARES,Soto del Henares,"C-2, C-7, C-8a, C-8b",T,1,coinciden
+98304,VALDEBEBAS,Valdebebas,C-1,T,1,coinciden
+97200,MIRASIERRA-PACO DE LUCÍA,Mirasierra-Paco de Lucía,"C-7, C-8a, C-8b",T,1,coinciden

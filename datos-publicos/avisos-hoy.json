@@ -1,0 +1,288 @@
+{
+  "fecha_feed": "2026-12-14T10:45:45",
+  "origen": "en directo",
+  "avisos_totales": 71,
+  "avisos_ascensores_escaleras": 33,
+  "con_estacion": 23,
+  "sin_estacion": 10,
+  "madrid": 6,
+  "dicen_via_o_anden": 27,
+  "dicen_sentido": 13,
+  "formatos_distintos": 8,
+  "formatos": {
+    "Bilingüe euskera // castellano": 10,
+    "«Ascensor de la estación X, sentido Y de vía N»": 8,
+    "«Ascensor de la estación X, con acceso a vía N, sentido Y»": 5,
+    "«Actualmente, por motivos técnicos, el ascensor …»": 4,
+    "«Renfe Cercanías Málaga informa que …»": 3,
+    "«ASCENSOR N CON ACCESO A …» (mayúsculas)": 1,
+    "«Ascensor vía N de la estación X»": 1,
+    "otro: ascensor de la estacion de alfafar- bene": 1
+  },
+  "avisos": [
+    {
+      "id": "AVISO_532417",
+      "estación": "Madrid-Villaverde Bajo",
+      "madrid": true,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "ASCENSOR 6 CON ACCESO A PASARELA - GRAN VIA SE ENCUENTRA FUERA DE SERVICIO."
+    },
+    {
+      "id": "INFO_530712",
+      "estación": "Zarzaquemada",
+      "madrid": true,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación Zarzaquemada, con acceso a vía 1, sentido Móstoles-El Soto. Se encuentra fuera de servicio."
+    },
+    {
+      "id": "INFO_530711",
+      "estación": "Zarzaquemada",
+      "madrid": true,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación Zarzaquemada, con acceso a vía 2, sentido Humanes. Se encuentra fuera de servicio."
+    },
+    {
+      "id": "INFO_529730",
+      "estación": "Majadahonda",
+      "madrid": true,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación de Majadahonda, con acceso a vía 1, sentido Príncipe Pío-Chamartín, se encuentra fuera de servicio"
+    },
+    {
+      "id": "INFO_529714",
+      "estación": "Madrid-Nuevos Ministerios",
+      "madrid": true,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación de Nuevos Ministerios, con acceso a vía 6, sentido Colmenar y Alcobendas-San Sebastián de los Reyes, se encuentra fuera de servicio"
+    },
+    {
+      "id": "INFO_519283",
+      "estación": "Madrid-Nuevos Ministerios",
+      "madrid": true,
+      "dice_via": false,
+      "dice_sentido": false,
+      "texto": "Ascensor de la estación de Nuevos Ministerios, con acceso desde Calle de Raimundo Fernández Villaverde a vestíbulo de Cercanías y Metro, se encuentra fuera de servicio."
+    },
+    {
+      "id": "AVISO_532403",
+      "estación": "Bellavista",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "Actualmente, por motivos técnicos, el ascensor de la vía 2 de la estación de Bellavista se encuentra fuera de servicio. Si tiene Movilidad Reducida y origen o destino en esta estación, contacte a través de los puntos de información en estaciones, máquinas auto venta o en el 954 485 672. Disculpe las molestias."
+    },
+    {
+      "id": "INFO_528805",
+      "estación": "San Jerónimo",
+      "madrid": false,
+      "dice_via": false,
+      "dice_sentido": false,
+      "texto": "Actualmente, por motivos técnicos, el ascensor del vestíbulo de la estación de San Jeronimo se encuentra fuera de servicio. Si tiene Movilidad Reducida y origen o destino en esta estación, contacte a través de los puntos de información en estaciones, máquinas auto venta o en el 954 485 672. Disculpe las molestias"
+    },
+    {
+      "id": "INFO_526478",
+      "estación": "San Jerónimo",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "Actualmente, por motivos técnicos, el ascensor del anden de la estación de San Jeronimo se encuentra fuera de servicio. Si tiene Movilidad Reducida y origen o destino en esta estación, contacte a través de los puntos de información en estaciones, máquinas auto venta o en el 954 485 672. Disculpe las molestias"
+    },
+    {
+      "id": "INFO_525925",
+      "estación": "Bellavista",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "Actualmente, por motivos técnicos, el ascensor de la vía 1 de la estación de Bellavista se encuentra fuera de servicio. Si tiene Movilidad Reducida y origen o destino en esta estación, contacte a través de los puntos de información en estaciones, máquinas auto venta o en el 954 485 672. Disculpe las molestias."
+    },
+    {
+      "id": "INFO_528710",
+      "estación": "Cádiz-Estadio",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor vía 1 de la estación de Estadio se encuentra fuera de servicio. Estación inaccesible para personas con movilidad reducida en trayectos con dirección Jerez y Chiclana. Para más información contacten con el tl. 856 170 290. Disculpen las molestias"
+    },
+    {
+      "id": "AVISO_532323",
+      "estación": "(sin estación)",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "Renfe Cercanías Málaga informa que el andén 1 de la estación de la Colina no es accesible temporalmente para PMR por avería de ascensor. Rogamos disculpen las molestias."
+    },
+    {
+      "id": "AVISO_528454",
+      "estación": "(sin estación)",
+      "madrid": false,
+      "dice_via": false,
+      "dice_sentido": false,
+      "texto": "Renfe Cercanías Málaga informa que la estación Los Boliches no es accesible temporalmente para PMR por avería de ascensor. Rogamos disculpen las molestias."
+    },
+    {
+      "id": "AVISO_528396",
+      "estación": "(sin estación)",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "Renfe Cercanías Málaga informa que el andén 1 de la estación de Guadalhorce no es accesible temporalmente para PMR por avería de ascensor. Rogamos disculpen las molestias."
+    },
+    {
+      "id": "AVISO_531786",
+      "estación": "Gandia",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación de Sueca, sentido València de vía 2, se encuentra fuera de servicio. Disculpen las molestias."
+    },
+    {
+      "id": "AVISO_531530",
+      "estación": "Alfafar-Benetússer",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación de Alfafar- Benetússer, sentido Gandia y Xàtiva de vía 1, se encuentra fuera de servicio. Disculpen las molestias."
+    },
+    {
+      "id": "AVISO_530963",
+      "estación": "València-La Font de Sant Lluís",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación de València La Font de Sant Lluís, sentido Castelló de vía 2, se encuentra fuera de servicio. Disculpen las molestias."
+    },
+    {
+      "id": "AVISO_530422",
+      "estación": "Albuixech",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación de Albuixech, sentido Castelló de vía 2, se encuentra fuera de servicio. Disculpen las molestias."
+    },
+    {
+      "id": "AVISO_530030",
+      "estación": "Carcaixent",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación de Carcaixent, sentido Xàtiva de vía 1, se encuentra fuera de servicio. Disculpen las molestias."
+    },
+    {
+      "id": "AVISO_529624",
+      "estación": "Xàtiva",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación de Xàtiva, sentido L'Alcúdia de vía 1, se encuentra fuera de servicio. Disculpen las molestias."
+    },
+    {
+      "id": "AVISO_523139",
+      "estación": "Cullera",
+      "madrid": false,
+      "dice_via": false,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación de Cullera, sentido Gandia de vías 1-3, se encuentra fuera de servicio. Disculpen las molestias."
+    },
+    {
+      "id": "AVISO_519596",
+      "estación": "Sueca",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "Ascensor de la estación de Sueca , sentido Gandia de vía 1, se encuentra fuera de servicio. Disculpen las molestias."
+    },
+    {
+      "id": "AVISO_505428",
+      "estación": "Alfafar-Benetússer",
+      "madrid": false,
+      "dice_via": false,
+      "dice_sentido": false,
+      "texto": "Ascensor de la estación de Alfafar- Benetusser paso urbano, acceso a paso inferior, se encuentra fuera de servicio. Disculpen las molestias."
+    },
+    {
+      "id": "AVISO_523425",
+      "estación": "San Mamés",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "SAN MAMES. Torres Quevedo irtenbidea: 2 trenbideko eskailera mekanikoak zerbitzuz kanpo daude. // Salida Torres Quevedo: escaleras mecánicas de vía 2 se encuentran fuera de servicio."
+    },
+    {
+      "id": "INFO_529011",
+      "estación": "(sin estación)",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "UGAO MIRABALLES. 2. trenbideko igogailua zerbitzuz kanpo dago. // UGAO MIRABALLES. Ascensor de vía 2 se encuentra fuera de servicio."
+    },
+    {
+      "id": "INFO_528103",
+      "estación": "(sin estación)",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "ABAROA-SAN MIGUEL. 2. trenbideko igogailua zerbitzuz kanpo daude. // ABAROA-SAN MIGUEL. Ascensor de vía 2 se encuentra fuera de servicio."
+    },
+    {
+      "id": "INFO_528083",
+      "estación": "(sin estación)",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "ZORROTZA. 2. trenbideko igogailua zerbitzuz kanpo dago. // ZORROZA. Ascensor de vía 2 se encuentra fuera de servicio."
+    },
+    {
+      "id": "INFO_524436",
+      "estación": "(sin estación)",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "LA PEÑA. 1. trenbideko eskailera mekanikoak zerbitzuz kanpo daude. //  LA PEÑA. Escalera mecánica de acceso a anden 1 fuera de servicio"
+    },
+    {
+      "id": "AVISO_529731",
+      "estación": "Ordizia",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "ORDIZIA. 1. trenbideko igogailua zerbitzuz kanpo dago. // ORDIZIA. Ascensor de vía 1 se encuentra fuera de servicio."
+    },
+    {
+      "id": "AVISO_528649",
+      "estación": "San Sebastián-Donostia",
+      "madrid": false,
+      "dice_via": false,
+      "dice_sentido": false,
+      "texto": "Donostia. trenbideko igogailua zerbitzuz kanpo daude. //    Donosti. Ascensor se encuentra fuera de servicio."
+    },
+    {
+      "id": "INFO_532386",
+      "estación": "(sin estación)",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "ZUMARRAGA. 2. trenbideko igogailua zerbitzuz kanpo dago. // ZUMARRAGA. Ascensor de vía 2 se encuentra fuera de servicio."
+    },
+    {
+      "id": "INFO_527977",
+      "estación": "(sin estación)",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "ZUMARRAGA. 2. trenbideko igogailua zerbitzuz kanpo daude. //  ZUMARRAGA. Ascensor de vía 2 se encuentra fuera de servicio."
+    },
+    {
+      "id": "INFO_523929",
+      "estación": "(sin estación)",
+      "madrid": false,
+      "dice_via": true,
+      "dice_sentido": false,
+      "texto": "LOIOLA. 1. eta 2. trenbideko igogailuak zerbitzuz kanpo daude. // LOIOLA. Ascensores de vía 1 y 2 se encuentran fuera de servicio."
+    }
+  ]
+}

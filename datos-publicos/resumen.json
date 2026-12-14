@@ -1,0 +1,122 @@
+{
+  "generado": "2026-12-14T10:46:04",
+  "fuentes": {
+    "incidencias": "Excel de incidencias de Cercanías, noviembre de 2026 (facilitado por Renfe al equipo; no se publica)",
+    "inventario": "Inventario de ascensores de Renfe (PDF facilitado al equipo; no se publica)",
+    "gtfs": "GTFS de Renfe Cercanías (data.renfe.com, CC BY 4.0), descargado el 2026-12-14",
+    "crtm": "CRTM M5_Red capa 0 (Powered by CRTM), datos del 2026-05-29",
+    "gtfsrt": "GTFS-RT de Renfe, alerts.json, 2026-12-14T10:45:45"
+  },
+  "incidencias_total": 4089,
+  "por_categoria": {
+    "Instalación Cercanías - Venta": 1494,
+    "Instalación Cercanías - Accesos": 1209,
+    "Instalación Cercanías - Elevadores": 692,
+    "Instalación Cercanías - Información SIV": 434,
+    "Instalación Cercanías - Validación": 106,
+    "Instalación Cercanías - Agente Único": 55,
+    "Instalación Cercanías - Interfonía": 51,
+    "Instalación Cercanías - MMMmetría": 29,
+    "Instalación Cercanías - Cartelería digital": 19
+  },
+  "elevadores": {
+    "total": 692,
+    "por_subcategoria": {
+      "Ascensor": 375,
+      "Escaleras mecánicas": 308,
+      "Plataforma": 7,
+      "Rampa móvil": 1,
+      "Montaambulancia": 1
+    },
+    "madrid": 312,
+    "madrid_por_subcategoria": {
+      "Escaleras mecánicas": 184,
+      "Ascensor": 123,
+      "Plataforma": 3,
+      "Rampa móvil": 1,
+      "Montaambulancia": 1
+    }
+  },
+  "prioridad_todas": {
+    "3 - Moderado": 3839,
+    "2 - Alto": 244,
+    "4 - Bajo": 5,
+    "1 - Crítico": 1
+  },
+  "duracion_negocio_cero": {
+    "incidencias": 4089,
+    "con_0_segundos": 2336,
+    "pct_0_segundos": 57.1,
+    "con_0_segundos_y_resueltas": 2216,
+    "real_mediana_h": 3.5,
+    "real_p75_h": 5.6,
+    "real_menos_de_5_min": 9,
+    "real_mas_de_24_h": 69
+  },
+  "duracion_real": {
+    "filtro": "Estado != 'Cancelado' y Resuelto no vacío",
+    "ascensor": {
+      "n": 362.0,
+      "p25_h": 4.1,
+      "mediana_h": 11.8,
+      "p75_h": 34.7,
+      "p90_h": 181.4,
+      "media_h": 55.8,
+      "max_h": 704.9
+    },
+    "escaleras_mecanicas": {
+      "n": 303.0,
+      "p25_h": 3.3,
+      "mediana_h": 5.9,
+      "p75_h": 14.9,
+      "p90_h": 47.3,
+      "media_h": 27.3,
+      "max_h": 594.3
+    }
+  },
+  "caso_marta": {
+    "numero": "INC0111063",
+    "ci": "ASCEN-03-C",
+    "estacion": "ATOCHA ESTACION CERCANIAS",
+    "creado": "2026-11-05T09:20:03",
+    "resuelto": "2026-11-13T09:08:32",
+    "duracion_real_h": 191.8,
+    "duracion_real_dias": 8.0,
+    "duracion_negocio": "2 Días",
+    "descripcion_breve": "cuadro electromecánico abierto",
+    "prioridad": "2 - Alto",
+    "estado": "Cerrado"
+  },
+  "atocha_sol_parla": {
+    "Atocha": {
+      "Escaleras mecánicas": 25,
+      "Ascensor": 1
+    },
+    "Sol": {
+      "Escaleras mecánicas": 14,
+      "Ascensor": 7,
+      "Rampa móvil": 1
+    },
+    "Parla": {
+      "Ascensor": 3,
+      "Escaleras mecánicas": 2
+    }
+  },
+  "duplicados": {
+    "ventana_h": 2,
+    "todas": 65,
+    "todas_canceladas": 10,
+    "elevadores": 4,
+    "elevadores_canceladas": 2
+  },
+  "inventario_piloto": {
+    "ascensores": 31,
+    "por_estacion": {
+      "MADRID ATOCHA CERCANÍAS": 13,
+      "NUEVOS MINISTERIOS": 12,
+      "SOL": 6
+    },
+    "con_alguna_averia_noviembre": 6,
+    "averias_noviembre": 18
+  }
+}

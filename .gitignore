@@ -1,0 +1,26 @@
+# Se copia como .gitignore ANTES del primer commit.
+# Secretos
+.env
+.env.*
+!.env.example
+# Datos de Renfe no abiertos (nunca al repositorio público)
+datos-privados/
+*.xlsx
+inventario-ascensores*.pdf
+# Carpeta de Claude Design (logotipos y guion interno): fuera hasta que respondan la pregunta A2
+diseno/
+# Dependencias y compilación
+node_modules/
+.next/
+out/
+.vercel/
+coverage/
+__pycache__/
+.ipynb_checkpoints/
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Entorno de Python y capturas locales
+.venv/
+.playwright-mcp/

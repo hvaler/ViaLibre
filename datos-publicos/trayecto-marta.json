@@ -1,0 +1,193 @@
+{
+  "dia": "2026-12-14",
+  "origen": "Parla",
+  "destino": "Madrid-Atocha Cercanías",
+  "cambio_minimo_min": 5,
+  "fuente": "GTFS de Renfe Cercanías (data.renfe.com, CC BY 4.0), descargado el 2026-12-14",
+  "trenes": [
+    {
+      "tren habitual": "C4b 07:33",
+      "tren accesible": "1",
+      "llega Atocha": "08:01",
+      "llega Sol": "08:05",
+      "vuelve en": "C4a 08:13",
+      "tren de vuelta accesible": "1",
+      "llega Atocha con alternativa": "08:18",
+      "minutos de más": 17
+    },
+    {
+      "tren habitual": "C4a 07:39",
+      "tren accesible": "1",
+      "llega Atocha": "08:07",
+      "llega Sol": "08:11",
+      "vuelve en": "C4b 08:19",
+      "tren de vuelta accesible": "1",
+      "llega Atocha con alternativa": "08:24",
+      "minutos de más": 17
+    },
+    {
+      "tren habitual": "C4b 07:45",
+      "tren accesible": "1",
+      "llega Atocha": "08:13",
+      "llega Sol": "08:17",
+      "vuelve en": "C3 08:22",
+      "tren de vuelta accesible": "1",
+      "llega Atocha con alternativa": "08:27",
+      "minutos de más": 14
+    },
+    {
+      "tren habitual": "C4a 07:49",
+      "tren accesible": "1",
+      "llega Atocha": "08:17",
+      "llega Sol": "08:21",
+      "vuelve en": "C4a 08:29",
+      "tren de vuelta accesible": "1",
+      "llega Atocha con alternativa": "08:34",
+      "minutos de más": 17
+    },
+    {
+      "tren habitual": "C4b 07:55",
+      "tren accesible": "1",
+      "llega Atocha": "08:23",
+      "llega Sol": "08:27",
+      "vuelve en": "C3 08:32",
+      "tren de vuelta accesible": "1",
+      "llega Atocha con alternativa": "08:37",
+      "minutos de más": 14
+    },
+    {
+      "tren habitual": "C4a 08:03",
+      "tren accesible": "1",
+      "llega Atocha": "08:31",
+      "llega Sol": "08:35",
+      "vuelve en": "C4a 08:47",
+      "tren de vuelta accesible": "1",
+      "llega Atocha con alternativa": "08:52",
+      "minutos de más": 21
+    },
+    {
+      "tren habitual": "C4b 08:10",
+      "tren accesible": "1",
+      "llega Atocha": "08:38",
+      "llega Sol": "08:42",
+      "vuelve en": "C4a 08:47",
+      "tren de vuelta accesible": "1",
+      "llega Atocha con alternativa": "08:52",
+      "minutos de más": 14
+    },
+    {
+      "tren habitual": "C4a 08:14",
+      "tren accesible": "1",
+      "llega Atocha": "08:42",
+      "llega Sol": "08:46",
+      "vuelve en": "C4b 08:53",
+      "tren de vuelta accesible": "1",
+      "llega Atocha con alternativa": "08:58",
+      "minutos de más": 16
+    },
+    {
+      "tren habitual": "C4 08:20",
+      "tren accesible": "1",
+      "llega Atocha": "08:48",
+      "llega Sol": "08:52",
+      "vuelve en": "C4a 09:01",
+      "tren de vuelta accesible": "1",
+      "llega Atocha con alternativa": "09:06",
+      "minutos de más": 18
+    },
+    {
+      "tren habitual": "C4a 08:25",
+      "tren accesible": "1",
+      "llega Atocha": "08:53",
+      "llega Sol": "08:57",
+      "vuelve en": "C3 09:05",
+      "tren de vuelta accesible": "1",
+      "llega Atocha con alternativa": "09:10",
+      "minutos de más": 17
+    }
+  ],
+  "tren_755": {
+    "tren habitual": "C4b 07:55",
+    "tren accesible": "1",
+    "llega Atocha": "08:23",
+    "llega Sol": "08:27",
+    "vuelve en": "C3 08:32",
+    "tren de vuelta accesible": "1",
+    "llega Atocha con alternativa": "08:37",
+    "minutos de más": 14
+  },
+  "accesibles_por_linea": [
+    {
+      "route_short_name": "C1",
+      "trenes": 144,
+      "accesibles": 144,
+      "% accesibles": 100.0
+    },
+    {
+      "route_short_name": "C10",
+      "trenes": 141,
+      "accesibles": 104,
+      "% accesibles": 73.8
+    },
+    {
+      "route_short_name": "C2",
+      "trenes": 126,
+      "accesibles": 42,
+      "% accesibles": 33.3
+    },
+    {
+      "route_short_name": "C3",
+      "trenes": 112,
+      "accesibles": 112,
+      "% accesibles": 100.0
+    },
+    {
+      "route_short_name": "C4",
+      "trenes": 13,
+      "accesibles": 13,
+      "% accesibles": 100.0
+    },
+    {
+      "route_short_name": "C4a",
+      "trenes": 124,
+      "accesibles": 124,
+      "% accesibles": 100.0
+    },
+    {
+      "route_short_name": "C4b",
+      "trenes": 122,
+      "accesibles": 122,
+      "% accesibles": 100.0
+    },
+    {
+      "route_short_name": "C5",
+      "trenes": 252,
+      "accesibles": 0,
+      "% accesibles": 0.0
+    },
+    {
+      "route_short_name": "C7",
+      "trenes": 69,
+      "accesibles": 6,
+      "% accesibles": 8.7
+    },
+    {
+      "route_short_name": "C8a",
+      "trenes": 46,
+      "accesibles": 21,
+      "% accesibles": 45.7
+    },
+    {
+      "route_short_name": "C8b",
+      "trenes": 43,
+      "accesibles": 9,
+      "% accesibles": 20.9
+    },
+    {
+      "route_short_name": "C9",
+      "trenes": 10,
+      "accesibles": 0,
+      "% accesibles": 0.0
+    }
+  ]
+}

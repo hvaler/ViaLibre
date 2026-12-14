@@ -1,0 +1,113 @@
+{
+  "regla": {
+    "texto": "Alto si la descripción indica personas atrapadas, riesgo eléctrico o de seguridad, o que el andén o la estación quedan sin acceso sin escalones (lo dice expresamente, o un ascensor, plataforma o rampa no funciona). Moderado en el resto. Regla simulada.",
+    "patrones_alto": {
+      "personas atrapadas": "atrap|atropell|rescate|encerrad",
+      "riesgo eléctrico": "electric|tension|cuadro|armario|cableado|chispa|descarga",
+      "riesgo de seguridad": "riesgo|peligro|segurida|vandaliz|herid|lesion|ha sufrido un incidente|humo|fuego|incendio",
+      "sin acceso (expreso)": "no (es )?accesible|sin accesib|sin acceso"
+    },
+    "no_funciona": "fuera de servicio|no rearma|\\bparad[oa]|inoperativ|no funciona|no responde|no acude|bloquead|no sube|no baja|no abre|averiad",
+    "elementos_sin_escalones": [
+      "Ascensor",
+      "Plataforma",
+      "Rampa móvil"
+    ]
+  },
+  "elevadores_real": {
+    "3 - Moderado": 571,
+    "2 - Alto": 121
+  },
+  "matriz_confusion": {
+    "real Alto · regla Alto": 80,
+    "real Alto · regla Moderado": 41,
+    "real Moderado · regla Alto": 251,
+    "real Moderado · regla Moderado": 320
+  },
+  "acuerdo_pct": 57.8,
+  "reproduccion_cifras_equipo": {
+    "filtros": [
+      {
+        "filtro": "A · Ascensor, toda España",
+        "incidencias": 375,
+        "registradas Moderado": 296,
+        "Alto con la regla Vía Libre": 317,
+        "vocabulario corto (sin atrapamientos)": 267
+      },
+      {
+        "filtro": "B · Ascensor, Madrid",
+        "incidencias": 123,
+        "registradas Moderado": 121,
+        "Alto con la regla Vía Libre": 95,
+        "vocabulario corto (sin atrapamientos)": 76
+      },
+      {
+        "filtro": "C · Ascensor, Madrid, sin canceladas",
+        "incidencias": 120,
+        "registradas Moderado": 118,
+        "Alto con la regla Vía Libre": 92,
+        "vocabulario corto (sin atrapamientos)": 73
+      },
+      {
+        "filtro": "D · Ascensor + plataforma + rampa, Madrid",
+        "incidencias": 127,
+        "registradas Moderado": 125,
+        "Alto con la regla Vía Libre": 98,
+        "vocabulario corto (sin atrapamientos)": 79
+      },
+      {
+        "filtro": "E · Ascensor + plataforma + rampa, Madrid, sin canceladas",
+        "incidencias": 124,
+        "registradas Moderado": 122,
+        "Alto con la regla Vía Libre": 95,
+        "vocabulario corto (sin atrapamientos)": 76
+      },
+      {
+        "filtro": "F · E + el texto dice que no funciona",
+        "incidencias": 91,
+        "registradas Moderado": 90,
+        "Alto con la regla Vía Libre": 91,
+        "vocabulario corto (sin atrapamientos)": 76
+      },
+      {
+        "filtro": "G · Escaleras mecánicas, toda España",
+        "incidencias": 308,
+        "registradas Moderado": 267,
+        "Alto con la regla Vía Libre": 7,
+        "vocabulario corto (sin atrapamientos)": 260
+      },
+      {
+        "filtro": "H · Escaleras mecánicas, Madrid",
+        "incidencias": 184,
+        "registradas Moderado": 176,
+        "Alto con la regla Vía Libre": 2,
+        "vocabulario corto (sin atrapamientos)": 142
+      },
+      {
+        "filtro": "I · Escaleras mecánicas, Madrid, sin canceladas",
+        "incidencias": 183,
+        "registradas Moderado": 175,
+        "Alto con la regla Vía Libre": 2,
+        "vocabulario corto (sin atrapamientos)": 141
+      }
+    ],
+    "resultado": {
+      "124": 124,
+      "122": 122,
+      "76": 76,
+      "183": 183
+    },
+    "vocabulario_76": "fuera de servicio|no rearma|\\bparad[oa]|inoperativ|no funciona|no responde"
+  },
+  "cifras_pitch": {
+    "definicion": "Noviembre de 2026; estaciones de Cercanías Madrid (Ubicación del Excel cruzada con el CRTM); subcategorías Ascensor, Plataforma y Rampa móvil; sin las canceladas.",
+    "averias_sin_escalones_madrid": 124,
+    "registradas_moderado": 122,
+    "registradas_alto_o_critico": 2,
+    "alto_con_regla_via_libre": 95,
+    "de_ellas_texto_dice_que_no_funciona": 91,
+    "de_ellas_no_funciona_y_registradas_moderado": 90,
+    "escaleras_mecanicas_madrid": 183,
+    "mediana_real_ascensor_madrid_h": 7.0
+  }
+}
