@@ -7,7 +7,7 @@ import { Icono } from "../Icono";
 import { Linea } from "../Linea";
 import { Rico } from "../Rico";
 import { PedirAsistencia } from "./PedirAsistencia";
-import { MarcoMovil, MensajeInfo, Notificacion } from "./MarcoMovil";
+import { InterruptorGrande, MarcoMovil, MensajeInfo, Notificacion } from "./MarcoMovil";
 
 /** Minutos desde medianoche de una hora «H:MM». */
 const minutos = (h: string) => {
@@ -75,6 +75,7 @@ export function Respuestas({ v, pie, siguiente, cabecera, pieExtra, facilInicial
           </span>
           <span className="fuerte">Lectura fácil</span>
         </button>
+        <InterruptorGrande />
       </div>
 
       <section className="card ans" aria-labelledby="a1">

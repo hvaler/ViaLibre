@@ -57,6 +57,8 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
   punto de encuentro, tren y hora precargados). No envía nada a Renfe ni promete la asistencia.
 - **Canal del aviso y «Mis rutas habituales»:** en el alta, «En la app» o «Por WhatsApp · simulado» (no se pide ni se
   guarda ningún número) y la lista de trayectos guardados con origen, destino, hora y canal («Usuarios ficticios»).
+- **Texto grande y contraste alto:** interruptor junto a «Lectura fácil» (letra de 20 px, texto #0D0F12 sobre blanco,
+  bordes de 2 px), recordado en el navegador. `pnpm a11y` lo mide también activado.
 
 ## Arquitectura
 

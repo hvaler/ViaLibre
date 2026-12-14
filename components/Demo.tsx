@@ -34,6 +34,9 @@ interface EstadoDemo {
 type Ocupado = "clasificar" | "registrar" | "cierre" | "cerrar" | null;
 
 interface Demo extends EstadoDemo {
+  /** «Texto grande y contraste alto» de la viajera (se recuerda en localStorage). */
+  grande: boolean;
+  cambiarGrande: () => void;
   lineas: Linea[];
   instantaneas: Record<IdEscenario, Instantanea>;
   ocupado: Ocupado;
@@ -60,6 +63,7 @@ interface Demo extends EstadoDemo {
 const Ctx = createContext<Demo | null>(null);
 const CLAVE = "vl-demo-m3";
 const CLAVE_TEMA = "vl-oscuro";
+const CLAVE_GRANDE = "vl-grande";
 
 const nuevaSesion = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `s-${Date.now().toString(36)}`).toLowerCase();
 
@@ -75,6 +79,22 @@ const minutos = (h: string) => { const [a, b] = h.split(":").map(Number); return
 
 export function DemoProvider({ lineas, instantaneas, children }: { lineas: Linea[]; instantaneas: Record<IdEscenario, Instantanea>; children: ReactNode }) {
   const [estado, setEstado] = useState<EstadoDemo>(() => inicial("A", instantaneas.A.previas));
+  const [grande, setGrande] = useState(false);
+  useEffect(() => {
+    try {
+      setGrande(localStorage.getItem(CLAVE_GRANDE) === "1");
+    } catch {
+      /* sin almacenamiento: no se recuerda */
+    }
+  }, []);
+  const cambiarGrande = useCallback(() => setGrande((g) => {
+    try {
+      localStorage.setItem(CLAVE_GRANDE, g ? "0" : "1");
+    } catch {
+      /* sin almacenamiento: no se recuerda */
+    }
+    return !g;
+  }), []);
   const [ocupado, setOcupado] = useState<Ocupado>(null);
   const [error, setError] = useState<string | null>(null);
   const [listo, setListo] = useState(false);
@@ -240,13 +260,13 @@ export function DemoProvider({ lineas, instantaneas, children }: { lineas: Linea
     const pendientes = c ? c.preguntas.filter((p) => !(p.campo in estado.respuestas)) : [];
     const bloquea = c ? c.preguntas.some((p) => p.opciones.find((o) => o.valor === estado.respuestas[p.campo])?.bloquea) : false;
     return {
-      ...estado, lineas, instantaneas, ocupado, error, personas,
+      ...estado, grande, cambiarGrande, lineas, instantaneas, ocupado, error, personas,
       puedeRegistrar: Boolean(c?.registrable) && pendientes.length === 0 && !bloquea && !estado.registro,
       registrada: Boolean(estado.registro),
       cerrada: Boolean(estado.cierre),
       cambiarOscuro, elegirEscenario, cambiarTranscripcion, ponerReloj, clasificar, responder, registrar, clasificarCierre, cerrar, guardarAlta, reiniciar,
     };
-  }, [estado, lineas, instantaneas, ocupado, error, cambiarOscuro, elegirEscenario, cambiarTranscripcion, ponerReloj, clasificar, responder, registrar, clasificarCierre, cerrar, guardarAlta, reiniciar]);
+  }, [estado, grande, cambiarGrande, lineas, instantaneas, ocupado, error, cambiarOscuro, elegirEscenario, cambiarTranscripcion, ponerReloj, clasificar, responder, registrar, clasificarCierre, cerrar, guardarAlta, reiniciar]);
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>;
 }
 

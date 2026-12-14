@@ -9,7 +9,7 @@ import { Rico } from "../Rico";
 import { EsquemaNiveles } from "./EsquemaNiveles";
 import { MapaCamino } from "./MapaCamino";
 import { estacionDeFalla } from "@/lib/reglas/asistencia";
-import { MarcoMovil } from "./MarcoMovil";
+import { InterruptorGrande, MarcoMovil } from "./MarcoMovil";
 import { PedirAsistencia } from "./PedirAsistencia";
 
 type Pestana = "camino" | "dentro" | "falla";
@@ -44,6 +44,7 @@ export function Camino({ vista, volver, siguiente, textoSiguiente, pie, cabecera
     <MarcoMovil titulo="Tu nuevo camino" volver={{ href: volver, etiqueta: "Volver a las tres respuestas" }} pie={pie}>
       <h1 className="sr">Tu nuevo camino</h1>
       {cabecera}
+      <InterruptorGrande />
       <div className="fuerte" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
         <Rico texto={p.resumen} />
       </div>

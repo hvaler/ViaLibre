@@ -15,7 +15,8 @@ const TAMANOS = [
   { nombre: "móvil", width: 390, height: 844 },
   { nombre: "escritorio", width: 1440, height: 900 },
 ] as const;
-const TEMAS = ["claro", "oscuro"] as const;
+/** «grande»: claro con el interruptor «Texto grande y contraste alto» activado. */
+const TEMAS = ["claro", "oscuro", "grande"] as const;
 const ETIQUETAS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 interface Fallo { regla: string; impacto: string; ayuda: string; nodos: string[] }
@@ -77,7 +78,10 @@ try {
   for (const t of TAMANOS) {
     for (const tema of TEMAS) {
       const ctx = await navegador.newContext({ viewport: { width: t.width, height: t.height }, colorScheme: tema === "oscuro" ? "dark" : "light" });
-      await ctx.addInitScript((oscuro) => localStorage.setItem("vl-oscuro", oscuro ? "1" : "0"), tema === "oscuro");
+      await ctx.addInitScript(([oscuro, grande]) => {
+        localStorage.setItem("vl-oscuro", oscuro ? "1" : "0");
+        localStorage.setItem("vl-grande", grande ? "1" : "0");
+      }, [tema === "oscuro", tema === "grande"] as const);
       const page = await ctx.newPage();
       for (const ruta of RUTAS) {
         await page.goto(`${BASE}${ruta}`);

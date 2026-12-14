@@ -20,10 +20,12 @@ export function MarcoMovil({
   pie: string;
   children: ReactNode;
 }) {
-  const { oscuro, cambiarOscuro } = useDemo();
+  const { oscuro: oscuroTema, cambiarOscuro, grande } = useDemo();
+  // «Texto grande y contraste alto»: solo texto #0D0F12 sobre blanco, también con el modo oscuro activado.
+  const oscuro = oscuroTema && !grande;
   return (
     <div className={oscuro ? "escena dark" : "escena"}>
-      <div className={`ph${oscuro ? " dark" : ""}${facil ? " easy" : ""}`}>
+      <div className={`ph${oscuro ? " dark" : ""}${facil ? " easy" : ""}${grande ? " grande" : ""}`}>
         <div className="bar" style={volver ? { paddingLeft: 8, gap: 8 } : undefined}>
           {volver ? (
             <Link href={volver.href} aria-label={volver.etiqueta} className="ico-btn" style={{ border: 0 }}>
@@ -46,6 +48,19 @@ export function MarcoMovil({
         </main>
       </div>
     </div>
+  );
+}
+
+/** Interruptor «Texto grande y contraste alto» (junto a «Lectura fácil»): letra base de 20 px, texto #0D0F12 sobre blanco y bordes de 2 px. */
+export function InterruptorGrande() {
+  const { grande, cambiarGrande } = useDemo();
+  return (
+    <button className="sw" type="button" role="switch" aria-checked={grande} onClick={cambiarGrande}>
+      <span className="trk" aria-hidden="true">
+        <i />
+      </span>
+      <span className="fuerte">Texto grande y contraste alto</span>
+    </button>
   );
 }
 

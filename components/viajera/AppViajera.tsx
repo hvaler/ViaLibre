@@ -10,7 +10,7 @@ import { PIE_DEMO } from "../Atribucion";
 import { useDemo } from "../Demo";
 import { Icono } from "../Icono";
 import { Camino } from "./Camino";
-import { MarcoMovil } from "./MarcoMovil";
+import { InterruptorGrande, MarcoMovil } from "./MarcoMovil";
 import { Respuestas } from "./Respuestas";
 import { ViaLibre } from "./ViaLibre";
 
@@ -102,6 +102,7 @@ function Alta({ opciones }: { opciones: OpcionesAlta }) {
         <Icono nombre="persona" tam={18} />
         Usuarios ficticios · solo en esta pestaña
       </span>
+      <InterruptorGrande />
       <form className="card" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 16 }} onSubmit={(ev) => { ev.preventDefault(); guardar(); }}>
         <fieldset className="campo">
           <legend>Qué necesitas</legend>
