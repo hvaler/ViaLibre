@@ -1,0 +1,1059 @@
+{
+  "fuente": "CRTM M5_Red, capas 0–3 (https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M5_Red/FeatureServer) · Powered by CRTM",
+  "descargado": "2026-12-14",
+  "estaciones": [
+    {
+      "stop_id": "60101",
+      "codigo": "70",
+      "nombre": "SAN CRISTÓBAL INDUSTRIAL",
+      "grado": "P",
+      "lineas": "C-3",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "60107",
+      "codigo": "69",
+      "nombre": "SAN CRISTÓBAL DE LOS ANGELES",
+      "grado": "T",
+      "lineas": "C-3",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "19002",
+      "codigo": "85",
+      "nombre": "VALDELASFUENTES",
+      "grado": "T",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "19001",
+      "codigo": "84",
+      "nombre": "UNIVERSIDAD P. COMILLAS",
+      "grado": "T",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "17009",
+      "codigo": "15",
+      "nombre": "CANTOBLANCO UNIVERSIDAD",
+      "grado": "T",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "17001",
+      "codigo": "31",
+      "nombre": "FUENCARRAL",
+      "grado": "T",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35009",
+      "codigo": "95",
+      "nombre": "ZARZAQUEMADA",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "18001",
+      "codigo": "65",
+      "nombre": "RECOLETOS",
+      "grado": "N",
+      "lineas": "C-10, C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35702",
+      "codigo": "26",
+      "nombre": "DOCE DE OCTUBRE",
+      "grado": "N",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10103",
+      "codigo": "82",
+      "nombre": "TORRELODONES",
+      "grado": "P",
+      "lineas": "C-10, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70107",
+      "codigo": "3",
+      "nombre": "ALCALÁ DE HENARES UNIVERSIDAD",
+      "grado": "N",
+      "lineas": "C-2, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12020",
+      "codigo": "63",
+      "nombre": "PUERTO NAVACERRADA",
+      "grado": "N",
+      "lineas": "C-9",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70105",
+      "codigo": "12",
+      "nombre": "AZUQUECA",
+      "grado": "P",
+      "lineas": "C-2, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70104",
+      "codigo": "45",
+      "nombre": "MECO",
+      "grado": "N",
+      "lineas": "C-2, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10007",
+      "codigo": "42",
+      "nombre": "MAJADAHONDA",
+      "grado": "P",
+      "lineas": "C-10, C-7",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10010",
+      "codigo": "13",
+      "nombre": "BARRIAL-C.COM.POZUELO, EL",
+      "grado": "N",
+      "lineas": "C-10, C-7",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10101",
+      "codigo": "44",
+      "nombre": "MATAS, LAS",
+      "grado": "P",
+      "lineas": "C-10, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10100",
+      "codigo": "55",
+      "nombre": "PINAR DE LAS ROZAS",
+      "grado": "N",
+      "lineas": "C-10, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10005",
+      "codigo": "68",
+      "nombre": "ROZAS, LAS",
+      "grado": "N",
+      "lineas": "C-10, C-7",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70111",
+      "codigo": "106",
+      "nombre": "GARENA, LA",
+      "grado": "P",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70101",
+      "codigo": "71",
+      "nombre": "SAN FERNANDO",
+      "grado": "N",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35604",
+      "codigo": "72",
+      "nombre": "SAN JOSÉ DE VALDERAS",
+      "grado": "N",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35704",
+      "codigo": "62",
+      "nombre": "PUENTE ALCOCER",
+      "grado": "N",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70003",
+      "codigo": "59",
+      "nombre": "POZO, EL",
+      "grado": "N",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70005",
+      "codigo": "87",
+      "nombre": "VALLECAS",
+      "grado": "P",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "18002",
+      "codigo": "51",
+      "nombre": "NUEVOS MINISTERIOS",
+      "grado": "T",
+      "lineas": "C-10, C-2, C-3, C-4, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "37001",
+      "codigo": "92",
+      "nombre": "VILLAVERDE ALTO",
+      "grado": "T",
+      "lineas": "C-4, C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "18000",
+      "codigo": "11",
+      "nombre": "MADRID ATOCHA CERCANÍAS",
+      "grado": "T",
+      "lineas": "C-10, C-2, C-3, C-4, C-5, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12014",
+      "codigo": "115",
+      "nombre": "LOSA-NAVAS DE RIOFRIO, LA",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10208",
+      "codigo": "118",
+      "nombre": "NAVALPERAL",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12006",
+      "codigo": "16",
+      "nombre": "CERCEDILLA",
+      "grado": "P",
+      "lineas": "C-8b, C-9",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35703",
+      "codigo": "52",
+      "nombre": "ORCASITAS",
+      "grado": "N",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35012",
+      "codigo": "104",
+      "nombre": "HUMANES",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12010",
+      "codigo": "113",
+      "nombre": "ESPINAR, EL",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35010",
+      "codigo": "77",
+      "nombre": "SERNA, LA",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "37011",
+      "codigo": "36",
+      "nombre": "GETAFE SECTOR 3",
+      "grado": "T",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "37010",
+      "codigo": "43",
+      "nombre": "MARGARITAS-UNIVERSIDAD, LAS",
+      "grado": "T",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "60100",
+      "codigo": "93",
+      "nombre": "VILLAVERDE BAJO",
+      "grado": "T",
+      "lineas": "C-3, C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10200",
+      "codigo": "91",
+      "nombre": "VILLALBA DE GUADARRAMA",
+      "grado": "P",
+      "lineas": "C-10, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10400",
+      "codigo": "97",
+      "nombre": "ÁVILA",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70403",
+      "codigo": "98",
+      "nombre": "ARCOS DE JALÓN",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12023",
+      "codigo": "23",
+      "nombre": "COTOS",
+      "grado": "N",
+      "lineas": "C-9",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12100",
+      "codigo": "99",
+      "nombre": "SEGOVIA",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70302",
+      "codigo": "100",
+      "nombre": "SIGÜENZA",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "92102",
+      "codigo": "101",
+      "nombre": "TOLEDO",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "98305",
+      "codigo": "142",
+      "nombre": "AEROPUERTO T4",
+      "grado": "N",
+      "lineas": "C-1",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10500",
+      "codigo": "121",
+      "nombre": "MEDINA DEL CAMPO",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10207",
+      "codigo": "117",
+      "nombre": "NAVAS DEL MARQUÉS, LAS",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10409",
+      "codigo": "116",
+      "nombre": "ARÉVALO",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10002",
+      "codigo": "60",
+      "nombre": "POZUELO",
+      "grado": "N",
+      "lineas": "C-10, C-7",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70200",
+      "codigo": "38",
+      "nombre": "GUADALAJARA",
+      "grado": "N",
+      "lineas": "C-2, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "17005",
+      "codigo": "21",
+      "nombre": "COLMENAR VIEJO",
+      "grado": "T",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "17004",
+      "codigo": "83",
+      "nombre": "TRES CANTOS",
+      "grado": "P",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "17003",
+      "codigo": "37",
+      "nombre": "GOLOSO, EL",
+      "grado": "N",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "97201",
+      "codigo": "64",
+      "nombre": "RAMÓN Y CAJAL",
+      "grado": "N",
+      "lineas": "C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10206",
+      "codigo": "76",
+      "nombre": "SANTA MARÍA DE LA ALAMEDA",
+      "grado": "T",
+      "lineas": "C-8a",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10205",
+      "codigo": "67",
+      "nombre": "ROBLEDO DE CHAVELA",
+      "grado": "T",
+      "lineas": "C-8a",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10202",
+      "codigo": "96",
+      "nombre": "ZORRERAS, LAS",
+      "grado": "N",
+      "lineas": "C-8a",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10201",
+      "codigo": "74",
+      "nombre": "SAN YAGO",
+      "grado": "N",
+      "lineas": "C-8a",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70002",
+      "codigo": "10",
+      "nombre": "ASAMBLEA DE MADRID-ENTREVÍAS",
+      "grado": "N",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70109",
+      "codigo": "75",
+      "nombre": "SANTA EUGENIA",
+      "grado": "N",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70103",
+      "codigo": "2",
+      "nombre": "ALCALÁ DE HENARES",
+      "grado": "N",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70102",
+      "codigo": "81",
+      "nombre": "TORREJÓN DE ARDOZ",
+      "grado": "N",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35600",
+      "codigo": "7",
+      "nombre": "ALUCHE",
+      "grado": "N",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35609",
+      "codigo": "28",
+      "nombre": "EMBAJADORES",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "37012",
+      "codigo": "53",
+      "nombre": "PARLA",
+      "grado": "T",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10000",
+      "codigo": "61",
+      "nombre": "PRÍNCIPE PÍO",
+      "grado": "N",
+      "lineas": "C-10, C-7",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35701",
+      "codigo": "46",
+      "nombre": "MÉNDEZ ÁLVARO",
+      "grado": "P",
+      "lineas": "C-10, C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "98003",
+      "codigo": "133",
+      "nombre": "FUENTE DE LA MORA",
+      "grado": "T",
+      "lineas": "C-1",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70500",
+      "codigo": "112",
+      "nombre": "ARIZA",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35610",
+      "codigo": "66",
+      "nombre": "RETAMAS, LAS",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10204",
+      "codigo": "94",
+      "nombre": "ZARZALEJO",
+      "grado": "T",
+      "lineas": "C-8a",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12004",
+      "codigo": "20",
+      "nombre": "COLLADO MEDIANO",
+      "grado": "N",
+      "lineas": "C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12005",
+      "codigo": "47",
+      "nombre": "MOLINOS, LOS",
+      "grado": "N",
+      "lineas": "C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12002",
+      "codigo": "6",
+      "nombre": "ALPEDRETE",
+      "grado": "N",
+      "lineas": "C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12001",
+      "codigo": "50",
+      "nombre": "NEGRALES, LOS",
+      "grado": "N",
+      "lineas": "C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10104",
+      "codigo": "33",
+      "nombre": "GALAPAGAR-LA NAVATA",
+      "grado": "N",
+      "lineas": "C-10, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10302",
+      "codigo": "120",
+      "nombre": "GUIMORCONDO",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35601",
+      "codigo": "30",
+      "nombre": "MAESTRA JUSTA FREIRE-POLIDEPORTIVO ALUCHE",
+      "grado": "N",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10203",
+      "codigo": "29",
+      "nombre": "ESCORIAL, EL",
+      "grado": "P",
+      "lineas": "C-8a",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35011",
+      "codigo": "105",
+      "nombre": "PARQUE POLVORANCA",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35607",
+      "codigo": "49",
+      "nombre": "MÓSTOLES EL SOTO",
+      "grado": "N",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "18101",
+      "codigo": "122",
+      "nombre": "SOL",
+      "grado": "T",
+      "lineas": "C-3, C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "60109",
+      "codigo": "103",
+      "nombre": "CASAR, EL",
+      "grado": "T",
+      "lineas": "C-3",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "37002",
+      "codigo": "34",
+      "nombre": "GETAFE CENTRO",
+      "grado": "T",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10300",
+      "codigo": "119",
+      "nombre": "HERRADÓN-LA CAÑADA",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "17000",
+      "codigo": "18",
+      "nombre": "MADRID CHAMARTÍN-CLARA CAMPOAMOR",
+      "grado": "T",
+      "lineas": "C-1, C-10, C-2, C-3, C-4, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70100",
+      "codigo": "90",
+      "nombre": "VICÁLVARO",
+      "grado": "N",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "12012",
+      "codigo": "114",
+      "nombre": "OTERO-HERREROS",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35603",
+      "codigo": "24",
+      "nombre": "CUATRO VIENTOS",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "18004",
+      "codigo": "25",
+      "nombre": "DELICIAS",
+      "grado": "P",
+      "lineas": "C-10",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "18005",
+      "codigo": "57",
+      "nombre": "PIRÁMIDES",
+      "grado": "P",
+      "lineas": "C-10",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "60200",
+      "codigo": "8",
+      "nombre": "ARANJUEZ",
+      "grado": "N",
+      "lineas": "C-3",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "60105",
+      "codigo": "19",
+      "nombre": "CIEMPOZUELOS",
+      "grado": "N",
+      "lineas": "C-3",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "60104",
+      "codigo": "86",
+      "nombre": "VALDEMORO",
+      "grado": "T",
+      "lineas": "C-3",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "60103",
+      "codigo": "56",
+      "nombre": "PINTO",
+      "grado": "N",
+      "lineas": "C-3",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "60102",
+      "codigo": "35",
+      "nombre": "GETAFE INDUSTRIAL",
+      "grado": "N",
+      "lineas": "C-3",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35608",
+      "codigo": "40",
+      "nombre": "LAGUNA",
+      "grado": "N",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "97100",
+      "codigo": "58",
+      "nombre": "PITIS",
+      "grado": "P",
+      "lineas": "C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70108",
+      "codigo": "22",
+      "nombre": "COSLADA",
+      "grado": "P",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35001",
+      "codigo": "41",
+      "nombre": "LEGANES",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35605",
+      "codigo": "5",
+      "nombre": "ALCORCÓN",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35606",
+      "codigo": "48",
+      "nombre": "MÓSTOLES",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35602",
+      "codigo": "1",
+      "nombre": "ÁGUILAS, LAS",
+      "grado": "N",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "19003",
+      "codigo": "4",
+      "nombre": "ALCOBENDAS-S.S. DE LOS REYES",
+      "grado": "T",
+      "lineas": "C-4",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "35002",
+      "codigo": "32",
+      "nombre": "FUENLABRADA",
+      "grado": "P",
+      "lineas": "C-5",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10001",
+      "codigo": "9",
+      "nombre": "ARAVACA",
+      "grado": "P",
+      "lineas": "C-10, C-7",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "10600",
+      "codigo": "111",
+      "nombre": "VALLADOLID",
+      "grado": "T",
+      "lineas": "",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "70112",
+      "codigo": "143",
+      "nombre": "SOTO DEL HENARES",
+      "grado": "T",
+      "lineas": "C-2, C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "98304",
+      "codigo": "144",
+      "nombre": "VALDEBEBAS",
+      "grado": "T",
+      "lineas": "C-1",
+      "fecha_crtm": "20260529"
+    },
+    {
+      "stop_id": "97200",
+      "codigo": "145",
+      "nombre": "MIRASIERRA-PACO DE LUCÍA",
+      "grado": "T",
+      "lineas": "C-7, C-8a, C-8b",
+      "fecha_crtm": "20260529"
+    }
+  ],
+  "detalle": {
+    "18000": {
+      "accesos": [
+        {
+          "denominacion": "Acceso Renfe Atocha",
+          "nivel": "-1",
+          "acceso_pmr": "A"
+        },
+        {
+          "denominacion": "Alfonso XII",
+          "nivel": "0",
+          "acceso_pmr": "A"
+        },
+        {
+          "denominacion": "Subacceso Renfe Atocha - Metro Atocha",
+          "nivel": "-1",
+          "acceso_pmr": "A"
+        },
+        {
+          "denominacion": "Paseo Infanta Isabel",
+          "nivel": "0",
+          "acceso_pmr": "A"
+        }
+      ],
+      "vestibulos": [
+        {
+          "denominacion": "Atocha",
+          "nivel": "-1",
+          "acceso_pmr": "A"
+        },
+        {
+          "denominacion": "Metro",
+          "nivel": "-1",
+          "acceso_pmr": "A"
+        }
+      ],
+      "andenes": [
+        {
+          "denominacion": "Sentido RECOLETOS-CHAMARTIN-PITIS",
+          "nivel": "-3",
+          "acceso_pmr": "A",
+          "numero": 1
+        },
+        {
+          "denominacion": "Sentido RECOLETOS-CHAMARTIN-VILLALBA-EL ESCORIAL/CERCEDILLA",
+          "nivel": "-3",
+          "acceso_pmr": "A",
+          "numero": 2
+        },
+        {
+          "denominacion": "Sentido ALCALA DE HENARES-GUADALAJARA",
+          "nivel": "-3",
+          "acceso_pmr": "A",
+          "numero": 3
+        },
+        {
+          "denominacion": "Sentido PRINCIPE PÍO-LAS ROZAS-VILLALBA",
+          "nivel": "-3",
+          "acceso_pmr": "A",
+          "numero": 4
+        },
+        {
+          "denominacion": "Larga y media distancia",
+          "nivel": "-3",
+          "acceso_pmr": "A",
+          "numero": 5
+        },
+        {
+          "denominacion": "Sentido CHAMARTIN-COLMENAR VIEJO/ALCOBENDAS-S.S.REYES",
+          "nivel": "-3",
+          "acceso_pmr": "A",
+          "numero": 6
+        },
+        {
+          "denominacion": "Sentido VILLAVERDE-PARLA/ARANJUEZ",
+          "nivel": "-3",
+          "acceso_pmr": "A",
+          "numero": 7
+        },
+        {
+          "denominacion": "Sentido MÓSTOLES-EL SOTO",
+          "nivel": "-3",
+          "acceso_pmr": "A",
+          "numero": 8
+        },
+        {
+          "denominacion": "Sentido FUENLABRADA/HUMANES",
+          "nivel": "-3",
+          "acceso_pmr": "A",
+          "numero": 9
+        },
+        {
+          "denominacion": "Sin servicio",
+          "nivel": "-3",
+          "acceso_pmr": "A",
+          "numero": 10
+        }
+      ]
+    },
+    "18101": {
+      "accesos": [
+        {
+          "denominacion": "RENFE Sol",
+          "nivel": "0",
+          "acceso_pmr": "N"
+        }
+      ],
+      "vestibulos": [
+        {
+          "denominacion": "RENFE Puerta del Sol",
+          "nivel": "0",
+          "acceso_pmr": "N"
+        }
+      ],
+      "andenes": [
+        {
+          "denominacion": "Sentido CHAMARTIN-COLMENAR VIEJO/ALCOBENDAS-SSREYES",
+          "nivel": "-2",
+          "acceso_pmr": "A",
+          "numero": 1
+        },
+        {
+          "denominacion": "Sentido ATOCHA-PARLA",
+          "nivel": "-2",
+          "acceso_pmr": "A",
+          "numero": 2
+        }
+      ]
+    },
+    "37012": {
+      "accesos": [
+        {
+          "denominacion": "Acceso Renfe Parla",
+          "nivel": "0",
+          "acceso_pmr": "A"
+        },
+        {
+          "denominacion": "Acceso Renfe Parla",
+          "nivel": "0",
+          "acceso_pmr": "A"
+        }
+      ],
+      "vestibulos": [
+        {
+          "denominacion": "Parla",
+          "nivel": "0",
+          "acceso_pmr": "A"
+        }
+      ],
+      "andenes": [
+        {
+          "denominacion": "PARLA",
+          "nivel": "-1",
+          "acceso_pmr": "A",
+          "numero": 1
+        },
+        {
+          "denominacion": "Sentido ATOCHA",
+          "nivel": "-1",
+          "acceso_pmr": "A",
+          "numero": 2
+        }
+      ]
+    }
+  }
+}

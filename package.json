@@ -5,11 +5,12 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
+    "datos": "tsx lib/fuentes/compilar.mts",
+    "prebuild": "pnpm datos",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "datos": "tsx lib/fuentes/compilar.mts"
+    "test": "vitest run"
   },
   "engines": {
     "node": ">=20.9"
