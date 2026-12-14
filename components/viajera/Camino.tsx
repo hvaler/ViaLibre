@@ -15,7 +15,7 @@ import { PedirAsistencia } from "./PedirAsistencia";
 type Pestana = "camino" | "dentro" | "falla";
 
 /** Pantalla 6 · el nuevo camino: mapa y pasos, el esquema de niveles de las estaciones y «Si … también falla». */
-export function Camino({ vista, volver, siguiente, textoSiguiente, pie, cabecera }: { vista: VistaViajera; volver: string; siguiente: string; textoSiguiente: string; pie: string; cabecera?: ReactNode }) {
+export function Camino({ vista, volver, siguiente, textoSiguiente, pie, cabecera, extra }: { vista: VistaViajera; volver: string; siguiente: string; textoSiguiente: string; pie: string; cabecera?: ReactNode; extra?: ReactNode }) {
   const { lineas } = useDemo();
   const [pestana, setPestana] = useState<Pestana>("camino");
   // /camino#dentro abre «Dentro de la estación» (enlace «Ver el esquema accesible» de Atocha en 3D).
@@ -162,6 +162,7 @@ export function Camino({ vista, volver, siguiente, textoSiguiente, pie, cabecera
         </div>
       )}
 
+      {extra}
       <Link className="btn btn-s" href={siguiente}>
         {textoSiguiente}
         <Icono nombre="flecha" grosor={2.2} />

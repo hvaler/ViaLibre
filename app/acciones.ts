@@ -18,7 +18,7 @@ import { Averia } from "@/lib/dominio";
 import { LONGITUD_MAXIMA } from "@/lib/modelo/clasificar";
 import { limitador } from "@/lib/servidor/http";
 import { VARIABLE_CLAVE_OPERADOR } from "@/lib/servidor/http";
-import { vistaClasificacion, vistaRegistro, vistaViajera } from "@/lib/servidor/vistas";
+import { rutaSinEscalones, vistaClasificacion, vistaRegistro, vistaViajera, type VistaRuta } from "@/lib/servidor/vistas";
 
 const limiteModelo = limitador(10, 60_000);
 const limiteResto = limitador(60, 60_000);
@@ -150,5 +150,21 @@ export async function accionViajera(entrada: z.input<typeof EntradaViajera>): Pr
     return { ok: true, dato: await vistaViajera(p.data.alta, p.data.averias, p.data.reloj) };
   } catch (e) {
     return { ok: false, error: `No se pudo calcular tu plan: ${(e as Error).message}` };
+  }
+}
+
+// ---------- Rutas sin escalones a cualquier estación del piloto (Fase 2) ----------
+
+const EntradaRuta = z.object({ origen: z.string().regex(/^\d{4,6}$/), destino: z.string().regex(/^\d{4,6}$/), reloj: Hora, averias: Averias });
+
+export async function accionRuta(entrada: z.input<typeof EntradaRuta>): Promise<Resultado<VistaRuta>> {
+  const p = EntradaRuta.safeParse(entrada);
+  if (!p.success) return mal(p.error);
+  const bloqueo = await limitar(limiteResto);
+  if (bloqueo) return { ok: false, error: bloqueo };
+  try {
+    return { ok: true, dato: rutaSinEscalones(p.data.origen, p.data.destino, p.data.reloj, p.data.averias) };
+  } catch (e) {
+    return { ok: false, error: `No se pudo calcular la ruta: ${(e as Error).message}` };
   }
 }

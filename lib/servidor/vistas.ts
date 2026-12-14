@@ -605,3 +605,38 @@ export async function instantaneas(): Promise<Record<IdEscenario, Instantanea>> 
 }
 
 export { nombreCortoNivel };
+
+// ---------- Rutas sin escalones a cualquier estación del piloto (Fase 2) ----------
+
+export interface VistaRuta { hay: boolean; tren: string | null; llegada: string | null; pasos: string[]; texto: string }
+export const SIN_RUTA = "No hay ruta sin escalones: pide asistencia.";
+
+/** Estaciones del piloto: las del modelo (`estaciones.json`) y las paradas de la C-3 y la C-4 del horario. */
+export function opcionesRuta(): { stop_id: string; nombre: string }[] {
+  const { horario, modelo } = datos();
+  const ids = new Set(modelo.estaciones.map((e) => e.stop_id).filter((s) => horario.paradas[s]));
+  for (const r of Object.values(horario.rutas)) if (/^C-?[34]/i.test(r.linea)) for (const s of r.paradas) ids.add(s);
+  return [...ids].map((s) => ({ stop_id: s, nombre: corto(s) })).sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+}
+
+/** Primer tren directo desde la hora del reloj y su plan sin escalones con las averías abiertas de la demo. */
+export function rutaSinEscalones(origen: string, destino: string, reloj: string, todas: AveriaDemo[]): VistaRuta {
+  const { horario, modelo } = datos();
+  const ahora = aMinutos(reloj);
+  const abiertas = todas.filter((x) => (aMinutos(x.hora) <= ahora || x.previa) && !(x.cerrada !== null && aMinutos(x.cerrada) <= ahora)).map((x) => x.averia);
+  const viajes = viajesEntre(horario, origen, destino)
+    .map(({ viaje, i }) => ({ viaje, sale: viaje.paradas[i]![2] }))
+    .filter((x) => x.sale >= ahora)
+    .sort((a, b) => a.sale - b.sale);
+  const primero = viajes[0];
+  if (!primero || origen === destino) return { hay: false, tren: null, llegada: null, pasos: [], texto: SIN_RUTA };
+  const linea = `C-${primero.viaje.linea.replace(/^C-?/, "").replace(/[a-z]$/, "")}`;
+  const t = { origen, destino, linea, sale: aHora(primero.sale) };
+  const plan = planAlternativo(t, abiertas, horario, modelo, [], { irisConsultado: reloj });
+  if (plan.tipo === "solo_asistencia" || plan.pasos.length === 0) return { hay: false, tren: `${linea} de las ${t.sale}`, llegada: null, pasos: plan.pasos, texto: SIN_RUTA };
+  const sinConfirmar = (plan.datos ?? []).some((d) => !d.confirmado);
+  return {
+    hay: true, tren: `${linea} de las ${t.sale}`, llegada: plan.llegada, pasos: plan.pasos,
+    texto: sinConfirmar ? "Hay datos sin confirmar: no damos el viaje por accesible hasta confirmarlos. Si lo necesitas, pide asistencia." : "Hemos comprobado estación, ascensor y tren.",
+  };
+}

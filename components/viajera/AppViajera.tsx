@@ -12,6 +12,7 @@ import { Icono } from "../Icono";
 import { Camino } from "./Camino";
 import { InterruptorGrande, MarcoMovil } from "./MarcoMovil";
 import { Respuestas } from "./Respuestas";
+import { RutaLibre } from "./RutaLibre";
 import { ViaLibre } from "./ViaLibre";
 
 const aHHMM = (h: string) => h.padStart(5, "0");
@@ -233,7 +234,7 @@ function Borrar() {
 }
 
 /** Pantallas 5–7 de la viajera, enganchadas a la lógica real. */
-export function AppViajera({ pantalla, opciones }: { pantalla: "respuestas" | "camino" | "via-libre"; opciones: OpcionesAlta }) {
+export function AppViajera({ pantalla, opciones, estacionesRuta }: { pantalla: "respuestas" | "camino" | "via-libre"; opciones: OpcionesAlta; estacionesRuta?: { stop_id: string; nombre: string }[] }) {
   const { alta, escenario, registro } = useDemo();
   const { vista, cargando, aviso } = useVistaViajera();
   const e = escenarioDemo(escenario);
@@ -265,7 +266,7 @@ export function AppViajera({ pantalla, opciones }: { pantalla: "respuestas" | "c
   }
 
   if (pantalla === "camino") {
-    return <Camino vista={vista} volver="/" siguiente="/cau?paso=4" textoSiguiente={`Seguir la demo: el centro de control a las ${e.cierre.hora}`} pie={PIE_DEMO} cabecera={cab} />;
+    return <Camino vista={vista} volver="/" siguiente="/cau?paso=4" textoSiguiente={`Seguir la demo: el centro de control a las ${e.cierre.hora}`} pie={PIE_DEMO} cabecera={cab} extra={estacionesRuta && alta ? <RutaLibre estaciones={estacionesRuta} origenInicial={alta.origen} destinoInicial={alta.destino} /> : null} />;
   }
 
   if (vista.estado === "sin_avisos") {

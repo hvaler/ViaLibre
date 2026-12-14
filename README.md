@@ -59,6 +59,9 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
   guarda ningún número) y la lista de trayectos guardados con origen, destino, hora y canal («Usuarios ficticios»).
 - **Texto grande y contraste alto:** interruptor junto a «Lectura fácil» (letra de 20 px, texto #0D0F12 sobre blanco,
   bordes de 2 px), recordado en el navegador. `pnpm a11y` lo mide también activado.
+- **Rutas sin escalones a cualquier estación del piloto:** en `/camino`, origen y destino entre las estaciones de
+  `estaciones.json` y las paradas de la C-3 y la C-4; `planAlternativo` con la hora del reloj de la demo (o «No hay ruta
+  sin escalones: pide asistencia»).
 
 ## Arquitectura
 

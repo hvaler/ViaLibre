@@ -61,6 +61,9 @@ async function escenarioA(page: Page, tamano: string, tema: string) {
   await medir(page, "/ · acuse", "escenario", tamano, tema);
   await page.goto(`${BASE}/camino`);
   await medir(page, "/camino", "escenario", tamano, tema);
+  await page.getByRole("button", { name: "Buscar ruta sin escalones" }).click();
+  await page.getByText(/llegas a las|No hay ruta sin escalones|Hay datos sin confirmar|Hemos comprobado estación, ascensor y tren\./).first().waitFor({ timeout: 30_000 });
+  await medir(page, "/camino · ruta", "escenario", tamano, tema);
   await page.goto(`${BASE}/cau?paso=4`);
   await page.getByRole("button", { name: "Revisar el aviso" }).click();
   const si = page.getByRole("button", { name: /^Sí, es/ });
