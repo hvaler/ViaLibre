@@ -185,6 +185,8 @@ export const Escala = z.object({
   hoy: z.object({ subtitulo: z.string(), piezas: z.array(z.object({ nombre: z.string(), texto: z.string() })) }),
   red: z.object({
     etiqueta: z.string(),
+    /** Quién detecta la avería: Pulso (viajeros) e IRIS (personal). */
+    origenes: z.array(z.object({ nombre: z.string(), texto: z.string() })).optional(),
     fuentes: z.array(z.object({ nombre: z.string(), texto: z.string() })),
     nucleo: z.object({ nombre: z.string(), texto: z.string() }),
     salidas: z.array(z.object({ nombre: z.string(), texto: z.string() })),

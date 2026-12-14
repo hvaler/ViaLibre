@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { escenarioDemo } from "@/lib/demo/escenarios";
 import { useDemo } from "../Demo";
 import { Icono } from "../Icono";
+import { Pulso } from "./Pulso";
 
 const ALTURAS = [22, 40, 30, 52, 26, 46, 34, 56, 24, 42, 30, 48, 20, 38, 28, 44];
 const RETRASOS = [0.1, 0.5, 0.2, 0.7, 0.3, 0.9, 0.4, 0.6, 0.15, 0.8, 0.35, 0.55, 0.25, 0.75, 0.45, 0.95];
@@ -46,6 +47,9 @@ export function Llamada({ siguiente }: { siguiente: string }) {
           Llamada de demo · sin micrófono
         </span>
       </div>
+      <p style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>Los viajeros lo ven primero. El personal lo confirma.</p>
+      <Pulso />
+      <div className="muted fuerte">Segundo origen · Llamada al CAU · jefe de estación</div>
       <section className="card fade" aria-labelledby="ll-t" style={{ padding: 32, display: "flex", flexDirection: "column", gap: 24 }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 20px" }}>
           <div className="circ" style={{ width: 56, height: 56 }}>

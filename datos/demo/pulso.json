@@ -1,0 +1,9 @@
+{
+  "nota": "Pulso · simulado. Reportes de viajeros ficticios del escenario A (lunes 14/12): el ASCEN-03-C de Atocha no funciona.",
+  "reportes": [
+    { "viajero": "ficticio-1", "stop_id": "18000", "elemento": "ASCEN-03-C", "hora": "7:33" },
+    { "viajero": "ficticio-2", "stop_id": "18000", "elemento": "ASCEN-03-C", "hora": "7:34" },
+    { "viajero": "ficticio-3", "stop_id": "18000", "elemento": "ASCEN-03-C", "hora": "7:36" },
+    { "viajero": "ficticio-4", "stop_id": "18000", "elemento": "ASCEN-03-C", "hora": "7:37" }
+  ]
+}

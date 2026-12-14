@@ -43,6 +43,21 @@ export function Escala({ e }: { e: Escenario }) {
                 {s.red.etiqueta}
               </span>
             </div>
+            {s.red.origenes && (
+              <>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
+                  {s.red.origenes.map((f) => (
+                    <div className="nd" key={f.nombre}>
+                      <b>{f.nombre}</b>
+                      <span>{f.texto}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="ar" aria-hidden="true">
+                  ↓ ↓
+                </div>
+              </>
+            )}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))", gap: 12, alignItems: "stretch" }}>
               {geofabrik && osm2pgsql && (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>

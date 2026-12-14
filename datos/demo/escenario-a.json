@@ -1211,6 +1211,16 @@
     },
     "red": {
       "etiqueta": "Propuesta: no construido el 14/12",
+      "origenes": [
+        {
+          "nombre": "Pulso · viajeros",
+          "texto": "Los viajeros lo ven primero: con 3 o más, se prepara la alternativa (simulado)."
+        },
+        {
+          "nombre": "IRIS · personal",
+          "texto": "El personal lo confirma: solo entonces sale el aviso. Si está en los dos, gana IRIS."
+        }
+      ],
       "fuentes": [
         {
           "nombre": "Geofabrik",
@@ -1257,12 +1267,12 @@
       {
         "icono": "escudo",
         "titulo": "Seguridad",
-        "texto": "La IA propone, las reglas priorizan y la persona decide. Las claves, solo en el servidor."
+        "texto": "La IA propone, las reglas priorizan y la persona decide. Lo no confirmado no se presenta como accesible. Las claves, solo en el servidor."
       },
       {
         "icono": "candado",
         "titulo": "Privacidad",
-        "texto": "Solo «necesito acceso sin escalones» o «evito escaleras». Consentimiento explícito y sin nombre."
+        "texto": "Solo guardamos lo que eliges, tu trayecto y la hora. Consentimiento explícito y sin nombre."
       },
       {
         "icono": "persona",

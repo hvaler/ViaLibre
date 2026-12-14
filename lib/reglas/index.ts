@@ -7,3 +7,4 @@ export * from "./horario";
 export * from "./plan";
 export * from "./texto";
 export * from "./viajeros";
+export * from "./pulso";

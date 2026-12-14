@@ -131,6 +131,7 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 | `llegare` | Hora de llegada del plan frente a la del tren habitual, con el retraso de `trip_updates` (Marta: 8:37, +14 min) |
 | `viajerosAfectados` | Solo los trayectos que llegan, salen o transbordan en el andén afectado, con su perfil («sin escalones» o «evito escaleras»); aviso a la hora de salida − 8 min; uno por avería y trayecto |
 | `estadoAveria` | Más de 24 h sin cambios → «requiere revisión» |
+| `agruparPulso`, `fusionarFuentes`, `sePuedeAvisar` (`pulso.ts`) | **Pulso · simulado**: con 3 viajeros distintos o más, la incidencia se valida y la alternativa se prepara sin enviarla. Si la misma avería (estación + código) está en Pulso y en IRIS, gana IRIS y no se duplica. El aviso solo sale con la confirmación de IRIS |
 
 ## 9. Seguridad
 
@@ -220,7 +221,7 @@ mejore la comunidad. Eso exige revisar la licencia ODbL y la política de Renfe.
 | Códigos ASCEN | **Real** (inventario de Renfe) |
 | Duración, prioridad y duplicados de noviembre | **Real** (Excel de Renfe, M2) |
 | Asignación ascensor ↔ tramo | **Supuesto** (sin plano oficial), salvo lo confirmado por avisos reales |
-| IRIS y CAU | **Simulado** |
+| IRIS, CAU y Pulso | **Simulado** |
 | Viajeros y trayectos | **Ficticios** |
 | Regla de prioridad | **Simulada** (Renfe lo autorizó) |
 
