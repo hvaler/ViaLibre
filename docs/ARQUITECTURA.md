@@ -131,6 +131,9 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 | `llegare` | Hora de llegada del plan frente a la del tren habitual, con el retraso de `trip_updates` (Marta: 8:37, +14 min) |
 | `viajerosAfectados` | Solo los trayectos que llegan, salen o transbordan en el andén afectado, con su perfil («sin escalones» o «evito escaleras»); aviso a la hora de salida − 8 min; uno por avería y trayecto |
 | `estadoAveria` | Más de 24 h sin cambios → «requiere revisión» |
+| `estadoReporte` (`reporte.ts`) | **Pulso · simulado**: un reporte de viajera queda «Pulso · reportada por viajeros · pendiente de confirmar» hasta 3 reportes del mismo elemento (`UMBRAL_PULSO`) o la confirmación del personal en IRIS («Pulso · verificada»). Nunca cambia una ruta a «accesible» |
+| `proximosTrenes` (`lib/servidor/vistas.ts`) | Los 4 siguientes trenes de origen a destino (misma línea y sentido) desde la hora del reloj de la demo, del GTFS real, con `wheelchair_accessible`. Desde Parla a las 7:50, el primero accesible es la C-4 de las 7:55 (prueba) |
+| `personasAyudadas`, `anadirReciente` (`lib/demo/rutas.ts`) | Contador **simulado**: trayectos avisados distintos de la sesión + asistencias simuladas enviadas. Recientes: últimas 5 búsquedas, sin repetir |
 | `comprobarSolicitud` (`asistencia.ts`) | **Renfe Atendo · simulado**: la solicitud de asistencia necesita estación, tipo de ayuda (cuatro), punto de encuentro (tres), tren y hora H:MM. El acuse nunca promete la asistencia: «Te confirmaremos si hay personal disponible» |
 | `agruparPulso`, `fusionarFuentes`, `sePuedeAvisar` (`pulso.ts`) | **Pulso · simulado**: con 3 viajeros distintos o más, la incidencia se valida y la alternativa se prepara sin enviarla. Si la misma avería (estación + código) está en Pulso y en IRIS, gana IRIS y no se duplica. El aviso solo sale con la confirmación de IRIS |
 
@@ -231,6 +234,8 @@ mejore la comunidad. Eso exige revisar la licencia ODbL y la política de Renfe.
 | Asignación ascensor ↔ tramo | **Supuesto** (sin plano oficial), salvo lo confirmado por avisos reales |
 | IRIS, CAU y Pulso | **Simulado** |
 | Solicitud a Renfe Atendo y aviso por WhatsApp | **Simulado** (no se envía nada; no se pide teléfono) |
+| Reportes de incidencia de la viajera, «Avisar al personal de la estación» y el contador «Hoy Vía Libre ha ayudado a N personas» | **Simulado** |
+| Próximos trenes y «Llamar al 112» | **Real** (GTFS de Renfe; enlace `tel:112`) |
 | Modelo 3D de Atocha (geometría, entreplanta, rampa) | **Supuesto** (plano del equipo, sin plano oficial) |
 | Viajeros y trayectos | **Ficticios** |
 | Regla de prioridad | **Simulada** (Renfe lo autorizó) |
@@ -305,7 +310,8 @@ DemoProvider (sessionStorage) ──►  app/acciones.ts  ("use server", zod, l�
   averías y avisos de la sesión,      ├─ accionRegistrar  ─► POST /api/averias          ┐ + Authorization:
   alta de la viajera                  ├─ accionCerrar     ─► POST /api/averias/…/cerrar ┘   Bearer VL_CLAVE_OPERADOR
                                       ├─ accionViajera    ─► lib/servidor/vistas.ts ─► lib/reglas/
-                                      └─ accionRuta       ─► rutaSinEscalones() ─► planAlternativo (Fase 2)
+                                      ├─ accionRuta       ─► rutaSinEscalones() ─► planAlternativo + proximosTrenes (Fase 2)
+                                      └─ accionReportar   ─► EntradaReporte (zod) ─► estadoReporte (Pulso · simulado)
 ```
 
 - **Ninguna clave sale del navegador.** Registrar y cerrar los llaman Server Actions (`app/acciones.ts`): el servidor
@@ -375,6 +381,33 @@ Todo en la pestaña o en funciones puras; ninguna pieza nueva guarda datos en el
   estaciones (`opcionesRuta()`) son las de `datos/estaciones.json` y las paradas de la C-3 y la C-4 del horario.
   Sin tren directo o con plan «solo asistencia»: «No hay ruta sin escalones: pide asistencia.». **Límite conocido:** no
   busca trayectos con transbordo (propuesta). Prueba en `lib/servidor/ruta.test.ts`.
+
+### Viajera (14/12, 16:30–17:00)
+
+- **Próximos trenes:** `proximosTrenes(origen, destino, reloj)` en `lib/servidor/vistas.ts`, devuelto dentro de la
+  respuesta de `accionRuta` (`VistaRuta.proximos`). Cada tren lleva hora, línea, destino del viaje y «tren
+  accesible» / «tren no accesible» / «accesibilidad sin dato» con icono y texto. Fuente al pie: «Horario GTFS de Renfe
+  (CC BY 4.0)». Solo en el resultado de una ruta en `/camino`.
+- **SOS:** `components/viajera/Sos.tsx` en la cabecera de `MarcoMovil` (todas las pantallas de la viajera). Diálogo
+  nativo `<dialog>` con `showModal()`: el resto de la página queda inerte (foco atrapado) y Escape cierra. Opciones:
+  «Llamar al 112» (`tel:112`, real), «Avisar al personal de la estación · simulado» (solo un mensaje en pantalla) y el
+  formulario de Renfe Atendo (sin precargar dentro del diálogo). No llama a ninguna API.
+- **Inicio de la viajera:** contador «Hoy Vía Libre ha ayudado a N personas · simulado» (`personasAyudadas` con las
+  averías de la sesión y las asistencias enviadas). «Mis rutas habituales» suma el alta y las rutas añadidas con
+  «Añadir a mis rutas habituales». «Recientes»: últimas 5 búsquedas de «Otra ruta sin escalones». Rutas, recientes y
+  asistencias viven en `localStorage` (`vl-rutas`, `vl-recientes`, `vl-asistencias`), leídas y escritas con
+  try/catch (`leerLista`, `guardarLista`); son de usuarios ficticios y nunca van al servidor.
+- **Reportar incidencia (Pulso · simulado):** `components/viajera/Reportar.tsx` en `/camino`. Estación (las de
+  `datos/estaciones.json`), qué falla («Ascensor», «Escalera mecánica», «Tornos o paso sin escalones», «Acceso a la
+  calle», «Otros»), cuál (`elementosReporte()`: ascensores, escaleras y tramos sin escalones del modelo) y texto. La
+  Server Action `accionReportar` valida con zod (`EntradaReporte` en `lib/reglas/reporte.ts`: texto de 280
+  caracteres como máximo; los campos que no son del esquema, como un teléfono, se descartan), aplica el límite de 60
+  por minuto e IP y devuelve el estado con `estadoReporte(previos + 1, confirmadaIris)`. **No guarda nada en el
+  servidor ni toca el plan:** lo no confirmado nunca cambia una ruta a «accesible». **Límite conocido:** los 3
+  reportes del umbral se cuentan en la pestaña (`previos`), no entre viajeros distintos; en producción haría falta
+  agregarlos en el servidor (propuesta, como Pulso en la sección 8).
+- **No construido en este tramo:** trenes moviéndose sobre los `shapes` del mapa («posición según horario ·
+  simulado») y el selector de estaciones en 3D (Sol, Nuevos Ministerios).
 
 ## 18. Decisiones y alternativas descartadas
 
