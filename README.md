@@ -9,6 +9,8 @@ M3: se fija a las 17:45].
 > viajera: [/](https://via-libre-one.vercel.app/)) · [Notebook M2](analisis/m2-incidencias.ipynb) ·
 > Código: [github.com/hvaler/ViaLibre](https://github.com/hvaler/ViaLibre)
 >
+> [Presentación (PDF)](presentacion/via-libre-equipo4.pdf) · [Demo en vídeo](presentacion/demo-via-libre.mp4)
+>
 > Documentación: [Técnica](docs/TECNICA.md) · [Arquitectura](docs/ARQUITECTURA.md) · [Funcional](docs/FUNCIONAL.md) ·
 > [Seguridad](docs/SEGURIDAD.md) · [Privacidad](docs/PRIVACIDAD.md) · [Accesibilidad](docs/ACCESIBILIDAD.md) ·
 > [Datos](docs/DATOS.md) · [API](docs/API.md)
