@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, type Page } from "playwright";
 
 const BASE = (process.argv[2] ?? "https://via-libre-one.vercel.app").replace(/\/$/, "");
-const RUTAS = ["/", "/camino", "/via-libre", "/tres-personas", "/cau", "/cau/resultados", "/cau/escala"];
+const RUTAS = ["/", "/camino", "/tu-viaje", "/via-libre", "/tres-personas", "/cau", "/cau/resultados", "/cau/escala"];
 const TAMANOS = [
   { nombre: "móvil", width: 390, height: 844 },
   { nombre: "escritorio", width: 1440, height: 900 },
