@@ -10,7 +10,7 @@ M3: se fija a las 17:45].
 ## El problema
 
 Cuando se avería un ascensor de Cercanías, quien no puede usar escaleras se entera al llegar. En noviembre de 2026,
-una avería de ascensor tardó de mediana **11,7 horas** en resolverse (692 averías de elevadores en un mes). Renfe ya
+una avería de ascensor tardó de mediana **11,8 horas** en resolverse (692 averías de elevadores en un mes). Renfe ya
 publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por estación y sin decir qué hacer.
 
 ## La solución
