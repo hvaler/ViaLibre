@@ -33,3 +33,6 @@ public/marca/
 
 # Hilo de trabajo local (no se publica)
 _hilo/
+
+# Caché de descargas (GTFS)
+.cache/

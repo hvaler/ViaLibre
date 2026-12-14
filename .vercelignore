@@ -12,3 +12,4 @@ _hilo/
 *.xlsx
 *.pdf
 .env*
+.cache/
