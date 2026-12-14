@@ -317,7 +317,9 @@ DemoProvider (sessionStorage) ──►  app/acciones.ts  ("use server", zod, l�
   añade `Authorization: Bearer <VL_CLAVE_OPERADOR>` y llama al manejador de la ruta en el mismo proceso. Antes de cada
   despliegue se comprueba que `gsk_`, `GROQ_API_KEY` y `VL_CLAVE_OPERADOR` no aparecen en `.next/static`.
   **Límite conocido:** una Server Action es un punto de entrada público, así que la clave del operador protege la API
-  REST, no las pantallas de la demo. En producción haría falta inicio de sesión del operador (propuesta).
+  REST, no las pantallas de la demo. Para acotarlo, las acciones nunca usan la sesión de la API («api»): solo
+  registran y cierran averías de su propia sesión de demo, y la copia del cierre solo se acepta en sesiones de demo.
+  En producción haría falta inicio de sesión del operador (propuesta).
 - **Servidor sin estado.** La sesión de demo (escenario, reloj, averías, avisos y alta) vive en la pestaña. «IRIS ·
   simulado» guarda cada avería con su `sesion`, así que dos demos a la vez no chocan. Si el cierre llega a otra
   instancia que no tiene la avería, la pestaña envía su copia (avería y avisos, máx. 50) y se restaura.

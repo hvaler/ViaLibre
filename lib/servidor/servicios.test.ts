@@ -22,6 +22,13 @@ describe("cerrar", () => {
     expect(avisos.every((x) => x.tipo === "via_libre" && x.hora === "10:05")).toBe(true);
   });
 
+  it("no acepta copia en la sesión de la API: la copia solo vale para sesiones de demo", () => {
+    const a = averiaLocal("VL-T-003", { stop_id: "18101", elemento: "ASCEN-01", personas_dentro: "no", estado: "parado", anden: null }, []);
+    const r = cerrar(a.id, { confirmado: true, sesion: "api", copia: { averia: a, avisos: [] } });
+    expect(r.status).toBe(400);
+    expect(iris.obtener(a.id)).toBeUndefined();
+  });
+
   it("no cierra una avería de otra sesión", () => {
     const a = averiaLocal("VL-T-002", { stop_id: "18101", elemento: "ASCEN-04", personas_dentro: "no", estado: "parado", anden: null }, []);
     iris.guardar(a, "sesion-uno");

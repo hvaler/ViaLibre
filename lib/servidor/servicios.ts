@@ -117,6 +117,8 @@ export const PeticionCerrar = z.object({
 });
 
 export function cerrar(id: string, p: z.infer<typeof PeticionCerrar>): { status: number; cuerpo: unknown } {
+  // La copia solo vale para sesiones de demo: nunca entra en las averías de la API.
+  if (p.copia && p.sesion === SESION_API) return { status: 400, cuerpo: { error: "La copia solo se acepta en una sesión de demo." } };
   if (!iris.obtener(id) && p.copia && p.copia.averia.id === id) {
     iris.guardar(p.copia.averia, p.sesion);
     iris.avisar(p.copia.avisos.filter((x) => x.averia_id === id));

@@ -1,4 +1,5 @@
 "use server";
+
 /**
  * Acciones del servidor de la demo enganchada (M3b). Las pantallas nunca llaman a la API con la clave del operador:
  * registrar y cerrar pasan por aquí, que llama a los manejadores de la API en el propio servidor con
@@ -8,6 +9,7 @@
  * sesión de demo (averías, avisos y alta).
  */
 import { headers } from "next/headers";
+import { SESION_API } from "@/lib/servidor/contexto";
 import { z } from "zod";
 import { POST as postAveria } from "@/app/api/averias/route";
 import { POST as postCerrar } from "@/app/api/averias/[id]/cerrar/route";
@@ -36,7 +38,11 @@ async function limitar(lim: ReturnType<typeof limitador>): Promise<string | null
   return r ? "Demasiadas peticiones seguidas. Espera un minuto y vuelve a probar." : null;
 }
 
-const Sesion = z.string().regex(/^[a-z0-9-]{1,64}$/);
+/**
+ * Sesión de demo de la pestaña. Nunca la de la API REST («api»): así una acción, que añade la clave del operador en el
+ * servidor, solo puede registrar o cerrar averías de su propia sesión de demo, nunca las de la API.
+ */
+const Sesion = z.string().regex(/^[a-z0-9-]{8,64}$/).refine((s) => s !== SESION_API, "Sesión reservada.");
 const Averias = z.array(AveriaDemo).max(10);
 
 function mal(e: z.ZodError): { ok: false; error: string } {
