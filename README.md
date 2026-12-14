@@ -55,6 +55,8 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
 
 - **Pedir asistencia a Renfe Atendo (simulado):** formulario accesible en las pantallas 5 y 6 (estación, tipo de ayuda,
   punto de encuentro, tren y hora precargados). No envía nada a Renfe ni promete la asistencia.
+- **Canal del aviso y «Mis rutas habituales»:** en el alta, «En la app» o «Por WhatsApp · simulado» (no se pide ni se
+  guarda ningún número) y la lista de trayectos guardados con origen, destino, hora y canal («Usuarios ficticios»).
 
 ## Arquitectura
 

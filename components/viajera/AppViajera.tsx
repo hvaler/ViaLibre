@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { accionViajera } from "@/app/acciones";
 import { escenarioDemo } from "@/lib/demo/escenarios";
 import { altaPorDefecto, NECESIDADES, type Alta as TAlta, type Necesidad, type OpcionesAlta, type VistaViajera } from "@/lib/demo/vista";
+import { CANALES, NOTA_CANAL, rutasHabituales, type Canal } from "@/lib/demo/rutas";
 import { PIE_DEMO } from "../Atribucion";
 import { useDemo } from "../Demo";
 import { Icono } from "../Icono";
@@ -84,12 +85,13 @@ function Alta({ opciones }: { opciones: OpcionesAlta }) {
   const [tren, setTren] = useState("7:55");
   const [casa, setCasa] = useState("7:45");
   const [acepto, setAcepto] = useState(false);
+  const [canal, setCanal] = useState<Canal>("app");
   const elegido = trenes.find((t) => t.sale === tren) ?? trenes[0];
   const nombre = (s: string) => [...opciones.estaciones, ...opciones.destinos].find((x) => x.stop_id === s)?.nombre ?? s;
 
   const guardar = () => {
     if (!elegido || !acepto || !perfil) return;
-    guardarAlta({ perfil, necesidades: NECESIDADES.filter((x) => necesidades.includes(x)), origen, destino, linea: elegido.linea, sale: elegido.sale, sale_de_casa: casa, consentimiento: true });
+    guardarAlta({ perfil, necesidades: NECESIDADES.filter((x) => necesidades.includes(x)), origen, destino, linea: elegido.linea, sale: elegido.sale, sale_de_casa: casa, canal, consentimiento: true });
   };
 
   return (
@@ -153,6 +155,18 @@ function Alta({ opciones }: { opciones: OpcionesAlta }) {
           <label htmlFor="alta-casa">Sales de casa a las</label>
           <input id="alta-casa" type="time" value={aHHMM(casa)} onChange={(ev) => ev.target.value && setCasa(deHHMM(ev.target.value))} />
         </div>
+        <fieldset className="campo">
+          <legend>¿Por dónde quieres el aviso?</legend>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 6 }}>
+            {(Object.keys(CANALES) as Canal[]).map((c) => (
+              <label key={c} className="opcion">
+                <input type="radio" name="canal" value={c} checked={canal === c} onChange={() => setCanal(c)} aria-describedby="alta-canal-n" />
+                {CANALES[c]}
+              </label>
+            ))}
+          </div>
+          <p id="alta-canal-n" className="muted" style={{ margin: "4px 0 0" }}>{NOTA_CANAL}</p>
+        </fieldset>
         <label className="opcion" style={{ alignItems: "flex-start", fontWeight: 400 }}>
           <input type="checkbox" checked={acepto} onChange={(ev) => setAcepto(ev.target.checked)} style={{ marginTop: 2 }} />
           <span>
@@ -182,6 +196,29 @@ function VerConMarta() {
     <button className="btn btn-s" type="button" onClick={() => guardarAlta(altaPorDefecto(escenarioDemo(escenario).perfil))}>
       Ver con el trayecto de Marta (usuaria ficticia)
     </button>
+  );
+}
+
+/** «Mis rutas habituales»: los trayectos guardados de la demo, con origen, destino, hora y canal. */
+function MisRutas({ opciones }: { opciones: OpcionesAlta }) {
+  const { alta } = useDemo();
+  const nombre = (s: string) => [...opciones.estaciones, ...opciones.destinos].find((x) => x.stop_id === s)?.nombre ?? s;
+  const rutas = rutasHabituales([alta], nombre);
+  if (!rutas.length) return null;
+  return (
+    <section className="card" aria-labelledby="mis-rutas-t" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
+        <h2 id="mis-rutas-t" style={{ margin: 0, fontSize: 20 }}>Mis rutas habituales</h2>
+        <span className="tag"><Icono nombre="persona" tam={18} />Usuarios ficticios</span>
+      </div>
+      <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 6 }}>
+        {rutas.map((r, i) => (
+          <li key={i}>
+            <span className="fuerte">{r.origen} → {r.destino}</span> · {r.linea} de las {r.hora} · Aviso: {r.canal}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -255,10 +292,11 @@ export function AppViajera({ pantalla, opciones }: { pantalla: "respuestas" | "c
             Seguir la demo: el aviso al centro de control
           </Link>
         )}
+        <MisRutas opciones={opciones} />
         <Borrar />
       </MarcoMovil>
     );
   }
 
-  return <Respuestas v={vista.viajera} pie={PIE_DEMO} siguiente="/camino" cabecera={cab} pieExtra={<Borrar />} facilInicial={Boolean(alta?.necesidades?.includes("lectura fácil"))} />;
+  return <Respuestas v={vista.viajera} pie={PIE_DEMO} siguiente="/camino" cabecera={cab} pieExtra={<><MisRutas opciones={opciones} /><Borrar /></>} facilInicial={Boolean(alta?.necesidades?.includes("lectura fácil"))} />;
 }

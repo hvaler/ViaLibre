@@ -22,6 +22,8 @@ export const Alta = z.object({
   sale_de_casa: Hora,
   /** Lo que marca en el alta. Los avisos usan el perfil (sin escalones o evito escaleras); el resto se guarda y se muestra. */
   necesidades: z.array(z.enum(NECESIDADES)).max(5).optional(),
+  /** Por dónde quiere el aviso. WhatsApp es simulado: no se pide ni se guarda ningún número. */
+  canal: z.enum(["app", "whatsapp"]).optional(),
   consentimiento: z.literal(true, { error: "Hace falta tu consentimiento para guardar el trayecto." }),
 });
 export type Alta = z.infer<typeof Alta>;
