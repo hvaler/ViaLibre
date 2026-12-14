@@ -229,8 +229,8 @@ def fronteras():
     s.flecha("M475 432 V441 H880 V146 H916")
     s.flecha("M916 380 H840")
     s.p.append(f'  <rect x="20" y="520" width="300" height="60" rx="8" fill="{NEUTRO}"/>')
-    s.texto(34, 546, "Comprobado antes de desplegar: ni gsk_,", 14)
-    s.texto(34, 566, "ni los nombres de las claves en .next/static", 14)
+    s.texto(34, 546, "Comprobado antes de desplegar: ni claves", 14)
+    s.texto(34, 566, "ni sus nombres en .next/static", 14)
     s.leyenda(900, 500, ["construido", "simulado"])
     s.guardar("fronteras.svg")
 

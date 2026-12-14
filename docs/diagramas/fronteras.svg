@@ -69,8 +69,8 @@
   <path d="M475 432 V441 H880 V146 H916" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
   <path d="M916 380 H840" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
   <rect x="20" y="520" width="300" height="60" rx="8" fill="#F1F2F8"/>
-  <text x="34" y="546" font-size="14" font-weight="400" fill="#0D0F12">Comprobado antes de desplegar: ni gsk_,</text>
-  <text x="34" y="566" font-size="14" font-weight="400" fill="#0D0F12">ni los nombres de las claves en .next/static</text>
+  <text x="34" y="546" font-size="14" font-weight="400" fill="#0D0F12">Comprobado antes de desplegar: ni claves</text>
+  <text x="34" y="566" font-size="14" font-weight="400" fill="#0D0F12">ni sus nombres en .next/static</text>
   <rect x="900" y="500" width="200" height="76" rx="8" fill="#FFFFFF" stroke="#E5ECF1"/>
   <text x="914" y="520" font-size="14" font-weight="700" fill="#0D0F12">Leyenda</text>
   <rect x="914" y="530" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>

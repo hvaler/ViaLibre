@@ -12,7 +12,7 @@
 | `VL_CLAVE_OPERADOR` | Variables de entorno de Vercel (Production) y `.env.local` | `operador()` en `lib/servidor/http.ts`; las Server Actions la añaden en el servidor |
 
 - `.env*` está en `.gitignore` desde el primer commit (solo `.env.example`, sin valores, entra en git).
-- Las pantallas llaman a Server Actions; nunca a la API con la clave. Antes de cada despliegue se busca `gsk_`,
+- Las pantallas llaman a Server Actions; nunca a la API con la clave. Antes de cada despliegue se busca el prefijo de las claves de Groq,
   `GROQ_API_KEY` y `VL_CLAVE_OPERADOR` en `.next/static` (el código del cliente): el 14/12 no aparecen.
 
 ## Entradas no fiables

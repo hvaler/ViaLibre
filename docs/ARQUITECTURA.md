@@ -298,7 +298,7 @@ DemoProvider (sessionStorage) ──►  app/acciones.ts  ("use server", zod, l�
 
 - **Ninguna clave sale del navegador.** Registrar y cerrar los llaman Server Actions (`app/acciones.ts`): el servidor
   añade `Authorization: Bearer <VL_CLAVE_OPERADOR>` y llama al manejador de la ruta en el mismo proceso. Antes de cada
-  despliegue se comprueba que `gsk_`, `GROQ_API_KEY` y `VL_CLAVE_OPERADOR` no aparecen en `.next/static`.
+  despliegue se comprueba que ni el prefijo de las claves de Groq ni `GROQ_API_KEY` ni `VL_CLAVE_OPERADOR` aparecen en `.next/static`.
   **Límite conocido:** una Server Action es un punto de entrada público, así que la clave del operador protege la API
   REST, no las pantallas de la demo. Para acotarlo, las acciones nunca usan la sesión de la API («api»): solo
   registran y cierran averías de su propia sesión de demo, y la copia del cierre solo se acepta en sesiones de demo.
