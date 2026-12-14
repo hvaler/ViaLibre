@@ -60,7 +60,7 @@ entregues un diagrama que falle.
 - **Datos no abiertos:** el Excel de incidencias y el inventario de ascensores no se copian; solo se dan agregados.
 - **Tono: soluciones, no culpas.** No se escribe «Renfe se contradice». Se escribe «Vía Libre comprueba que todo el
   viaje es accesible (estación, ascensor y tren) antes de recomendar nada».
-- **Secretos:** nunca se pega el valor de una clave. Se nombra la variable (`ANTHROPIC_API_KEY`) y dónde vive
+- **Secretos:** nunca se pega el valor de una clave. Se nombra la variable (`GROQ_API_KEY`) y dónde vive
   (variables de entorno de Vercel).
 - Atribuciones al pie de `DATOS.md` y del README: «Origen de los datos: Renfe Operadora (CC BY 4.0)», «Powered by
   CRTM», «© OpenStreetMap».

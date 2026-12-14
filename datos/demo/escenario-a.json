@@ -766,7 +766,7 @@
           "texto": "Accesos, vestíbulos y andenes de cada estación."
         },
         {
-          "nombre": "API de Claude",
+          "nombre": "API de Groq",
           "texto": "Entiende la llamada y propone los campos."
         }
       ]

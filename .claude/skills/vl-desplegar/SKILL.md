@@ -23,21 +23,21 @@ pnpm test                         # todas las pruebas pasan
 pnpm build                        # el build de producción compila
 git status --short                # nada sin commit: se despliega lo que está en el commit
 git ls-files | grep -Ei '(^|/)\.env|privado|incidencias.*\.xlsx|inventario' && echo "✗ ARCHIVO PRIVADO EN GIT"
-grep -rIl 'sk-ant-' --exclude-dir=node_modules . && echo "✗ CLAVE EN EL CÓDIGO"
-grep -rIl -e 'sk-ant-' -e 'ANTHROPIC_API_KEY' .next/static 2>/dev/null && echo "✗ CLAVE EN EL CLIENTE"
+grep -rIl 'gsk_' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.claude . && echo "✗ CLAVE EN EL CÓDIGO"
+grep -rIl -e 'gsk_' -e 'GROQ_API_KEY' .next/static 2>/dev/null && echo "✗ CLAVE EN EL CLIENTE"
 ```
 
-Si algo sale con ✗, **no se despliega**: se arregla primero. La clave de Anthropic solo se usa en código de servidor
+Si algo sale con ✗, **no se despliega**: se arregla primero. La clave de Groq solo se usa en código de servidor
 (`app/api/**`, `lib/**` importado desde el servidor) y nunca con el prefijo `NEXT_PUBLIC_`.
 
 ## Variables de entorno
 
-- `ANTHROPIC_API_KEY` vive **solo** en Vercel (Production y Preview) y en `.env.local` (en `.gitignore`).
-- **No se exporta en la terminal donde corre Claude Code**: Claude Code pasaría a cobrar por API en lugar de usar
-  el plan. Por eso tampoco se pasa por un comando de esta sesión.
+- `GROQ_API_KEY` vive **solo** en Vercel (Production y Preview) y en `.env.local` (en `.gitignore`).
+- **No pasa por la conversación con el asistente**: ni se pega en el chat ni se exporta en un comando de esta
+  sesión, para que el valor no quede en ningún registro.
 - La persona que tiene la clave la añade en el panel de Vercel (Project → Settings → Environment Variables) o
   ejecutando ella misma, con el prefijo `!` en el prompt:
-  `! vercel env add ANTHROPIC_API_KEY production`
+  `! vercel env add GROQ_API_KEY production`
 - Comprobar que existe (sin ver el valor): `vercel env ls`.
 - Tras añadir o cambiar una variable hay que volver a desplegar.
 

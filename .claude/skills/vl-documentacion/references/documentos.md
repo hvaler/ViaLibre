@@ -4,7 +4,7 @@ Cada documento empieza con una línea de estado: `> Estado a DD/MM HH:MM · moda
 propuesta`. Ninguno pasa de unas 2 páginas: el jurado no lee más.
 
 ## TECNICA.md
-1. Pila con versiones reales (`package.json`): Next.js, TypeScript, Vitest, zod, Leaflet, SDK de Anthropic.
+1. Pila con versiones reales (`package.json`): Next.js, TypeScript, Vitest, zod, Leaflet, SDK de Groq (modelo `openai/gpt-oss-120b`).
 2. Carpetas y qué hay en cada una (árbol de 2 niveles).
 3. Cómo ejecutarlo: `pnpm install`, `pnpm dev`, `pnpm test`, variables de entorno (nombres, nunca valores).
 4. Pruebas: cuántas hay, qué cubren y el resultado de la última ejecución.
@@ -27,7 +27,7 @@ propuesta`. Ninguno pasa de unas 2 páginas: el jurado no lee más.
 5. Lo que no hace (alcance), dicho claro.
 
 ## SEGURIDAD.md
-1. Diagrama `fronteras.svg`: navegador / servidor de Vercel / API de Claude / fuentes públicas.
+1. Diagrama `fronteras.svg`: navegador / servidor de Vercel / API de Groq / fuentes públicas.
 2. Secretos: qué variables hay, dónde viven y que nunca llegan al cliente.
 3. Entradas no fiables (texto de la llamada, feeds externos) → validación zod; el modelo no ejecuta acciones.
 4. Inyección de instrucciones: la transcripción va como dato y la salida del modelo pasa por las reglas.

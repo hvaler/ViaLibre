@@ -52,7 +52,7 @@ flowchart LR
   end
   subgraph CAU["CAU · Vía Libre (escritorio)"]
     VOZ["Transcripción de la llamada<br/>(de demo; sin micrófono en directo)"]
-    IA["Clasificador IA<br/>Claude · salida estructurada"]
+    IA["Clasificador IA<br/>Groq · gpt-oss-120b<br/>salida estructurada"]
     REG["Motor de reglas<br/>lib/reglas · determinista"]
     OP["Operador<br/>confirma / pregunta"]
   end
@@ -88,7 +88,7 @@ flowchart LR
 | **Incidencias de noviembre** (Excel de Renfe) | 4.090 incidencias reales con tipología y prioridad | Facilitado al equipo | Uso en el hackathon; solo se publican agregados | M2: duración real, prioridad, duplicados |
 | **OpenStreetMap** (teselas) | Mapa exterior | Teselas públicas (uso moderado) | ODbL · «© OpenStreetMap» | Mapa del escenario B |
 | **Valhalla** (opcional) | Ruta a pie con perfil de silla de ruedas | Servidor público de demostración | ODbL (datos OSM) | Ruta a pie a la estación alternativa (escenario de reserva) |
-| **API de Claude** | Transcripción → campos | Clave en el servidor | — | Clasificación |
+| **API de Groq** (`openai/gpt-oss-120b`) | Transcripción → campos | Clave en el servidor | — | Clasificación |
 | **Web Speech API** | Texto → voz en es-ES (solo salida) | Navegador | — | «Leer en voz alta» |
 
 **Reglas de consumo:**
@@ -145,7 +145,7 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 
 | Riesgo | Medida |
 |---|---|
-| Fuga de la clave de la API | `ANTHROPIC_API_KEY` solo en variables de entorno de Vercel y en `.env.local` (fuera de git). Llamadas solo desde el servidor. `.gitignore` con `.env*` antes del primer commit |
+| Fuga de la clave de la API | `GROQ_API_KEY` solo en variables de entorno de Vercel y en `.env.local` (fuera de git). Llamadas solo desde el servidor. `.gitignore` con `.env*` antes del primer commit |
 | Inyección de instrucciones en la transcripción | La transcripción se trata como **dato**, entre delimitadores y sin capacidad de acción. La salida del modelo se valida con un esquema (zod) y contra el inventario. El modelo no puede registrar, avisar ni cerrar: solo propone |
 | Abuso del endpoint de clasificación (coste) | Límite por IP, longitud máxima de la transcripción y modo demo con respuestas guardadas |
 | Datos de terceros | El Excel y el inventario **no se suben** al repositorio público. Solo se publican agregados |

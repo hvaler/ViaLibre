@@ -20,7 +20,7 @@
   <!-- Caja -->
   <rect x="44" y="76" width="320" height="64" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
   <text x="60" y="104" font-size="16" font-weight="600" fill="#0D0F12">Clasificador IA</text>
-  <text x="60" y="126" font-size="14" fill="#40474E">Claude · salida estructurada</text>
+  <text x="60" y="126" font-size="14" fill="#40474E">Groq · salida estructurada</text>
   <!-- Flecha -->
   <path d="M364 108 H460" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
 </svg>

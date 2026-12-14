@@ -9,7 +9,7 @@ Repositorio público (MIT) del Hackathon Renfe Digital 2026, creado el 14/12/202
 2. **Lo que se ve sale de las APIs.** Cada fuente externa tiene un adaptador en `lib/fuentes/` con caché, tiempo
    máximo de espera, validación del esquema (zod) y copia local fechada en `datos/`. No se suponen campos: se
    inspeccionan. En el GTFS de Renfe, cabeceras y valores traen espacios: recortar.
-3. **Secretos:** `ANTHROPIC_API_KEY` y demás claves solo en variables de entorno. Nunca en el código, en el cliente
+3. **Secretos:** `GROQ_API_KEY` y demás claves solo en variables de entorno. Nunca en el código, en el cliente
    ni en git. `.env*` en `.gitignore` desde el primer commit.
 4. **Datos de Renfe no abiertos** (Excel de incidencias, inventario de ascensores): nunca en el repositorio. Solo
    agregados en `datos-publicos/`.
@@ -24,5 +24,5 @@ Repositorio público (MIT) del Hackathon Renfe Digital 2026, creado el 14/12/202
 
 ## Pila
 
-Next.js (App Router), TypeScript estricto, pnpm, Vitest, zod, Leaflet y Vercel. API de Claude: `claude-sonnet-5-5`
-con salida estructurada. Notebook M2: Python 3 con pandas, openpyxl y matplotlib.
+Next.js (App Router), TypeScript estricto, pnpm, Vitest, zod, Leaflet y Vercel. Modelo: Groq con `openai/gpt-oss-120b`
+y salida estructurada (`response_format` `json_schema`, `strict`). Notebook M2: Python 3 con pandas, openpyxl y matplotlib.

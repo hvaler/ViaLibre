@@ -35,7 +35,7 @@ export RUTA_GTFS=/ruta/a/fomento_transit.zip   # https://ssl.renfe.com/ftransit/
 - Escribe `datos-publicos/*` (agregados), `analisis/resultados.html` y copias fechadas de las fuentes abiertas en
   `datos/` (CRTM y GTFS-RT).
 - **Tipificación con IA (opcional):** solo si la organización lo autoriza. Exporta `VL_IA_AUTORIZADA=1` y
-  `ANTHROPIC_API_KEY`, e instala `anthropic`. Usa `claude-sonnet-5-5` con salida estructurada y envía solo «Descripción
+  `GROQ_API_KEY`, e instala `groq`. Usa `openai/gpt-oss-120b` con salida estructurada (`json_schema`) y envía solo «Descripción
   breve» y «Descripción». Sin esas dos variables, no se llama a la API y el notebook lo dice.
 
 ## De dónde sale cada dato
@@ -56,7 +56,7 @@ export RUTA_GTFS=/ruta/a/fomento_transit.zip   # https://ssl.renfe.com/ftransit/
 | `ascensores-por-estacion.csv` | Averías de elevadores por estación de Madrid y subcategoría, con `stop_id` y grado CRTM |
 | `prioridad.json` | Regla simulada (texto y patrones), matriz de confusión, reproducción de las cifras del equipo y **cifras para el pitch** |
 | `trayecto-marta.json` | Cada C-4 Parla → Atocha de 7:30 a 8:30, alternativa por Sol y minutos de más; trenes accesibles por línea |
-| `tipificacion.json` | Acierto de la tipificación por palabras clave (y con Claude, si se ejecutó) |
+| `tipificacion.json` | Acierto de la tipificación por palabras clave (y con el modelo de Groq, si se ejecutó) |
 | `fuentes-comparadas.csv` | CRTM frente a GTFS por estación (datos abiertos) |
 | `avisos-hoy.json` | Medidas de los avisos de ascensores y escaleras del GTFS-RT y sus textos (públicos) |
 
