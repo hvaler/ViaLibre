@@ -76,13 +76,14 @@ class Svg:
 
 def arquitectura():
     s = Svg(1200, 700, "Arquitectura de Vía Libre",
-            "El personal de estación llama al CAU como hoy. En el navegador del CAU, el operador ve la propuesta. "
+            "Dos orígenes de la avería: Pulso (simulado), donde 3 o más viajeros la marcan y se prepara la alternativa sin enviarla, y el personal de estación, que llama al CAU como hoy. IRIS confirma: si está en los dos, gana IRIS y solo entonces sale el aviso. En el navegador del CAU, el operador ve la propuesta. "
             "En el servidor de Vercel, las Server Actions llaman al clasificador (Groq), a las reglas y a la API propia, "
             "que registra en IRIS simulado con la clave del operador. La app de la viajera recibe el aviso, el plan y el "
             "esquema de la estación. Las fuentes externas son el GTFS y el GTFS-RT de Renfe, el CRTM y OpenStreetMap. "
             "La API publica las averías como GTFS-RT estructurado; que otras apps lo consuman es una propuesta.")
-    s.zona(20, 20, 210, 250, "Estación")
+    s.zona(20, 20, 210, 300, "Origen de la avería")
     s.caja(36, 80, 178, 92, ["Personal", "de estación", "llama, como hoy"])
+    s.caja(36, 200, 178, 106, ["Pulso · viajeros", "3 o más: prepara", "la alternativa;", "IRIS confirma"], "simulado")
     s.zona(250, 20, 250, 250, "CAU · navegador")
     s.caja(266, 80, 218, 92, ["Pantallas /cau", "llamada, clasificación,", "viajeros, cierre"])
     s.caja(266, 186, 218, 70, ["Operador del CAU", "confirma o pregunta"])
@@ -105,6 +106,7 @@ def arquitectura():
     s.caja(488, 552, 210, 92, ["CRTM M5_Red", "accesos y andenes", "Powered by CRTM"], "externo")
     s.caja(714, 552, 230, 92, ["API de Groq", "openai/gpt-oss-120b", "GROQ_API_KEY"], "externo")
     s.flecha("M214 126 H266")
+    s.flecha("M214 253 H240 V158 H266", guion="6 4")
     s.flecha("M484 126 H536")
     s.flecha("M736 119 H746")
     s.flecha("M636 154 V168")

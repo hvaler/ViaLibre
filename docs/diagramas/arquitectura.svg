@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
   <title id="t">Arquitectura de Vía Libre</title>
-  <desc id="d">El personal de estación llama al CAU como hoy. En el navegador del CAU, el operador ve la propuesta. En el servidor de Vercel, las Server Actions llaman al clasificador (Groq), a las reglas y a la API propia, que registra en IRIS simulado con la clave del operador. La app de la viajera recibe el aviso, el plan y el esquema de la estación. Las fuentes externas son el GTFS y el GTFS-RT de Renfe, el CRTM y OpenStreetMap. La API publica las averías como GTFS-RT estructurado; que otras apps lo consuman es una propuesta.</desc>
+  <desc id="d">Dos orígenes de la avería: Pulso (simulado), donde 3 o más viajeros la marcan y se prepara la alternativa sin enviarla, y el personal de estación, que llama al CAU como hoy. IRIS confirma: si está en los dos, gana IRIS y solo entonces sale el aviso. En el navegador del CAU, el operador ve la propuesta. En el servidor de Vercel, las Server Actions llaman al clasificador (Groq), a las reglas y a la API propia, que registra en IRIS simulado con la clave del operador. La app de la viajera recibe el aviso, el plan y el esquema de la estación. Las fuentes externas son el GTFS y el GTFS-RT de Renfe, el CRTM y OpenStreetMap. La API publica las averías como GTFS-RT estructurado; que otras apps lo consuman es una propuesta.</desc>
   <defs>
     <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#40474E"/>
@@ -10,12 +10,17 @@
     </marker>
   </defs>
   <rect width="1200" height="700" fill="#FFFFFF"/>
-  <rect x="20" y="20" width="210" height="250" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
-  <text x="38" y="50" font-size="18" font-weight="700" fill="#0D0F12">Estación</text>
+  <rect x="20" y="20" width="210" height="300" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="38" y="50" font-size="18" font-weight="700" fill="#0D0F12">Origen de la avería</text>
   <rect x="36" y="80" width="178" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
   <text x="50" y="104" font-size="16" font-weight="600" fill="#0D0F12">Personal</text>
   <text x="50" y="124" font-size="14" font-weight="400" fill="#40474E">de estación</text>
   <text x="50" y="144" font-size="14" font-weight="400" fill="#40474E">llama, como hoy</text>
+  <rect x="36" y="200" width="178" height="106" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="50" y="224" font-size="16" font-weight="600" fill="#0D0F12">Pulso · viajeros</text>
+  <text x="50" y="244" font-size="14" font-weight="400" fill="#40474E">3 o más: prepara</text>
+  <text x="50" y="264" font-size="14" font-weight="400" fill="#40474E">la alternativa;</text>
+  <text x="50" y="284" font-size="14" font-weight="400" fill="#40474E">IRIS confirma</text>
   <rect x="250" y="20" width="250" height="250" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
   <text x="268" y="50" font-size="18" font-weight="700" fill="#0D0F12">CAU · navegador</text>
   <rect x="266" y="80" width="218" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
@@ -87,6 +92,7 @@
   <text x="728" y="596" font-size="14" font-weight="400" fill="#40474E">openai/gpt-oss-120b</text>
   <text x="728" y="616" font-size="14" font-weight="400" fill="#40474E">GROQ_API_KEY</text>
   <path d="M214 126 H266" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M214 253 H240 V158 H266" stroke="#40474E" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
   <path d="M484 126 H536" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
   <path d="M736 119 H746" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
   <path d="M636 154 V168" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
