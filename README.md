@@ -78,6 +78,28 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
 - **SOS:** botón fijo en la cabecera de la viajera. Abre un diálogo modal (foco atrapado, Escape cierra) con «Llamar al
   112» (real), «Avisar al personal de la estación · simulado» y «Solicitar asistencia Renfe Atendo».
 
+**Fase 2 · ruta interior (rama `fase-2-ruta-interior`, 14/12 tarde, solo en preview)**
+
+Preview de Vercel (protegida; producción no cambia): https://via-libre-7my88clm3-hugovaler-7692s-projects.vercel.app/tu-viaje
+
+- **Bloque 1 · Panel «Tu viaje» (`/tu-viaje`, móvil primero):** origen, destino y hora (formulario GET, funciona sin
+  JavaScript), precargado con Marta: Parla → Atocha, C-4 de las 7:55, aviso a las 7:41, alternativa por Sol en la C-3 de
+  las 8:32, llegada a las 8:37 por la vía 7. Tramos con su línea y horas del GTFS real, «tren accesible» (icono + texto)
+  solo si `wheelchair_accessible = 1`, próximos 4 trenes de cada tramo, «Paso por estaciones» (inicio, transbordo y
+  final con su estado) y «Guardar como ruta habitual», «Pedir asistencia» (Renfe Atendo, simulado) y «SOS». Regla
+  `veredictoRecorrido` (`lib/reglas/viaje.ts`, con pruebas): «Todo el recorrido es sin escalones» solo si estaciones,
+  ascensores y todos los trenes constan como accesibles; un tren C-5 o un ascensor averiado → «Recorrido no accesible»;
+  un dato que falta → «Sin confirmar».
+- **Bloque 2 · Ruta dentro de la estación en 3D:** en Sol y Atocha (las estaciones de `datos/estaciones.json`), A ·
+  Origen y B · Destino, camino sin escalones en verde por los ascensores (`rutaInterior`), el ASCEN-03-C averiado en
+  carmesí con ✗, filtro de plantas con los niveles del CRTM, «Ruta», «Solo ruta», «Cámara 360º» y «Trenes» del horario
+  GTFS (animación simulada, con pausa y quietos con movimiento reducido). Debajo, la misma ruta como lista numerada y
+  «Recorrido supuesto: sin plano oficial». three.js servido desde el proyecto. Parla no tiene niveles en el piloto: sin plano.
+- **Bloque 3 · Calidad y material:** `pnpm test` (93), `pnpm a11y` con `/tu-viaje` (114 mediciones, 0 graves),
+  `pnpm build`; capturas `11-tu-viaje.png` y `12-ruta-interior-3d.png` (escritorio y móvil) y vídeo
+  `presentacion/demo-fase-2.mp4` (59 s, 1920 × 800, sin audio, con rótulos) grabado contra la preview
+  (`scripts/video-tu-viaje.mts`).
+
 ## Arquitectura
 
 ![Arquitectura de Vía Libre: estación, CAU, servidor, viajera y fuentes externas](docs/diagramas/arquitectura.svg)

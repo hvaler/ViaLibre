@@ -21,18 +21,23 @@ async function foto(page: Page, carpeta: string, nombre: string, entera: boolean
   await page.waitForTimeout(1200);
   // En la captura de página entera, la barra fija se queda en su sitio para no tapar el contenido.
   if (entera) await page.addStyleTag({ content: ".barra-fija { position: static !important; }" });
-  if (enfoque) await page.getByText(enfoque).first().evaluate((el) => el.scrollIntoView({ block: "center" }));
+  if (enfoque) await page.getByText(enfoque).first().evaluate((el) => el.scrollIntoView({ block: el.closest(".tv-re") ? "start" : "center" }));
   else await page.evaluate(() => window.scrollTo(0, 0));
   const ruta = path.join(SALIDA, carpeta, `${nombre}.png`);
   await page.screenshot({ path: ruta, fullPage: entera && !enfoque });
   console.log(`✓ ${ruta}`);
 }
 
-const navegador = await chromium.launch();
+// SwiftShader: el plano 3D de /tu-viaje (WebGL) también se dibuja sin GPU.
+const navegador = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 try {
   for (const v of VARIANTES) {
     mkdirSync(path.join(SALIDA, v.carpeta), { recursive: true });
     const ctx = await navegador.newContext({ viewport: { width: v.width, height: v.height }, deviceScaleFactor: v.escala, reducedMotion: "reduce" });
+    // Preview protegida de Vercel: con `vercel env run -- pnpm capturas <URL>`, el token OIDC de desarrollo va solo a
+    // las peticiones de esa URL (nunca a las teselas de OpenStreetMap ni a otro dominio) y no se imprime.
+    const token = process.env.VERCEL_OIDC_TOKEN;
+    if (token && BASE.endsWith(".vercel.app")) await ctx.route(`${BASE}/**`, (r) => r.continue({ headers: { ...r.request().headers(), "x-vercel-trusted-oidc-idp-token": token } }));
     const page = await ctx.newPage();
 
     await page.goto(`${BASE}/cau`);
@@ -82,6 +87,12 @@ try {
 
     await page.goto(`${BASE}/cau/escala`);
     await foto(page, v.carpeta, "10-escala", v.entera);
+
+    // Fase 2: «Tu viaje» con la ruta dentro de cada estación en 3D (caso de Marta, precargado).
+    await page.goto(`${BASE}/tu-viaje`);
+    await page.locator(".tv-lienzo canvas").first().waitFor({ timeout: 30_000 });
+    await foto(page, v.carpeta, "11-tu-viaje", v.entera);
+    await foto(page, v.carpeta, "12-ruta-interior-3d", false, "Final · Atocha");
 
     await ctx.close();
   }

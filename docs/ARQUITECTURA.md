@@ -409,6 +409,25 @@ Todo en la pestaña o en funciones puras; ninguna pieza nueva guarda datos en el
 - **No construido en este tramo:** trenes moviéndose sobre los `shapes` del mapa («posición según horario ·
   simulado») y el selector de estaciones en 3D (Sol, Nuevos Ministerios).
 
+### Fase 2 · ruta interior (rama `fase-2-ruta-interior`, solo en preview)
+
+- **`/tu-viaje`** (`app/tu-viaje/page.tsx`): página dinámica; valida `?origen`, `?destino` (estaciones de
+  `opcionesRuta()`) y `?hora` con zod y, si no valen, usa el caso de Marta. `vistaTuViaje` (`lib/servidor/tuViaje.ts`)
+  toma el primer tren directo desde la hora, llama a `planAlternativo` con la avería del escenario A abierta (ASCEN-03-C,
+  7:38–11:20, IRIS · simulado consultado a las 7:41) y devuelve tramos, próximos trenes por tramo (`proximosTrenes`),
+  paso por estaciones y, para cada estación del modelo, el plano (niveles, ascensores con su estado, escaleras, A, B,
+  ruta y trenes del GTFS). `next.config.ts` incluye `datos/` en el despliegue de la ruta.
+- **Reglas** (`lib/reglas/viaje.ts`, puras y con pruebas): `veredictoRecorrido` (no accesible manda sobre sin confirmar;
+  sin trenes no hay «sin escalones»), `rutaInterior` (búsqueda en anchura solo por ascensores que funcionan y tramos
+  `sin_escalones`; las escaleras nunca cuentan) y `estadoEstacion`.
+- **3D** (`components/viajera/RutaEstacion.tsx`): carga `/atocha-3d/vendor/three.min.js` y `OrbitControls.js` (mismo
+  origen, CSP `'self'`), construye la escena solo desde el plano (posiciones esquemáticas) y pinta a demanda (cuando
+  cambia la cámara, las opciones o los trenes, y solo si el lienzo está en pantalla). El lienzo va con `aria-hidden`; el
+  contenedor tiene `role="img"` con un resumen y la lista numerada es la alternativa.
+- **Límites:** Parla y el resto de paradas sin niveles en `estaciones.json` no tienen plano; la vía de cada tren del
+  plano es la del andén A o B (supuesta) y la animación es simulada. La preview está protegida por Vercel; las capturas y
+  el vídeo se hacen con el token OIDC de desarrollo (`vercel env run`), enviado solo a la URL de la preview.
+
 ## 18. Decisiones y alternativas descartadas
 
 | Decisión | Alternativa descartada | Motivo |
