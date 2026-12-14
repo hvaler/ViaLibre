@@ -1,0 +1,240 @@
+# Vía Libre · Arquitectura, seguridad y usabilidad
+
+> Documento del repositorio. Preparado el 13/12/2026 como texto (sin código) y revisado el 14/12 con lo que se
+> construya. Lo que no esté construido el 14/12 a las 17:45 se marca **«Propuesta»**.
+
+## 1. Qué resuelve, en una línea
+
+La llamada con la que el personal de estación comunica la avería de un ascensor se convierte, con confirmación
+humana, en **un aviso estructurado y a tiempo** para quien no puede usar escaleras, con **qué hacer** (otro ascensor,
+otra posición en el tren u otra estación) y con **cierre** cuando el ascensor vuelve a funcionar.
+
+## 2. Principio de diseño
+
+**El modelo propone, el código comprueba y la persona decide.**
+
+- La IA solo estructura texto: transcripción → campos.
+- Todo lo que puede comprobarse con datos se comprueba con código determinista: estación, código del ascensor,
+  tipología, duplicados, prioridad y alternativa.
+- Nada se registra, se avisa ni se cierra sin la confirmación del operador del CAU.
+
+## 3. Lo que ya existe hoy (comprobado el 13/12/2026)
+
+Renfe **ya publica** averías de ascensores en su feed oficial de avisos en tiempo real (GTFS-RT,
+`gtfsrt.renfe.com/alerts.json`). El 13/12 a las 13:03 había **31 avisos de ascensores o escaleras** en toda España.
+De ellos, 6 eran del núcleo de Madrid y **2 de Nuevos Ministerios**.
+
+Problemas de esos avisos:
+
+| Hoy | Consecuencia | Vía Libre |
+|---|---|---|
+| Texto libre, con un formato distinto en cada núcleo («ASC 01, VIA 1 SENTIDO ATOCHA Nº 133167») | Una app no puede saber qué andén ni qué ascensor está afectado | Campos estructurados: estación, código ASCEN, tramo, andén y sentido |
+| Algunos avisos no indican la estación (`stopId` vacío) | No llegan a quien viaja a esa estación | Siempre `stop_id` del GTFS, comprobado |
+| Aviso por estación, no por persona | Lo ve quien lo busca, cuando ya está en la estación | Aviso personal, 15 min antes de salir de casa, solo si afecta a su andén |
+| No dice qué hacer | La persona se queda sin alternativa | Itinerario alternativo, tren accesible o estación accesible más cercana |
+| Cierre sin aviso | Nadie sabe que vuelve a funcionar | «Vía libre» al confirmarse la reparación |
+
+Además, **las dos fuentes oficiales de accesibilidad se contradicen**. Comparando el CRTM (grado de accesibilidad de
+111 estaciones de Cercanías Madrid) con el GTFS de Renfe (`wheelchair_boarding`), en **35 estaciones dicen lo
+contrario**:
+- 22 son «no accesible» en el CRTM y «accesible» en el GTFS;
+- 13 son al revés.
+
+Otras 25 son «parcial» en el CRTM y «accesible» en el GTFS (Pitis, entre ellas). Vía Libre usa siempre el valor más
+prudente y lo muestra.
+
+## 4. Vista general
+
+```mermaid
+flowchart LR
+  subgraph Estacion["Estación"]
+    JE["Personal de estación<br/>(llamada, como hoy)"]
+  end
+  subgraph CAU["CAU · Vía Libre (escritorio)"]
+    VOZ["Transcripción de la llamada<br/>(de demo; sin micrófono en directo)"]
+    IA["Clasificador IA<br/>Claude · salida estructurada"]
+    REG["Motor de reglas<br/>lib/reglas · determinista"]
+    OP["Operador<br/>confirma / pregunta"]
+  end
+  subgraph Nucleo["Núcleo Vía Libre (servidor)"]
+    AV["Averías<br/>abiertas · cerradas"]
+    CR["Cruce con trayectos<br/>andén · hora · tren"]
+    PRG["Programador de avisos<br/>salida − 15 min"]
+    PUB["Publicador GTFS-RT<br/>Service Alerts estructuradas"]
+  end
+  subgraph Viajero["App Renfe Cercanías · módulo Vía Libre"]
+    APP["Aviso + qué hacer<br/>lectura fácil · voz"]
+  end
+  IRIS[("IRIS<br/>simulado")]
+  EXT[("APIs externas<br/>GTFS · GTFS-RT · CRTM · OSM")]
+
+  JE --> VOZ --> IA --> REG --> OP
+  OP -->|confirma| AV --> IRIS
+  AV --> CR --> PRG --> APP
+  AV --> PUB
+  EXT --> REG
+  EXT --> CR
+  JE -->|llamada de cierre| VOZ
+```
+
+## 5. APIs externas (datos reales)
+
+| Fuente | Qué aporta | Acceso | Licencia y atribución | Uso en Vía Libre |
+|---|---|---|---|---|
+| **GTFS estático de Renfe** (data.renfe.com, CKAN) | Paradas, líneas, horarios, `wheelchair_boarding`, `wheelchair_accessible` | Zip público; API CKAN `package_search` | CC BY 4.0 · «Origen de los datos: Renfe Operadora» | Estaciones, tren accesible, alternativas |
+| **GTFS-RT de Renfe** (`gtfsrt.renfe.com`) | `alerts`, `trip_updates` y `vehicle_positions` en JSON | Público, sin clave | Renfe (confirmar licencia) | Avisos reales de ascensores hoy y retrasos para ajustar la hora del aviso |
+| **CRTM M5_Red** (ArcGIS FeatureServer) | Accesos, vestíbulos y andenes con nivel, sentido y accesibilidad; grado de accesibilidad por estación | REST `…/M5_Red/FeatureServer/{0..3}/query` | Licencia CRTM: uso comercial permitido; «Powered by CRTM» con enlace; conservar la fecha; sin sugerir respaldo | Modelo de estación (`estaciones.json`) |
+| **Inventario de ascensores** (PDF de Renfe) | Códigos `ASCEN-xx` por estación | Facilitado al equipo | Uso en el hackathon; no se publica | Comprobar el código dictado |
+| **Incidencias de noviembre** (Excel de Renfe) | 4.090 incidencias reales con tipología y prioridad | Facilitado al equipo | Uso en el hackathon; solo se publican agregados | M2: duración real, prioridad, duplicados |
+| **OpenStreetMap** (teselas) | Mapa exterior | Teselas públicas (uso moderado) | ODbL · «© OpenStreetMap» | Mapa del escenario B |
+| **Valhalla** (opcional) | Ruta a pie con perfil de silla de ruedas | Servidor público de demostración | ODbL (datos OSM) | Ruta a pie a la estación alternativa (escenario de reserva) |
+| **API de Claude** | Transcripción → campos | Clave en el servidor | — | Clasificación |
+| **Web Speech API** | Texto → voz en es-ES (solo salida) | Navegador | — | «Leer en voz alta» |
+
+**Reglas de consumo:**
+- Toda API externa pasa por un **adaptador** con caché, tiempo máximo de espera y copia local de respaldo fechada.
+  Si falla, la pantalla lo dice («Datos del 13/12, 13:03») en lugar de inventar.
+- **Nunca se suponen campos:** cada adaptador valida el esquema que recibe.
+- En el GTFS de Renfe, las cabeceras y los valores traen espacios de relleno: se recortan.
+
+## 6. API propia de Vía Libre
+
+| Método y ruta | Qué hace | Quién la usa | Estado el 14/12 |
+|---|---|---|---|
+| `POST /api/llamadas/clasificar` | Transcripción → campos propuestos + comprobaciones + preguntas | CAU | M3 |
+| `POST /api/averias` | Registra la avería confirmada (IRIS simulado) y calcula afectados | CAU | M3 |
+| `POST /api/averias/{id}/cerrar` | Cierre confirmado → avisos «Vía libre» | CAU | M3 |
+| `GET /api/averias?estado=abierta` | Averías abiertas con su estado (requiere revisión a las 24 h) | CAU, panel | M3 |
+| `GET /api/avisos?trayecto={id}` | Avisos de un trayecto guardado | App viajera | M3 |
+| `GET /api/estaciones/{stop_id}/accesibilidad` | Grado CRTM, `wheelchair_boarding` GTFS, discrepancia, ascensores y averías abiertas | App, terceros | M3 (si da tiempo) |
+| `GET /api/gtfsrt/alerts.json` | Las averías confirmadas en **GTFS-RT Service Alerts estructurado** | Cualquier app de movilidad | Propuesta |
+
+El último punto es la apuesta de escala. Si Renfe publica sus averías así, las ven Renfe Cercanías, Google Maps,
+Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre.
+
+## 7. Modelo de datos
+
+- **Estación** (`datos/estaciones.json`): niveles, accesos, vestíbulos y andenes del CRTM, más los ascensores del
+  inventario con su tramo.
+  - La asignación ascensor ↔ tramo es **supuesta** (`"supuesto": true`), salvo cuando la confirma un aviso real del
+    GTFS-RT («con acceso a vía 6»).
+  - Se exporta a **`levels.txt` y `pathways.txt`** (estándar GTFS; `pathway_mode=5` = ascensor). El GTFS de Renfe aún
+    no incluye esos ficheros: Vía Libre los propone (**Propuesta**).
+- **Avería:**
+  - campos: `id`, `stop_id`, `ci_afectado` (ASCEN-xx), `tramo`, `estado` (abierta, requiere_revision o cerrada),
+    `prioridad`, `origen` (llamada), `confirmada_por` y las horas;
+  - cada llamada adicional se **suma** a la avería abierta: no se crea un duplicado.
+- **Trayecto guardado:** origen, destino, tren o franja, hora de salida de casa y la necesidad («acceso sin
+  escalones»). **No se guarda la discapacidad, ni el nombre, ni el teléfono.**
+- **Aviso:** trayecto, avería, hora programada, hora enviada, contenido en lectura fácil y estado.
+
+## 8. Reglas deterministas (`lib/reglas/`)
+
+| Función | Regla |
+|---|---|
+| `comprobarAveria` | La estación existe en el GTFS; el `ASCEN` existe en el inventario de esa estación; la tipología es de Renfe; no hay avería abierta del mismo ascensor; los campos con confianza baja pasan a «por confirmar» |
+| `prioridad` | **Simulada** (Renfe autorizó simularla): Alta si hay personas atrapadas, riesgo eléctrico o de seguridad, o la estación o el andén quedan sin acceso; Moderada en el resto. Validada en M2 contra la prioridad real del Excel |
+| `itinerarioAccesible` | Búsqueda en anchura (BFS) en el grafo de la estación sin el ascensor averiado → pasos en texto |
+| `efecto` | Qué andenes se quedan sin camino sin escalones calle ↔ andén con los ascensores que funcionan |
+| `planAlternativo` | (1) Camino dentro de la estación; (2) otro tren que llegue al mismo destino por otro andén con ascensor, con transbordo ≥ 5 min en una estación sin avería abierta ni aviso oficial y **tren accesible** según el GTFS (Marta: Méndez Álvaro + C-10 de las 8:29); (3) estación accesible más cercana de la misma línea (valor más prudente de CRTM y GTFS); siempre «Pedir asistencia» |
+| `llegare` | Hora de llegada del plan frente a la del tren habitual, con el retraso de `trip_updates` (Marta: 8:34, +10 min) |
+| `viajerosAfectados` | Solo los trayectos que llegan, salen o transbordan en el andén afectado, con su perfil («sin escalones» o «evito escaleras»); aviso a la hora de salida − 8 min; uno por avería y trayecto |
+| `estadoAveria` | Más de 24 h sin cambios → «requiere revisión» |
+
+## 9. Seguridad
+
+| Riesgo | Medida |
+|---|---|
+| Fuga de la clave de la API | `ANTHROPIC_API_KEY` solo en variables de entorno de Vercel y en `.env.local` (fuera de git). Llamadas solo desde el servidor. `.gitignore` con `.env*` antes del primer commit |
+| Inyección de instrucciones en la transcripción | La transcripción se trata como **dato**, entre delimitadores y sin capacidad de acción. La salida del modelo se valida con un esquema (zod) y contra el inventario. El modelo no puede registrar, avisar ni cerrar: solo propone |
+| Abuso del endpoint de clasificación (coste) | Límite por IP, longitud máxima de la transcripción y modo demo con respuestas guardadas |
+| Datos de terceros | El Excel y el inventario **no se suben** al repositorio público. Solo se publican agregados |
+| Dependencias | Pocas dependencias, versiones fijadas en `pnpm-lock.yaml` y `pnpm audit` antes de entregar |
+| Cabeceras web | CSP restringida a las fuentes usadas (teselas OSM y las APIs), `X-Content-Type-Options` y `Referrer-Policy` |
+| Suplantación de llamadas (producción) | **Propuesta:** la llamada entra por la centralita del CAU (número identificado). Solo el personal autenticado con SSO corporativo puede confirmar |
+| Trazabilidad | Cada decisión deja rastro: qué propuso el modelo, qué comprobó el código y qué confirmó la persona (registro sin datos personales) |
+
+## 10. Privacidad (RGPD)
+
+- Saber que alguien «necesita acceso sin escalones» puede considerarse **dato de salud** (art. 9 RGPD). Por eso:
+  - **consentimiento explícito** y separado al activar Vía Libre;
+  - **minimización:** se guarda la necesidad, no la discapacidad; ni nombre ni teléfono en Vía Libre (la app ya
+    identifica al usuario);
+  - **en producción, los trayectos en el dispositivo:** el servidor publica averías y la app decide si afectan
+    (**Propuesta**; en la demo, el cruce se hace en el servidor con trayectos ficticios);
+  - borrado con un toque y caducidad de los avisos.
+- En la demo, todos los usuarios son ficticios y se dice en pantalla.
+- La llamada se transcribe y no se guarda el audio.
+
+## 11. Usabilidad y accesibilidad
+
+**Viajera (móvil, dentro de la app Renfe Cercanías):**
+- **WCAG 2.2 AA** (la referencia de la norma europea EN 301 549): contraste ≥ 4,5:1, objetivos táctiles ≥ 44 px,
+  foco visible, orden de lectura lógico y etiquetas para lector de pantalla.
+- **Nunca solo color:** cada estado lleva texto e icono. Contrastes de marca calculados (ver el bloque de marca).
+- **Lectura fácil:** frases cortas, una idea por línea, la acción primero («Viaja en la cabeza del tren»), en la
+  línea de la norma UNE 153101 EX.
+- **Leer en voz alta** (Web Speech API), compatible con VoiceOver y TalkBack.
+- Movimiento reducido (`prefers-reduced-motion`), modo oscuro y texto ampliable al 200 % sin cortar contenido.
+- El aviso llega **antes de salir** (15 min). La pantalla principal se entiende en un segundo: «Tu llegada tiene un
+  cambio».
+
+**Operador del CAU (escritorio):**
+- Se puede usar entero con teclado.
+- Una sola pregunta cada vez, con el motivo («No lo ha dicho. Si hay alguien dentro, la prioridad sube a Alta»).
+- El botón de registro está bloqueado y dice por qué.
+- Se puede deshacer. La persona siempre ve qué propone la IA y qué ha comprobado el código.
+
+**Personal de estación:** no cambia nada. Sigue llamando por teléfono.
+
+## 12. Fiabilidad de la demo
+
+- **Modo demo** con tres escenarios (A: Atocha, `ASCEN-03-C`, 7:38; B: Méndez Álvaro también falla; C: escalera
+  `ESCM-37`). Carga una transcripción, una respuesta del modelo guardada y un reloj simulado.
+- **Sin voz en directo** (decisión del equipo, 13/12): la llamada es una transcripción de demo.
+- Si fallan la red o la API, sigue funcionando y lo dice («Respuesta guardada»).
+- Copias locales fechadas del GTFS, del CRTM y del GTFS-RT.
+
+## 13. Cómo escalaría a toda la red (**Propuesta**, no construido)
+
+En un día, Vía Libre usa ficheros JSON. Para toda la red de Renfe, el plan es este:
+
+```mermaid
+flowchart LR
+  GF["Geofabrik<br/>extracto de España"] --> O2P["osm2pgsql<br/>carga inicial"]
+  O2P --> PG[("PostgreSQL + PostGIS<br/>estaciones, niveles, ascensores")]
+  DIF["Diferencias OSM<br/>minutely / daily"] --> PYO["PyOsmium<br/>actualización incremental"] --> PG
+  CRTM["CRTM M5_Red"] --> PG
+  GTFS["GTFS Renfe<br/>+ levels/pathways propios"] --> PG
+  PG --> RT["Rutas sin escalones<br/>pgRouting / Valhalla"]
+  PG --> API["API Vía Libre"]
+  API --> OSH["Servicios internos .NET<br/>(OsmSharp, si Renfe usa .NET)"]
+  API --> GRT["GTFS-RT estructurado<br/>para todas las apps"]
+```
+
+| Herramienta | Para qué serviría | Por qué no se usa el 14/12 |
+|---|---|---|
+| **Geofabrik** | Descargar el extracto de OpenStreetMap de España, actualizado a diario | Cientos de MB; en un día basta con las 5 estaciones |
+| **osm2pgsql** | Cargar ese extracto en PostGIS con las etiquetas de interior (`level`, `highway=elevator`, `door`) | Requiere un servidor PostgreSQL |
+| **PostgreSQL + PostGIS** | Una sola base geoespacial para estaciones, niveles, ascensores y averías, con consultas por distancia | Para 5 estaciones, un JSON basta |
+| **PyOsmium** | Aplicar los cambios de OSM sin recargar todo y extraer solo las estaciones | Igual que lo anterior |
+| **OsmSharp** | Leer datos OSM desde servicios .NET, si los sistemas de Renfe (por ejemplo, la integración con IRIS) están en .NET | Hay que confirmar la tecnología interna de Renfe |
+| **pgRouting / Valhalla** | Calcular rutas a pie sin escalones dentro y fuera de la estación | Valhalla público se puede probar; el interior aún no está cartografiado en OSM |
+| **Overpass API** | Consultas rápidas a OSM para prototipar | Caído el 13/12 en las 4 instancias probadas |
+
+Además, Vía Libre podría **devolver datos a OpenStreetMap** (ascensores y niveles de las estaciones) para que los
+mejore la comunidad. Eso exige revisar la licencia ODbL y la política de Renfe.
+
+## 14. Qué es real, simulado o supuesto
+
+| Pieza | Estado |
+|---|---|
+| Horarios, estaciones y trenes accesibles | **Real** (GTFS de Renfe) |
+| Avisos de ascensores de hoy | **Real** (GTFS-RT de Renfe, copia fechada) |
+| Accesos, vestíbulos y andenes de las 5 estaciones | **Real** (CRTM, datos del 29/05/2026) |
+| Códigos ASCEN | **Real** (inventario de Renfe) |
+| Duración, prioridad y duplicados de noviembre | **Real** (Excel de Renfe, M2) |
+| Asignación ascensor ↔ tramo | **Supuesto** (sin plano oficial), salvo lo confirmado por avisos reales |
+| IRIS y CAU | **Simulado** |
+| Viajeros y trayectos | **Ficticios** |
+| Regla de prioridad | **Simulada** (Renfe lo autorizó) |
