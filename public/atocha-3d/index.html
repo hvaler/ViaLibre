@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atocha en 3D · Vía Libre · vista del CAU y del jurado</title>
+  <meta name="description" content="Modelo 3D de Atocha Cercanías con los datos de Vía Libre: niveles del CRTM, ascensores del inventario y estado de IRIS (simulado). Vista para el personal del CAU y para el jurado." />
+  <!-- Todo se sirve desde el propio proyecto (sin CDN): el día de la final la red puede fallar. -->
+  <!-- estilos.css: CSS de Tailwind generado una vez con las clases que usa esta página (sin CDN). -->
+  <link rel="stylesheet" href="/atocha-3d/estilos.css" />
+  <!-- three.js r128 y OrbitControls (paquete npm three@0.128.0, licencia MIT en vendor/LICENSE-three.txt). -->
+  <script src="/atocha-3d/vendor/three.min.js"></script>
+  <script src="/atocha-3d/vendor/OrbitControls.js"></script>
+
+  <style>
+    :root {
+      --renfe-primary: #5B064B;
+      --renfe-secondary: #81005E;
+      --renfe-focus: #9F0074;
+      --renfe-chip: #EFE6EE;
+      --renfe-bg: #F1F2F8;
+      --renfe-border: #E5ECF1;
+      --renfe-text: #0D0F12;
+      --renfe-text-muted: #40474E;
+      --status-ok: #44846B;
+      --status-fault: #D62D61;
+      --status-info: #1C537F;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--renfe-bg);
+      color: var(--renfe-text);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* Tarjetas con estética limpia Renfe */
+    .renfe-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--renfe-border);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(13, 15, 18, 0.09);
+    }
+
+    .renfe-btn {
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: 16px;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+    }
+
+    .renfe-btn:focus-visible {
+      outline: 3px solid var(--renfe-focus);
+      outline-offset: 2px;
+    }
+
+    .renfe-btn-primary {
+      background-color: var(--renfe-primary);
+      color: #FFFFFF;
+    }
+    .renfe-btn-primary:hover {
+      background-color: var(--renfe-secondary);
+    }
+
+    .renfe-btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--renfe-text);
+      border-color: var(--renfe-border);
+    }
+    .renfe-btn-secondary:hover {
+      background-color: var(--renfe-chip);
+      border-color: var(--renfe-primary);
+    }
+    .renfe-btn-secondary.active {
+      background-color: var(--renfe-focus);
+      color: #FFFFFF;
+      border-color: var(--renfe-focus);
+    }
+
+    .renfe-btn-fault {
+      background-color: var(--status-fault);
+      color: #FFFFFF;
+    }
+    .renfe-btn-fault:hover {
+      filter: brightness(0.92);
+    }
+
+    /* Estado Vía Libre: borde e icono en #44846B, texto en #0D0F12 sobre blanco/claro */
+    .badge-via-libre {
+      background-color: #FFFFFF;
+      color: #0D0F12;
+      border: 2px solid #44846B;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-averia {
+      background-color: #D62D61;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-info {
+      background-color: #1C537F;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Badges oficiales de líneas */
+    .line-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Etiquetas flotantes en el canvas 3D */
+    .scene-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(13, 15, 18, 0.16);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      z-index: 5;
+    }
+    .scene-label:hover {
+      transform: translate(-50%, -55%) scale(1.05);
+      z-index: 8;
+    }
+
+    /* Scrollbar discreta dentro de la tarjeta contextual */
+    .card-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .card-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+
+    /* Aviso de Pulso (simulado): propuesto por viajeros, sin confirmar hasta que el operador lo registre en IRIS */
+    .badge-pulso {
+      background-color: #FFFFFF;
+      color: #0D0F12;
+      border: 2px dashed #1C537F;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Foco visible en todo lo que se puede usar con teclado */
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid var(--renfe-focus);
+      outline-offset: 2px;
+    }
+
+    .supuesto {
+      border: 2px dashed #40474E;
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0D0F12;
+      background: #FFFFFF;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Móvil: el 3D ocupa la mitad de arriba y los paneles van debajo, en una página con scroll */
+    @media (max-width: 768px) {
+      html, body {
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+      body {
+        padding: 50vh 12px 12px;
+      }
+      header, #status-group, #contextual-card, #quick-bar {
+        position: relative !important;
+        inset: auto !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin-bottom: 12px;
+      }
+      #status-group {
+        align-items: stretch;
+      }
+      #quick-bar {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #contextual-card {
+        left: 12px;
+        right: 12px;
+        bottom: 78px;
+        width: auto;
+        max-height: 52vh;
+      }
+      #quick-bar {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        justify-content: flex-start;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contenedor WebGL 3D: oculto al lector de pantalla. La alternativa accesible es el esquema de niveles
+       de la pantalla 6 («Dentro de la estación»), enlazado en la cabecera. -->
+  <div id="canvas-container" aria-hidden="true"></div>
+  <div id="labels-layer" class="fixed inset-0 pointer-events-none z-10" aria-hidden="true"></div>
+
+  <!-- CABECERA COMPACTA (ARRIBA IZQUIERDA) -->
+  <header class="fixed top-3 left-3 z-20 max-w-[calc(100vw-24px)] sm:max-w-[490px]">
+    <div class="renfe-card overflow-hidden">
+      <!-- Franja Vía Libre #5B064B (sin logotipos externos: la página no pide nada fuera del dominio) -->
+      <div class="bg-[#5B064B] text-white px-4 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="font-bold tracking-tight text-xl text-white">Vía Libre</span>
+          <span class="h-5 w-px bg-white/30"></span>
+          <span class="text-sm font-semibold text-white">Atocha en 3D · CAU y jurado</span>
+        </div>
+
+        <!-- Orientación Norte (N) fiel al plano -->
+        <div class="flex items-center gap-1.5 bg-white/15 px-2.5 py-1 rounded-full text-xs font-bold" title="Orientación Norte según plano">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+          <span>N</span>
+        </div>
+      </div>
+
+      <!-- Datos de la estación: datos/estaciones.json v1 (niveles del CRTM) -->
+      <div class="p-3.5 bg-white">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h1 class="text-lg font-bold text-[#0D0F12] leading-tight">Atocha Cercanías · Atocha Renfe</h1>
+            <p id="txt-niveles" class="text-xs text-[#40474E] mt-0.5">Esquema 3D · calle (0), vestíbulo (−1) y andenes (−3), niveles del CRTM</p>
+          </div>
+        </div>
+        <p class="supuesto mt-2">Supuesto: sin plano oficial · asignación de ascensores a andenes supuesta</p>
+        <div class="flex flex-wrap items-center gap-2 mt-2">
+          <a href="/camino#dentro" class="renfe-btn renfe-btn-primary text-sm">Ver el esquema accesible</a>
+          <a href="/cau" class="renfe-btn renfe-btn-secondary text-sm">Volver al CAU</a>
+        </div>
+        <p class="text-xs text-[#40474E] mt-2">El esquema accesible (pantalla 6, pestaña «Dentro de la estación») es la alternativa a esta vista para lector de pantalla y teclado.</p>
+
+        <!-- Badges de líneas visibles en la imagen (Cercanías Madrid + Metro L1 + Alta Velocidad) -->
+        <div class="flex flex-wrap items-center gap-1.5 mt-2.5" aria-label="Líneas disponibles en el plano">
+          <span class="line-badge" style="background:#75B6E0; color:#0D0F12;">C1</span>
+          <span class="line-badge" style="background:#00943D; color:#0D0F12;">C2</span>
+          <span class="line-badge" style="background:#952585; color:#FFFFFF;">C3</span>
+          <span class="line-badge" style="background:#2C2A86; color:#FFFFFF;">C4</span>
+          <span class="line-badge" style="background:#FECB00; color:#0D0F12;">C5</span>
+          <span class="line-badge" style="background:#E5202A; color:#FFFFFF;">C7</span>
+          <span class="line-badge" style="background:#868584; color:#0D0F12;">C8</span>
+          <span class="line-badge" style="background:#BCCF00; color:#0D0F12;">C10</span>
+          <span class="h-4 w-px bg-[#E5ECF1] mx-0.5"></span>
+          <span class="line-badge" style="background:#38B6FF; color:#0D0F12;" title="Metro Línea 1 (Pinar de Chamartín - Valdecarros)">M·L1</span>
+          <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-[#EFE6EE] text-[#0D0F12]">Alta Velocidad</span>
+        </div>
+        <p class="text-[11px] text-[#40474E] mt-2">
+          Origen de los datos: Renfe Operadora (CC BY 4.0) · Powered by
+          <a href="https://www.crtm.es" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#5B064B]">CRTM</a>
+          · © OpenStreetMap (ODbL)
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <!-- CONTADOR / ALERTA RÁPIDA DE INCIDENCIAS (ARRIBA DERECHA) -->
+  <div id="status-group" class="fixed top-3 right-3 z-20 flex flex-col items-end gap-2">
+    <button
+      id="btn-toggle-incidents-list"
+      type="button"
+      class="renfe-card px-3.5 py-2.5 flex items-center gap-2.5 hover:border-[#5B064B] transition cursor-pointer min-h-[44px]"
+      title="Ver incidencias activas en la estación"
+    >
+      <span id="header-status-dot" class="w-3 h-3 rounded-full bg-[#44846B]" aria-hidden="true"></span>
+      <span id="header-status-text" class="text-sm font-bold text-[#0D0F12]">Cargando el estado…</span>
+    </button>
+    <p id="txt-origen-estado" class="bg-white/95 border border-[#E5ECF1] rounded-full px-3 py-1 text-xs font-semibold text-[#0D0F12]" role="status">Cargando el estado de IRIS · simulado…</p>
+    <button id="btn-trains" type="button" class="renfe-btn renfe-btn-secondary text-sm" aria-pressed="false">Pausar trenes</button>
+    <div class="hidden sm:flex items-center gap-2 bg-white/90 border border-[#E5ECF1] rounded-full px-3 py-1 text-xs text-[#40474E]">
+      <span>Arrastra: girar 360º · Rueda/Pinza: zoom · Clic en elemento: inspeccionar</span>
+    </div>
+  </div>
+
+  <!-- TARJETA CONTEXTUAL ÚNICA (ABAJO DERECHA) -->
+  <aside
+    id="contextual-card"
+    class="renfe-card fixed bottom-20 right-3 z-20 w-[390px] max-w-[calc(100vw-24px)] max-h-[68vh] flex flex-col overflow-hidden transition-all"
+    aria-live="polite"
+  >
+    <!-- Cabecera de tarjeta contextual -->
+    <div class="px-4 py-3 border-b border-[#E5ECF1] flex items-center justify-between gap-2 bg-[#F1F2F8]/70">
+      <div class="flex items-center gap-2">
+        <span id="card-badge" class="w-2.5 h-2.5 rounded-full bg-[#5B064B]" aria-hidden="true"></span>
+        <h2 id="card-title" tabindex="-1" class="font-bold text-base text-[#0D0F12]">Planificador Accesible</h2>
+      </div>
+      <div class="flex items-center gap-1">
+        <button
+          id="btn-toggle-labels"
+          type="button"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-[#E5ECF1] text-[#0D0F12] hover:bg-[#EFE6EE] min-h-[44px]"
+          title="Mostrar u ocultar etiquetas 3D"
+          aria-pressed="true"
+        >
+          Etiquetas: ON
+        </button>
+        <button
+          id="btn-close-card"
+          type="button"
+          class="w-11 h-11 rounded-xl flex items-center justify-center text-[#40474E] hover:bg-[#EFE6EE] hover:text-[#0D0F12]"
+          aria-label="Minimizar tarjeta"
+          aria-expanded="true"
+          title="Minimizar panel"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenido dinámico de la tarjeta contextual -->
+    <div id="card-body" class="p-4 overflow-y-auto card-scroll space-y-4">
+      <!-- Se renderiza dinámicamente según el modo activo: 'route' | 'inspect' | 'report' | 'incidents' -->
+    </div>
+  </aside>
+
+  <!-- BARRA INFERIOR DE ACCIÓN RÁPIDA -->
+  <nav
+    id="quick-bar"
+    class="fixed bottom-3 left-3 z-20 flex items-center gap-2 max-w-[calc(100vw-24px)]"
+    aria-label="Controles de cámara y accesibilidad"
+  >
+    <div class="renfe-card p-1.5 flex items-center gap-1.5 overflow-x-auto">
+      <button type="button" data-cam="iso360" class="cam-btn renfe-btn renfe-btn-secondary active text-sm px-3">
+        Vista 360º
+      </button>
+      <button type="button" data-cam="andenes" class="cam-btn renfe-btn renfe-btn-secondary text-sm px-3">
+        Andenes
+      </button>
+      <button type="button" data-cam="vestibulo" class="cam-btn renfe-btn renfe-btn-secondary text-sm px-3">
+        Vestíbulo
+      </button>
+      <button type="button" data-cam="cenital" class="cam-btn renfe-btn renfe-btn-secondary text-sm px-3">
+        Planta cenital
+      </button>
+    </div>
+
+    <button id="btn-open-route" type="button" class="renfe-btn renfe-btn-primary shadow-md shrink-0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="12" cy="4" r="2" />
+        <path d="M12 8v5l3 3" />
+        <path d="M9 14a4 4 0 1 0 4 4" />
+      </svg>
+      <span>Ruta accesible</span>
+    </button>
+
+    <button id="btn-open-report" type="button" class="renfe-btn renfe-btn-fault shadow-md shrink-0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
+      </svg>
+      <span>Reportar incidencia</span>
+    </button>
+  </nav>
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * ATOCHA EN 3D · VÍA LIBRE (vista para el personal del CAU y para el jurado)
+     * Modelo 3D hecho por el equipo el 14/12, con los datos de Vía Libre:
+     * - Niveles reales del CRTM (datos/estaciones.json v1): calle (0), vestíbulo (−1) y andenes (−3).
+     *   Las alturas en pantalla son esquemáticas; los números de nivel son los del CRTM.
+     * - Cinco andenes de dos vías: 1-2, 3-4, 5-6, 7-8 y 9-10, con los nombres y sentidos del CRTM.
+     * - Ascensores con los códigos del inventario de Renfe (ASCEN-01-C … ASCEN-05-C y ASCEN-15-C).
+     *   La asignación de cada código a cada andén es supuesta (no hay plano oficial).
+     * - Estado de cada ascensor: GET /api/averias (IRIS · simulado). Si la API falla o no hay averías
+     *   abiertas, el del escenario A de la demo (ASCEN-03-C averiado, andén de las vías 5 y 6).
+     * - Entreplanta de correspondencias (Metro L1 y Alta Velocidad): está en el plano del equipo, pero no
+     *   es un nivel del modelo del CRTM; se dibuja como supuesto.
+     * Datos de public/atocha-3d/estaciones.json, generado en el build (pnpm datos).
+     * ============================================================================
+     */
+
+    // ----------------------------------------------------------------------------
+    // 1. CONSTANTES DE COTAS Y PALETA
+    // ----------------------------------------------------------------------------
+    // Alturas de dibujo (esquemáticas). El nivel que se muestra es el del CRTM.
+    const LEVELS = {
+      ANDENES: 0.0,
+      VESTIBULO: 5.5,
+      METRO_AVE: 9.8,
+      CALLE: 14.2
+    };
+
+    const NIVEL_TXT = {
+      calle: 'Calle · nivel 0',
+      vestibulo: 'Vestíbulo · nivel −1',
+      anden: 'Andenes · nivel −3',
+      entreplanta: 'Entreplanta Metro L1 / Alta Velocidad · supuesto (no es un nivel del CRTM)'
+    };
+
+    const COLORS = {
+      renfePrimary: 0x5B064B,
+      renfeSecondary: 0x81005E,
+      renfeFocus: 0x9F0074,
+      viaLibre: 0x44846B,
+      averia: 0xD62D61,
+      info: 0x1C537F,
+      slab: 0xDCDDE2,
+      slabEdge: 0x5A5F69,
+      stairCrema: 0xE2C7B0,
+      stairTread: 0xB89C84,
+      elevatorBlue: 0xB6D4FA,
+      elevatorFrame: 0x3D5A80,
+      // Vías en gris oscuro o en el color de su línea: nunca en rojo, que se confunde con el carmesí de avería.
+      railGrey: 0x3A3F47,
+      metroCyan: 0x29B6F6,
+      turnstileYellow: 0xEAB308,
+      routeGlow: 0x9F0074,
+      trainBody: 0xF4F4F6
+    };
+
+    // Color de cada línea en las vías (C-3, C-4 y C-5, los de la app)
+    const LINE_RAIL = { C3: 0x9B2D8E, C4: 0x2C2A86, C5: 0xFECB00 };
+
+    // Estado global de la aplicación
+    const state = {
+      mode: 'route', // 'route' | 'inspect' | 'report' | 'incidents'
+      cardMinimized: false,
+      showLabels: true,
+      selectedElementId: null,
+      // Ruta de Marta por defecto: llega por la vía 7 (vuelta desde Sol) → ASCEN-04-C → vestíbulo → ASCEN-15-C → calle
+      originId: 'anden-7-8',
+      destinationId: 'ACC_CALLE_N',
+      pmrOnly: true,
+      // { id, elementId, type, blocksPMR, severity: 'averia'|'info', origen: 'iris'|'escenario'|'pulso', confirmada, note, timestamp }
+      incidents: [],
+      estadoOrigen: '',
+      trainsPaused: false,
+      activeRoute: null // { nodes: [], edges: [], warning: string|null, note: string|null, totalCost: number }
+    };
+
+    // Datos de Vía Libre (public/atocha-3d/estaciones.json)
+    let DATOS = null;
+
+    // Registro de elementos interactivos en escena 3D y nodos/aristas del grafo
+    const stationElements = new Map(); // id -> { id, name, category, levelName, mesh, highlightMeshes, labelPos, description, lines }
+    const graphNodes = new Map();      // nodeId -> { id, name, x, y, z, isDestination, elementId }
+    const graphEdges = [];             // { id, from, to, type: 'walk'|'stair'|'elevator'|'ramp'|'turnstile', accessible: boolean, elementId, cost, label }
+    const geometricValidationLog = [];
+
+    // ----------------------------------------------------------------------------
+    // 2. INICIALIZACIÓN DE ESCENA THREE.JS
+    // ----------------------------------------------------------------------------
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xF1F2F8);
+    scene.fog = new THREE.Fog(0xF1F2F8, 95, 210);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.5, 400);
+    camera.position.set(-34, 34, 48);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxPolarAngle = Math.PI * 0.48;
+    controls.minDistance = 12;
+    controls.maxDistance = 135;
+    controls.target.set(2, 5.0, 0);
+
+    // Iluminación limpia tipo maqueta arquitectónica
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.65);
+    dirLight.position.set(35, 65, 42);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 2048;
+    dirLight.shadow.mapSize.height = 2048;
+    dirLight.shadow.camera.near = 10;
+    dirLight.shadow.camera.far = 160;
+    const d = 55;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    scene.add(dirLight);
+
+    const fillLight = new THREE.DirectionalLight(0xDCE8F8, 0.3);
+    fillLight.position.set(-40, 25, -35);
+    scene.add(fillLight);
+
+    // Base sutil de referencia
+    const gridHelper = new THREE.GridHelper(130, 26, 0xCBD5E1, 0xE2E8F0);
+    gridHelper.position.y = -0.35;
+    scene.add(gridHelper);
+
+    // Grupos organizativos
+    const structureGroup = new THREE.Group();
+    const connectionsGroup = new THREE.Group();
+    const interactiveGroup = new THREE.Group();
+    const routeGroup = new THREE.Group();
+    scene.add(structureGroup, connectionsGroup, interactiveGroup, routeGroup);
+
+    // ----------------------------------------------------------------------------
+    // 3. FUNCIONES CONSTRUCTIVAS CON REGLAS ANTI-ERRORES GEOMÉTRICOS
+    // ----------------------------------------------------------------------------
+
+    /** Nombre del nivel (CRTM) que corresponde a una altura de dibujo. */
+    function nivelPorY(y) {
+      if (y >= LEVELS.CALLE - 0.01) return 'la calle (nivel 0)';
+      if (y >= LEVELS.METRO_AVE - 0.01) return 'la entreplanta Metro/AVE (supuesto)';
+      if (y >= LEVELS.VESTIBULO - 0.01) return 'el vestíbulo (nivel −1)';
+      return 'los andenes (nivel −3)';
+    }
+
+    /**
+     * Crea una losa estructural apoyada exactamente de modo que su cara superior esté en yTop.
+     */
+    function createSlab(x, yTop, z, width, depth, thickness = 0.45, color = COLORS.slab) {
+      const geo = new THREE.BoxGeometry(width, thickness, depth);
+      const mat = new THREE.MeshStandardMaterial({
+        color,
+        roughness: 0.78,
+        metalness: 0.05
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, yTop - thickness / 2, z);
+      mesh.receiveShadow = true;
+      mesh.castShadow = true;
+
+      // Borde arquitectónico sutil para lectura clara como en el plano axonométrico
+      const edges = new THREE.EdgesGeometry(geo);
+      const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: COLORS.slabEdge, transparent: true, opacity: 0.45 }));
+      mesh.add(line);
+
+      structureGroup.add(mesh);
+      return mesh;
+    }
+
+    /**
+     * FUNCIÓN OBLIGATORIA: buildAlignedConnection(startPoint, endPoint, options)
+     * Construye escaleras o rampas ancladas matemáticamente en startPoint (Y_sup) y endPoint (Y_inf)
+     * sin rotaciones arbitrarias, con zancas/estribos solidarios a la estructura y validación automática.
+     */
+    function buildAlignedConnection(startPoint, endPoint, options = {}) {
+      const {
+        id = 'CONN_' + Math.random().toString(36).slice(2, 7),
+        name = 'Conexión vertical',
+        type = 'stair', // 'stair' | 'ramp'
+        width = 1.6,
+        color = COLORS.stairCrema,
+        stepsCount = 14,
+        levelName = 'Conexión entre niveles',
+        description = ''
+      } = options;
+
+      // Garantizar que startPoint sea siempre el punto superior (Y_sup > Y_inf)
+      let topPt = { ...startPoint };
+      let botPt = { ...endPoint };
+      if (botPt.y > topPt.y) {
+        [topPt, botPt] = [botPt, topPt];
+      }
+
+      const dx = botPt.x - topPt.x;
+      const dz = botPt.z - topPt.z;
+      const horizDist = Math.hypot(dx, dz);
+      const dy = topPt.y - botPt.y;
+      const slopeLen = Math.hypot(horizDist, dy);
+      const pitch = Math.atan2(dy, horizDist); // Ángulo positivo hacia abajo en +Z local
+      const yaw = Math.atan2(dx, dz);
+
+      // Validación anti-errores geométricos
+      const isValid =
+        Number.isFinite(slopeLen) &&
+        slopeLen > 0.1 &&
+        dy > 0.05 &&
+        horizDist > 0.05 &&
+        !Number.isNaN(pitch) &&
+        !Number.isNaN(yaw);
+
+      geometricValidationLog.push({
+        id,
+        name,
+        valid: isValid,
+        topY: topPt.y,
+        botY: botPt.y,
+        horizDist: +horizDist.toFixed(3),
+        slopeLen: +slopeLen.toFixed(3),
+        pitchDeg: +(pitch * 180 / Math.PI).toFixed(2)
+      });
+
+      if (!isValid) {
+        console.error(`[Validación Geométrica FALLIDA] ${id}:`, { topPt, botPt, horizDist, dy, slopeLen });
+      }
+
+      // Grupo pivoteado exactamente en topPt con orden YXZ
+      const group = new THREE.Group();
+      group.position.set(topPt.x, topPt.y, topPt.z);
+      group.rotation.order = 'YXZ';
+      group.rotation.y = yaw;
+
+      // Subgrupo inclinado exactamente +pitch alrededor de X (local +Z apunta hacia botPt)
+      const slopeGroup = new THREE.Group();
+      slopeGroup.rotation.x = +pitch;
+      group.add(slopeGroup);
+
+      const matBody = new THREE.MeshStandardMaterial({ color, roughness: 0.65, metalness: 0.08 });
+      const matSide = new THREE.MeshStandardMaterial({ color: 0x5A5F69, roughness: 0.6 });
+
+      // Losa base inclinada que une exactamente (0,0,0) con (0,0,slopeLen) en slopeGroup
+      const slabThickness = 0.28;
+      const rampGeo = new THREE.BoxGeometry(width, slabThickness, slopeLen);
+      const rampMesh = new THREE.Mesh(rampGeo, matBody);
+      rampMesh.position.set(0, -slabThickness / 2, slopeLen / 2);
+      rampMesh.castShadow = true;
+      rampMesh.receiveShadow = true;
+      slopeGroup.add(rampMesh);
+
+      // Zancas laterales (barandillas/bordillos) solidarias
+      const railGeo = new THREE.BoxGeometry(0.14, 0.55, slopeLen);
+      const leftRail = new THREE.Mesh(railGeo, matSide);
+      leftRail.position.set(-width / 2 + 0.07, 0.22, slopeLen / 2);
+      const rightRail = new THREE.Mesh(railGeo, matSide);
+      rightRail.position.set(width / 2 - 0.07, 0.22, slopeLen / 2);
+      slopeGroup.add(leftRail, rightRail);
+
+      const highlightMeshes = [rampMesh, leftRail, rightRail];
+
+      // Si es escalera, generar peldaños horizontales reales escalonados de Y_sup a Y_inf
+      if (type === 'stair') {
+        const stepMat = new THREE.MeshStandardMaterial({ color: COLORS.stairTread, roughness: 0.7 });
+        const stepDepth = horizDist / stepsCount;
+        const stepRise = dy / stepsCount;
+        for (let i = 0; i < stepsCount; i++) {
+          const stepGeo = new THREE.BoxGeometry(width - 0.3, stepRise * 0.85, stepDepth * 0.95);
+          const stepMesh = new THREE.Mesh(stepGeo, stepMat);
+          // Posicionado en el espacio local horizontal del grupo (antes de pitch)
+          stepMesh.position.set(
+            0,
+            -stepRise * (i + 0.5),
+            stepDepth * (i + 0.5)
+          );
+          group.add(stepMesh);
+        }
+      }
+
+      // Estribos / pilares de apoyo vertical en ambos extremos para que nunca quede flotando en el vacío
+      const abutmentHeight = Math.min(dy * 0.65, 2.2);
+      const abutmentGeo = new THREE.BoxGeometry(width * 0.92, abutmentHeight, 0.36);
+      const topAbutment = new THREE.Mesh(abutmentGeo, matSide);
+      topAbutment.position.set(topPt.x, topPt.y - abutmentHeight / 2, topPt.z);
+      connectionsGroup.add(topAbutment);
+
+      // Verificación real de cota final en coordenadas de mundo
+      group.updateMatrixWorld(true);
+      const endCheckLocal = new THREE.Vector3(0, 0, slopeLen);
+      const endCheckWorld = endCheckLocal.applyMatrix4(slopeGroup.matrixWorld);
+      const yError = Math.abs(endCheckWorld.y - botPt.y);
+      if (yError > 0.01) {
+        console.warn(`[Aviso cota] ${id} desfase Y = ${yError.toFixed(4)}`);
+      }
+
+      // Hitbox invisible amplia para facilitar selección táctil y con ratón
+      const hitGeo = new THREE.BoxGeometry(width + 0.6, 1.3, slopeLen);
+      const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+      const hitMesh = new THREE.Mesh(hitGeo, hitMat);
+      hitMesh.position.set(0, 0.25, slopeLen / 2);
+      hitMesh.userData.elementId = id;
+      slopeGroup.add(hitMesh);
+
+      connectionsGroup.add(group);
+
+      const midPoint = new THREE.Vector3(
+        (topPt.x + botPt.x) / 2,
+        (topPt.y + botPt.y) / 2 + 0.7,
+        (topPt.z + botPt.z) / 2
+      );
+
+      registerElement({
+        id,
+        name,
+        category: type === 'ramp' ? 'Rampa accesible' : 'Escalera',
+        levelName,
+        mesh: hitMesh,
+        highlightMeshes,
+        defaultColors: highlightMeshes.map(m => m.material.color.getHex()),
+        labelPos: midPoint,
+        description: description || `${type === 'ramp' ? 'Rampa sin peldaños' : 'Tramo de escaleras'} entre ${nivelPorY(topPt.y)} y ${nivelPorY(botPt.y)}.`
+      });
+
+      return group;
+    }
+
+    /**
+     * Construye un ascensor vertical exacto entre yBottom y yTop:
+     * height = yTop - yBottom, centrado en y = yBottom + height / 2.
+     */
+    function buildElevator(x, z, yBottom, yTop, options = {}) {
+      const {
+        id,
+        name,
+        levelName = 'Comunicación vertical accesible',
+        description = 'Ascensor accesible entre niveles.',
+        serves = null
+      } = options;
+
+      const height = yTop - yBottom;
+      const centerY = yBottom + height / 2;
+
+      const geo = new THREE.BoxGeometry(1.75, height, 1.75);
+      const mat = new THREE.MeshStandardMaterial({
+        color: COLORS.elevatorBlue,
+        transparent: true,
+        opacity: 0.86,
+        roughness: 0.25,
+        metalness: 0.15
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, centerY, z);
+      mesh.castShadow = true;
+      mesh.userData.elementId = id;
+
+      // Marco estructural vertical del hueco de ascensor
+      const edges = new THREE.EdgesGeometry(geo);
+      const frame = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: COLORS.elevatorFrame }));
+      mesh.add(frame);
+
+      // Cabina interior visible
+      const cabGeo = new THREE.BoxGeometry(1.35, 2.0, 1.35);
+      const cabMat = new THREE.MeshStandardMaterial({ color: 0x3B82F6, roughness: 0.4 });
+      const cabMesh = new THREE.Mesh(cabGeo, cabMat);
+      cabMesh.position.set(x, yBottom + 1.05, z);
+      interactiveGroup.add(cabMesh);
+
+      interactiveGroup.add(mesh);
+
+      registerElement({
+        id,
+        name,
+        category: 'Ascensor',
+        levelName,
+        serves,
+        mesh,
+        highlightMeshes: [mesh, cabMesh],
+        defaultColors: [COLORS.elevatorBlue, 0x3B82F6],
+        labelPos: new THREE.Vector3(x, yTop + 0.9, z),
+        description
+      });
+
+      return mesh;
+    }
+
+    /**
+     * Construye una línea de tornos apoyada exactamente en y = yFloor + boxHeight / 2.
+     */
+    function buildTurnstileRow(x, yFloor, z, length, axis = 'x', options = {}) {
+      const {
+        id,
+        name,
+        levelName = 'Vestíbulo · Control de acceso',
+        description = 'Línea de tornos de validación Cercanías Renfe.'
+      } = options;
+
+      const boxHeight = 0.95;
+      const count = Math.max(3, Math.floor(length / 0.85));
+      const group = new THREE.Group();
+      const highlightMeshes = [];
+
+      const matYellow = new THREE.MeshStandardMaterial({ color: COLORS.turnstileYellow, roughness: 0.45 });
+      const matBase = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 });
+
+      for (let i = 0; i < count; i++) {
+        const offset = -length / 2 + (i + 0.5) * (length / count);
+        const unitGeo = new THREE.BoxGeometry(axis === 'x' ? 0.42 : 0.95, boxHeight, axis === 'x' ? 0.95 : 0.42);
+        const unit = new THREE.Mesh(unitGeo, matYellow.clone());
+        unit.position.set(
+          x + (axis === 'x' ? offset : 0),
+          yFloor + boxHeight / 2,
+          z + (axis === 'z' ? offset : 0)
+        );
+        unit.castShadow = true;
+        group.add(unit);
+        highlightMeshes.push(unit);
+      }
+
+      // Hitbox envolvente apoyada exactamente en yFloor + boxHeight / 2
+      const hitGeo = new THREE.BoxGeometry(
+        axis === 'x' ? length + 0.4 : 1.4,
+        boxHeight + 0.4,
+        axis === 'z' ? length + 0.4 : 1.4
+      );
+      const hitMesh = new THREE.Mesh(hitGeo, new THREE.MeshBasicMaterial({ visible: false }));
+      hitMesh.position.set(x, yFloor + boxHeight / 2, z);
+      hitMesh.userData.elementId = id;
+      group.add(hitMesh);
+
+      interactiveGroup.add(group);
+
+      registerElement({
+        id,
+        name,
+        category: 'Tornos de acceso',
+        levelName,
+        mesh: hitMesh,
+        highlightMeshes,
+        defaultColors: highlightMeshes.map(() => COLORS.turnstileYellow),
+        labelPos: new THREE.Vector3(x, yFloor + 1.45, z),
+        description
+      });
+
+      return group;
+    }
+
+    /**
+     * Construye un andén y su vía/vías asociadas en Y = 0.0 con interacción directa.
+     */
+    function buildPlatformAndTracks(config) {
+      const {
+        id,
+        name,
+        zPlatform,
+        width = 56,
+        depth = 3.1,
+        tracks = [], // [{ zOffset, linesLabel, directionLabel }]
+        lines = [],
+        description
+      } = config;
+
+      const yTop = LEVELS.ANDENES;
+      const slab = createSlab(4, yTop, zPlatform, width, depth, 0.55, 0xD8DAE0);
+
+      // Borde de seguridad amarillo/blanco en los cantos del andén
+      const edgeGeo = new THREE.BoxGeometry(width, 0.06, 0.22);
+      const edgeMat = new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.6 });
+      const edgeN = new THREE.Mesh(edgeGeo, edgeMat);
+      edgeN.position.set(4, yTop + 0.02, zPlatform - depth / 2 + 0.14);
+      const edgeS = new THREE.Mesh(edgeGeo, edgeMat);
+      edgeS.position.set(4, yTop + 0.02, zPlatform + depth / 2 - 0.14);
+      structureGroup.add(edgeN, edgeS);
+
+      // Hitbox del andén para permitir selección directa e incidencias en andén/vía
+      const hitGeo = new THREE.BoxGeometry(width, 0.9, depth);
+      const hitMesh = new THREE.Mesh(hitGeo, new THREE.MeshBasicMaterial({ visible: false }));
+      hitMesh.position.set(4, yTop + 0.35, zPlatform);
+      hitMesh.userData.elementId = id;
+      interactiveGroup.add(hitMesh);
+
+      // Vías en gris oscuro o en el color de su línea (nunca en rojo: se confundiría con la avería)
+      const trackMeshes = [];
+      tracks.forEach(tr => {
+        const zTrack = zPlatform + tr.zOffset;
+        const railBedGeo = new THREE.BoxGeometry(width + 10, 0.16, 1.15);
+        const railBedMat = new THREE.MeshStandardMaterial({ color: tr.color ?? COLORS.railGrey, roughness: 0.55 });
+        const railBed = new THREE.Mesh(railBedGeo, railBedMat);
+        railBed.position.set(4, yTop - 0.32, zTrack);
+        structureGroup.add(railBed);
+        trackMeshes.push(railBed);
+        if (tr.numero) TRACK_Z.set(tr.numero, zTrack);
+      });
+
+      registerElement({
+        id,
+        name,
+        category: 'Andén de Cercanías',
+        levelName: NIVEL_TXT.anden,
+        mesh: hitMesh,
+        highlightMeshes: [slab],
+        defaultColors: [0xD8DAE0],
+        labelPos: new THREE.Vector3(-21, yTop + 0.9, zPlatform),
+        lines,
+        description
+      });
+    }
+
+    // Vía → posición Z (para los trenes animados)
+    const TRACK_Z = new Map();
+    // Andenes de datos/estaciones.json: { id, name, short, z, vias, lines, description, ascEast, escEast, escCent }
+    let PLATFORMS = [];
+    let ASC_CALLE = null;
+
+    function registerElement(el) {
+      stationElements.set(el.id, el);
+    }
+
+    function addNode(id, name, x, y, z, isDestination = false, elementId = null) {
+      graphNodes.set(id, { id, name, x, y, z, isDestination, elementId });
+    }
+
+    function addBidirectionalEdge(from, to, opts) {
+      const { id, type = 'walk', accessible = true, elementId = null, cost = 10, label = '', labelBack = label } = opts;
+      graphEdges.push({ id, from, to, type, accessible, elementId, cost, label });
+      graphEdges.push({ id, from: to, to: from, type, accessible, elementId, cost, label: labelBack });
+    }
+
+    // ----------------------------------------------------------------------------
+    // 4. CONSTRUCCIÓN INTEGRAL DE ATOCHA CERCANÍAS SEGÚN EL PLANO ADJUNTO
+    // ----------------------------------------------------------------------------
+    function buildStationModel() {
+      // ==========================================================================
+      // ANDENES (nivel −3 del CRTM): 5 andenes de dos vías, de Norte (−Z) a Sur (+Z),
+      // con los nombres y sentidos de datos/estaciones.json v1
+      // ==========================================================================
+      PLATFORMS.forEach(pl => {
+        buildPlatformAndTracks({
+          id: pl.id,
+          name: pl.name,
+          zPlatform: pl.z,
+          lines: pl.lines,
+          tracks: pl.vias.map((v, i) => ({
+            zOffset: i === 0 ? -1.9 : 1.9,
+            numero: v.numero,
+            color: v.linea ? LINE_RAIL[v.linea] : undefined
+          })),
+          description: pl.description
+        });
+      });
+
+      // ==========================================================================
+      // VESTÍBULO (nivel −1 del CRTM): VESTÍBULO PRINCIPAL Y GALERÍAS SOBRE VÍAS
+      // ==========================================================================
+      const yVest = LEVELS.VESTIBULO;
+      // Gran losa del vestíbulo principal al Oeste (izquierda en el plano)
+      createSlab(-19, yVest, -1.5, 16, 25, 0.5);
+      // Galería longitudinal Norte sobre vías (conecta vestíbulo Oeste con núcleos Este)
+      createSlab(7, yVest, -11.5, 36, 3.6, 0.5);
+      // Galería transversal central de bajada a andenes
+      createSlab(0, yVest, 0, 3.6, 26.6, 0.5);
+      // Galería transversal Este (donde nacen las escaleras y los 4 ascensores azules a andenes)
+      createSlab(23.5, yVest, 0, 3.8, 26.6, 0.5);
+      // Pasarela intermedia transversal visible en la imagen
+      createSlab(12, yVest, 0, 3.2, 26.6, 0.5);
+
+      // Tornos visibles en el vestíbulo (bloques amarillos en el plano)
+      buildTurnstileRow(-14.5, yVest, -7.5, 5.2, 'z', {
+        id: 'TORNOS_NORTE',
+        name: 'Tornos Vestíbulo Norte',
+        description: 'Batería de tornos de acceso a galería Norte de Cercanías.'
+      });
+      buildTurnstileRow(-12.5, yVest, 4.5, 6.2, 'z', {
+        id: 'TORNOS_CENTRAL',
+        name: 'Tornos Vestíbulo Central',
+        description: 'Batería principal de tornos de validación entre Vestíbulo y pasarelas de andenes.'
+      });
+      buildTurnstileRow(-19.5, yVest, 8.5, 4.8, 'x', {
+        id: 'TORNOS_AVE_SUR',
+        name: 'Tornos Acceso Alta Velocidad',
+        description: 'Control de acceso desde salidas/llegadas de Alta Velocidad (Oeste).'
+      });
+
+      // ==========================================================================
+      // ENTREPLANTA (supuesto, no es un nivel del CRTM): METRO LÍNEA 1 + ALTA VELOCIDAD
+      // ==========================================================================
+      const yMid = LEVELS.METRO_AVE;
+      // Losa Metro Línea 1 (parte superior-central en la imagen)
+      createSlab(-6, yMid, -16.5, 34, 6.2, 0.45);
+      // Andenes Metro Línea 1 (color azul cian como en el plano: Pinar de Chamartín ↔ Valdecarros)
+      const metroPlat = createSlab(-5, yMid + 0.06, -16.5, 30, 1.3, 0.14, COLORS.metroCyan);
+      const metroHit = new THREE.Mesh(
+        new THREE.BoxGeometry(30, 0.8, 2.4),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      metroHit.position.set(-5, yMid + 0.4, -16.5);
+      metroHit.userData.elementId = 'METRO_L1';
+      interactiveGroup.add(metroHit);
+
+      registerElement({
+        id: 'METRO_L1',
+        name: 'Andén Metro Línea 1',
+        category: 'Correspondencia Metro',
+        levelName: 'Entreplanta Metro L1 (Pinar de Chamartín ↔ Valdecarros) · supuesto',
+        mesh: metroHit,
+        highlightMeshes: [metroPlat],
+        defaultColors: [COLORS.metroCyan],
+        labelPos: new THREE.Vector3(-4, yMid + 1.1, -16.5),
+        description: 'Correspondencia con Metro Línea 1: dirección Pinar de Chamartín (Oeste) y Valdecarros (Este).'
+      });
+
+      // Losa Acceso / Llegadas Alta Velocidad (Accés arribades d'alta velocitat)
+      createSlab(-22, yMid, -7.0, 12, 11, 0.45);
+      const aveHit = new THREE.Mesh(
+        new THREE.BoxGeometry(8, 0.8, 7),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      aveHit.position.set(-22, yMid + 0.4, -7.0);
+      aveHit.userData.elementId = 'ACC_AVE';
+      interactiveGroup.add(aveHit);
+
+      registerElement({
+        id: 'ACC_AVE',
+        name: 'Acceso / Llegadas Alta Velocidad',
+        category: 'Conexión Alta Velocidad',
+        levelName: 'Entreplanta Alta Velocidad · supuesto',
+        mesh: aveHit,
+        highlightMeshes: [],
+        defaultColors: [],
+        labelPos: new THREE.Vector3(-23, yMid + 1.0, -7.0),
+        description: 'Conexión con llegadas y salidas de la estación de Alta Velocidad (Puerta de Atocha).'
+      });
+
+      // ==========================================================================
+      // CALLE (nivel 0 del CRTM): PASARELA SUPERIOR DE ACCESOS EXTERIORES ("ACCÉS")
+      // ==========================================================================
+      const yTop = LEVELS.CALLE;
+      createSlab(-10, yTop, -22.5, 28, 3.2, 0.45);
+
+      // ==========================================================================
+      // CONEXIONES VERTICALES ALINEADAS (ESCALERAS Y RAMPAS SIN ERRORES GEOMÉTRICOS)
+      // ==========================================================================
+
+      // 1. Bajadas desde el vestíbulo (−1) a los 5 andenes (−3)
+      // Tramos principales Este (visibles en paralelo bajando a cada andén). Si datos/estaciones.json da el código de
+      // una escalera mecánica de ese andén (ESCM-37, andén de las vías 5 y 6), el tramo lleva ese código.
+      PLATFORMS.forEach(pl => {
+        const escm = (DATOS.escaleras || []).find(e => e.conecta.includes(pl.id));
+        const id = escm ? escm.id : `ESC_ESTE_${pl.id}`;
+        pl.escEast = id;
+        buildAlignedConnection(
+          { x: 22.0, y: yVest, z: pl.z },
+          { x: 14.5, y: LEVELS.ANDENES, z: pl.z },
+          {
+            id,
+            name: escm ? `Escalera mecánica ${escm.id} · ${pl.short}` : `Escalera Este · ${pl.short}`,
+            type: 'stair',
+            width: 1.5,
+            levelName: `${NIVEL_TXT.vestibulo} ↔ ${NIVEL_TXT.anden}`,
+            description: escm
+              ? `Escalera mecánica ${escm.id} del inventario de Renfe entre la galería Este del vestíbulo y el ${pl.short.toLowerCase()}. Ubicación supuesta.`
+              : `Escalera entre la galería Este del vestíbulo y el ${pl.short.toLowerCase()}.`
+          }
+        );
+      });
+
+      // Tramos centrales de bajada desde pasarela central (X=0) y pasarela intermedia (X=12)
+      PLATFORMS.forEach((pl, i) => {
+        pl.escCent = `ESC_CENT_${pl.id}`;
+        buildAlignedConnection(
+          { x: 0.0, y: yVest, z: pl.z },
+          { x: -7.5, y: LEVELS.ANDENES, z: pl.z },
+          { id: pl.escCent, name: `Escalera Central · ${pl.short}`, type: 'stair', width: 1.4, levelName: `Pasarela del vestíbulo (−1) ↔ ${NIVEL_TXT.anden}` }
+        );
+        if (i >= 1 && i <= 3) {
+          buildAlignedConnection(
+            { x: 11.5, y: yVest, z: pl.z },
+            { x: 4.2, y: LEVELS.ANDENES, z: pl.z },
+            { id: `ESC_INT_${pl.id}`, name: `Escalera Intermedia · ${pl.short}`, type: 'stair', width: 1.4, levelName: `Pasarela del vestíbulo (−1) ↔ ${NIVEL_TXT.anden}` }
+          );
+        }
+      });
+
+      // Rampa Oeste del plano del equipo (vestíbulo ↔ andén de las vías 9 y 10). No está en datos/estaciones.json
+      // (Atocha no tiene tramos «sin_escalones»), así que se dibuja como supuesto y no entra en el cálculo de rutas.
+      buildAlignedConnection(
+        { x: -23.5, y: yVest, z: 6.5 },
+        { x: -21.0, y: LEVELS.ANDENES, z: 12.0 },
+        {
+          id: 'RAMPA_OESTE',
+          name: 'Rampa Oeste · supuesto',
+          type: 'ramp',
+          width: 1.8,
+          color: 0xDFC4AE,
+          levelName: `Vestíbulo Oeste (−1) ↔ andén de las vías 9 y 10 (−3)`,
+          description: 'Rampa del plano del equipo. No está en datos/estaciones.json: es un supuesto y no se usa para calcular rutas sin escalones.'
+        }
+      );
+
+      // 2. Conexiones entre la entreplanta Metro L1 / Alta Velocidad (supuesto) y el vestíbulo (−1)
+      buildAlignedConnection(
+        { x: -16.5, y: yMid, z: -13.5 },
+        { x: -16.5, y: yVest, z: -8.2 },
+        { id: 'ESC_METRO_VEST', name: 'Escalera Metro L1 ↔ Vestíbulo', type: 'stair', width: 1.7, levelName: `Entreplanta Metro L1 (supuesto) ↔ ${NIVEL_TXT.vestibulo}` }
+      );
+
+      buildAlignedConnection(
+        { x: -21.5, y: yMid, z: -2.2 },
+        { x: -21.5, y: yVest, z: 3.5 },
+        { id: 'ESC_AVE_VEST', name: 'Escalera Alta Velocidad ↔ Vestíbulo', type: 'stair', width: 1.8, levelName: `Entreplanta Alta Velocidad (supuesto) ↔ ${NIVEL_TXT.vestibulo}` }
+      );
+
+      buildAlignedConnection(
+        { x: -6.5, y: yMid, z: -14.2 },
+        { x: -1.5, y: yVest, z: -11.5 },
+        { id: 'ESC_METRO_ESTE_VEST', name: 'Escalera Metro L1 Este ↔ Galería Norte', type: 'stair', width: 1.6, levelName: `Entreplanta Metro L1 (supuesto) ↔ Galería Norte (−1)` }
+      );
+
+      // 3. Accesos desde la calle (nivel 0) hacia la entreplanta
+      buildAlignedConnection(
+        { x: -21.0, y: yTop, z: -22.5 },
+        { x: -23.5, y: yMid, z: -17.0 },
+        {
+          id: 'ACC_CALLE_N',
+          name: 'Acceso Exterior Norte (Calle)',
+          type: 'stair',
+          width: 1.6,
+          levelName: `${NIVEL_TXT.calle} ↔ entreplanta Metro/AVE (supuesto)`,
+          description: 'Acceso exterior marcado como "Accés" en el extremo Noroeste del plano del equipo.'
+        }
+      );
+
+      buildAlignedConnection(
+        { x: 2.5, y: yTop, z: -22.5 },
+        { x: 5.5, y: yMid, z: -17.0 },
+        {
+          id: 'ACC_CALLE_E',
+          name: 'Acceso Exterior Este (Calle)',
+          type: 'stair',
+          width: 1.6,
+          levelName: `${NIVEL_TXT.calle} ↔ entreplanta Metro L1 (supuesto)`,
+          description: 'Acceso exterior Noreste marcado como "Accés" en el plano del equipo.'
+        }
+      );
+
+      // ==========================================================================
+      // ASCENSORES CON LOS CÓDIGOS DEL INVENTARIO DE RENFE (datos/estaciones.json)
+      // ==========================================================================
+      // Ascensores de andén en el extremo Este: vestíbulo (−1) ↔ cada andén (−3). Asignación supuesta.
+      DATOS.ascensores.forEach(asc => {
+        const pl = PLATFORMS.find(p => asc.conecta.includes(p.id));
+        if (pl && asc.conecta.includes('vestibulo')) {
+          pl.ascEast = asc.id;
+          buildElevator(24.8, pl.z, LEVELS.ANDENES, yVest, {
+            id: asc.id,
+            name: `Ascensor ${asc.id} · ${pl.short}`,
+            levelName: `${NIVEL_TXT.vestibulo} ↔ ${pl.short} (−3)`,
+            serves: pl.id,
+            description: `Ascensor ${asc.id} del inventario de Renfe entre la galería Este del vestíbulo y el ${pl.short.toLowerCase()}. Asignación del código al andén: supuesta.`
+          });
+        }
+      });
+
+      // Ascensor de la calle (0) al vestíbulo (−1), con parada supuesta en la entreplanta Metro/AVE
+      const ascCalle = DATOS.ascensores.find(a => a.conecta.includes('calle') && a.conecta.includes('vestibulo'));
+      if (ascCalle) {
+        ASC_CALLE = ascCalle.id;
+        buildElevator(-18.5, -21.2, yVest, yTop, {
+          id: ascCalle.id,
+          name: `Ascensor ${ascCalle.id} · calle ↔ vestíbulo`,
+          levelName: `${NIVEL_TXT.calle} ↔ ${NIVEL_TXT.vestibulo}`,
+          serves: 'calle',
+          description: `Ascensor ${ascCalle.id} del inventario de Renfe entre la calle y el vestíbulo. Ubicación y parada en la entreplanta Metro/AVE: supuestas.`
+        });
+      }
+
+      // ==========================================================================
+      // CONSTRUCCIÓN DEL GRAFO DE NAVEGACIÓN REAL Y ACCESIBLE
+      // ==========================================================================
+      buildSpatialGraph();
+    }
+
+    function buildSpatialGraph() {
+      const yA = LEVELS.ANDENES;
+      const yV = LEVELS.VESTIBULO;
+      const yM = LEVELS.METRO_AVE;
+      const yC = LEVELS.CALLE;
+      const asc = ASC_CALLE;
+
+      // Nodos de origen/destino visibles para el usuario
+      addNode('ACC_CALLE_N', 'Calle (nivel 0) · Acceso Norte', -19.5, yC, -22.2, true, 'ACC_CALLE_N');
+      addNode('METRO_L1', 'Andén Metro Línea 1 (entreplanta, supuesto)', -9.2, yM, -16.5, true, 'METRO_L1');
+      addNode('ACC_AVE', 'Acceso / Llegadas Alta Velocidad (entreplanta, supuesto)', -21.5, yM, -6.5, true, 'ACC_AVE');
+      addNode('VEST_OESTE', 'Vestíbulo (nivel −1) · zona central', -18.5, yV, -2.5, true, 'TORNOS_CENTRAL');
+
+      // Nodos internos de vestíbulo
+      addNode('VEST_N_PRE', 'Vestíbulo Norte (antes de los tornos)', -17.5, yV, -8.5, false, null);
+      addNode('VEST_N_POST', 'Galería Norte', -11.0, yV, -11.5, false, null);
+      addNode('VEST_C_POST', 'Pasarela Central', 0.0, yV, 0.0, false, null);
+      addNode('VEST_E_HUB', 'Galería Este (ascensores y escaleras)', 23.5, yV, 0.0, false, null);
+
+      // Nodos de los 5 andenes (datos/estaciones.json)
+      PLATFORMS.forEach(pl => addNode(pl.id, `${pl.short} (nivel −3)`, 8.0, yA, pl.z, true, pl.id));
+
+      // Calle (0) ↔ entreplanta ↔ vestíbulo (−1)
+      addBidirectionalEdge('ACC_CALLE_N', 'METRO_L1', {
+        id: 'E_CALLE_METRO_ESC', type: 'stair', accessible: false, elementId: 'ACC_CALLE_N', cost: 14,
+        label: 'Bajar por la escalera del Acceso Norte hasta la entreplanta del Metro L1',
+        labelBack: 'Subir por la escalera del Acceso Norte hasta la calle'
+      });
+
+      if (asc) {
+        addBidirectionalEdge('ACC_CALLE_N', 'METRO_L1', {
+          id: 'E_CALLE_METRO_ASC', type: 'elevator', accessible: true, elementId: asc, cost: 10,
+          label: `Bajar en el ascensor ${asc} hasta la entreplanta del Metro L1 (parada supuesta)`,
+          labelBack: `Subir en el ascensor ${asc} hasta la calle`
+        });
+        addBidirectionalEdge('ACC_CALLE_N', 'VEST_N_PRE', {
+          id: 'E_CALLE_VEST_ASC', type: 'elevator', accessible: true, elementId: asc, cost: 14,
+          label: `Bajar en el ascensor ${asc} de la calle (0) al vestíbulo (−1)`,
+          labelBack: `Subir en el ascensor ${asc} del vestíbulo (−1) a la calle (0)`
+        });
+        addBidirectionalEdge('METRO_L1', 'VEST_N_PRE', {
+          id: 'E_METRO_VEST_ASC', type: 'elevator', accessible: true, elementId: asc, cost: 10,
+          label: `Bajar en el ascensor ${asc} de la entreplanta al vestíbulo (−1)`,
+          labelBack: `Subir en el ascensor ${asc} del vestíbulo a la entreplanta del Metro L1`
+        });
+        addBidirectionalEdge('ACC_AVE', 'VEST_OESTE', {
+          id: 'E_AVE_VEST_ASC', type: 'elevator', accessible: true, elementId: asc, cost: 12,
+          label: `Ir al ascensor ${asc} y bajar al vestíbulo sin escaleras`,
+          labelBack: `Ir al ascensor ${asc} y subir a la entreplanta de Alta Velocidad`
+        });
+      }
+
+      addBidirectionalEdge('METRO_L1', 'VEST_N_PRE', {
+        id: 'E_METRO_VEST_ESC', type: 'stair', accessible: false, elementId: 'ESC_METRO_VEST', cost: 12,
+        label: 'Bajar por la escalera Metro L1 ↔ Vestíbulo', labelBack: 'Subir por la escalera Vestíbulo ↔ Metro L1'
+      });
+
+      addBidirectionalEdge('ACC_AVE', 'VEST_OESTE', {
+        id: 'E_AVE_VEST_ESC', type: 'stair', accessible: false, elementId: 'ESC_AVE_VEST', cost: 12,
+        label: 'Bajar por la escalera Alta Velocidad ↔ Vestíbulo', labelBack: 'Subir por la escalera Vestíbulo ↔ Alta Velocidad'
+      });
+
+      // Desplazamientos horizontales en el vestíbulo y paso por los tornos
+      addBidirectionalEdge('VEST_N_PRE', 'VEST_OESTE', {
+        id: 'E_VEST_PRE_OESTE', type: 'walk', accessible: true, cost: 6,
+        label: 'Avanzar por el vestíbulo hacia la zona central', labelBack: 'Avanzar por el vestíbulo hacia la zona Norte'
+      });
+
+      addBidirectionalEdge('VEST_N_PRE', 'VEST_N_POST', {
+        id: 'E_TORNOS_N', type: 'turnstile', accessible: true, elementId: 'TORNOS_NORTE', cost: 8,
+        label: 'Validar el título en los tornos del vestíbulo Norte', labelBack: 'Salir por los tornos del vestíbulo Norte'
+      });
+
+      addBidirectionalEdge('VEST_OESTE', 'VEST_C_POST', {
+        id: 'E_TORNOS_C', type: 'turnstile', accessible: true, elementId: 'TORNOS_CENTRAL', cost: 10,
+        label: 'Validar el título en los tornos centrales hacia la pasarela', labelBack: 'Salir por los tornos centrales al vestíbulo'
+      });
+
+      addBidirectionalEdge('VEST_N_POST', 'VEST_E_HUB', {
+        id: 'E_GALERIA_N_E', type: 'walk', accessible: true, cost: 16,
+        label: 'Recorrer la Galería Norte hasta los ascensores y escaleras del Este',
+        labelBack: 'Recorrer la Galería Norte hacia los tornos del vestíbulo'
+      });
+
+      addBidirectionalEdge('VEST_C_POST', 'VEST_E_HUB', {
+        id: 'E_PASARELA_C_E', type: 'walk', accessible: true, cost: 16,
+        label: 'Avanzar por la pasarela del vestíbulo hasta la Galería Este',
+        labelBack: 'Avanzar por la pasarela del vestíbulo hasta la Pasarela Central'
+      });
+
+      // Bajadas a los andenes desde la Galería Este (ascensores del inventario + escaleras) y la Pasarela Central
+      PLATFORMS.forEach(pl => {
+        if (pl.ascEast) {
+          addBidirectionalEdge('VEST_E_HUB', pl.id, {
+            id: `E_${pl.ascEast}`, type: 'elevator', accessible: true, elementId: pl.ascEast, cost: 11,
+            label: `Bajar en el ascensor ${pl.ascEast} al ${pl.short.toLowerCase()}`,
+            labelBack: `Subir en el ascensor ${pl.ascEast} del ${pl.short.toLowerCase()} al vestíbulo`
+          });
+        }
+        addBidirectionalEdge('VEST_E_HUB', pl.id, {
+          id: `E_${pl.escEast}`, type: 'stair', accessible: false, elementId: pl.escEast, cost: 11,
+          label: `Bajar por la escalera Este al ${pl.short.toLowerCase()}`,
+          labelBack: `Subir por la escalera Este del ${pl.short.toLowerCase()} al vestíbulo`
+        });
+        addBidirectionalEdge('VEST_C_POST', pl.id, {
+          id: `E_${pl.escCent}`, type: 'stair', accessible: false, elementId: pl.escCent, cost: 10,
+          label: `Bajar por la escalera Central al ${pl.short.toLowerCase()}`,
+          labelBack: `Subir por la escalera Central del ${pl.short.toLowerCase()} a la pasarela`
+        });
+      });
+    }
+
+    // ----------------------------------------------------------------------------
+    // 5. ALGORITMO DE ENRUTAMIENTO ACCESIBLE (DIJKSTRA CON INCIDENCIAS EN VIVO)
+    // ----------------------------------------------------------------------------
+    // Solo las averías confirmadas (IRIS o escenario A) cambian la ruta. Un aviso de Pulso (simulado) no se da por
+    // bueno hasta que el operador lo registra en IRIS: se muestra, pero no bloquea nada.
+    function confirmedIncidents() {
+      return state.incidents.filter(inc => inc.confirmada);
+    }
+
+    function isElementBlocked(elementId, pmrOnly) {
+      if (!elementId) return false;
+      const elIncidents = confirmedIncidents().filter(inc => inc.elementId === elementId);
+      if (elIncidents.length === 0) return false;
+
+      // Si hay avería crítica o bloqueo PMR en modo sin escaleras, la arista queda bloqueada
+      return elIncidents.some(inc => {
+        if (inc.severity === 'averia') return true;
+        if (pmrOnly && inc.blocksPMR) return true;
+        return false;
+      });
+    }
+
+    function runDijkstra(startId, endId, pmrOnly, ignoreIncidents = false) {
+      const dist = new Map();
+      const prev = new Map();
+      const unvisited = new Set(graphNodes.keys());
+
+      graphNodes.forEach((_, id) => dist.set(id, Infinity));
+      dist.set(startId, 0);
+
+      while (unvisited.size > 0) {
+        let current = null;
+        let minDist = Infinity;
+        unvisited.forEach(id => {
+          const d = dist.get(id);
+          if (d < minDist) {
+            minDist = d;
+            current = id;
+          }
+        });
+
+        if (!current || current === endId || minDist === Infinity) break;
+        unvisited.delete(current);
+
+        const outgoing = graphEdges.filter(e => e.from === current);
+        for (const edge of outgoing) {
+          if (!unvisited.has(edge.to)) continue;
+          if (pmrOnly && !edge.accessible) continue;
+          if (!ignoreIncidents && isElementBlocked(edge.elementId, pmrOnly)) continue;
+
+          const alt = minDist + edge.cost;
+          if (alt < dist.get(edge.to)) {
+            dist.set(edge.to, alt);
+            prev.set(edge.to, { nodeId: current, edge });
+          }
+        }
+      }
+
+      if (!prev.has(endId) && startId !== endId) return null;
+
+      const nodesPath = [endId];
+      const edgesPath = [];
+      let curr = endId;
+      while (curr !== startId) {
+        const step = prev.get(curr);
+        if (!step) break;
+        edgesPath.unshift(step.edge);
+        nodesPath.unshift(step.nodeId);
+        curr = step.nodeId;
+      }
+
+      return {
+        nodes: nodesPath,
+        edges: edgesPath,
+        totalCost: dist.get(endId)
+      };
+    }
+
+    function computeAccessibleRoute() {
+      clearRouteVisuals();
+
+      if (state.originId === state.destinationId) {
+        state.activeRoute = {
+          nodes: [state.originId],
+          edges: [],
+          warning: 'El origen y el destino seleccionados son el mismo punto.',
+          totalCost: 0
+        };
+        return;
+      }
+
+      // Ascensores o rampas con avería confirmada (IRIS o escenario A)
+      const brokenElevators = confirmedIncidents().filter(inc => {
+        const el = stationElements.get(inc.elementId);
+        return el && (el.category === 'Ascensor' || el.category === 'Rampa accesible') && (inc.severity === 'averia' || inc.blocksPMR);
+      });
+      const pendingPulso = state.incidents.filter(inc => !inc.confirmada);
+
+      const primaryRoute = runDijkstra(state.originId, state.destinationId, state.pmrOnly);
+      const freeRoute = runDijkstra(state.originId, state.destinationId, state.pmrOnly, true);
+      const sameAsFree = primaryRoute && freeRoute && primaryRoute.edges.map(e => e.id).join() === freeRoute.edges.map(e => e.id).join();
+
+      const notes = [];
+      if (brokenElevators.length > 0 && state.pmrOnly && sameAsFree) {
+        notes.push(`${brokenElevators.map(b => `✗ ${b.elementId} averiado`).join(', ')}: no está en esta ruta.`);
+      }
+      if (pendingPulso.length > 0) {
+        notes.push(`Aviso de Pulso (simulado) sin confirmar en ${pendingPulso.map(p => stationElements.get(p.elementId)?.name || p.elementId).join(', ')}: no cambia la ruta hasta que el operador lo registre en IRIS.`);
+      }
+
+      if (primaryRoute) {
+        let warningMsg = null;
+        if (brokenElevators.length > 0 && state.pmrOnly && !sameAsFree) {
+          const names = brokenElevators.map(b => `${stationElements.get(b.elementId)?.name || b.elementId} (✗ averiado)`).join(', ');
+          warningMsg = `${names} está fuera de servicio: la ruta sin escalones se ha recalculado.`;
+        }
+        state.activeRoute = { ...primaryRoute, warning: warningMsg, note: notes.join(' ') || null };
+        drawRouteIn3D(primaryRoute.nodes);
+        return;
+      }
+
+      // Sin ruta sin escalones: decir qué ascensor lo impide y ofrecer asistencia
+      if (state.pmrOnly) {
+        const destNode = graphNodes.get(state.destinationId);
+        const origNode = graphNodes.get(state.originId);
+        const relatedBroken = brokenElevators.find(b => {
+          const el = stationElements.get(b.elementId);
+          return el && el.serves && (el.serves === destNode?.elementId || el.serves === origNode?.elementId);
+        });
+        const brokenName = relatedBroken
+          ? stationElements.get(relatedBroken.elementId)?.name
+          : (brokenElevators[0] ? stationElements.get(brokenElevators[0].elementId)?.name : 'el ascensor de este tramo');
+
+        state.activeRoute = {
+          nodes: [],
+          edges: [],
+          warning: `Sin ruta sin escalones: ✗ ${brokenName} está averiado y es el único acceso sin escalones a este punto. Solicita asistencia de Renfe Atendo o desactiva el filtro «Ruta sin escaleras» para ver el tramo por escaleras.`,
+          note: notes.join(' ') || null,
+          totalCost: Infinity
+        };
+      } else {
+        state.activeRoute = {
+          nodes: [],
+          edges: [],
+          warning: 'No hay paso entre los puntos elegidos con las averías confirmadas.',
+          note: notes.join(' ') || null,
+          totalCost: Infinity
+        };
+      }
+    }
+
+    function clearRouteVisuals() {
+      while (routeGroup.children.length > 0) {
+        routeGroup.remove(routeGroup.children[0]);
+      }
+    }
+
+    function drawRouteIn3D(nodeIds) {
+      if (!nodeIds || nodeIds.length < 2) return;
+
+      const points = nodeIds.map(id => {
+        const n = graphNodes.get(id);
+        return new THREE.Vector3(n.x, n.y + 0.35, n.z);
+      });
+
+      // Tubo luminoso corporativo #9F0074 (foco Renfe)
+      const curve = new THREE.CatmullRomCurve3(points, false, 'catmullrom', 0.08);
+      const tubeGeo = new THREE.TubeGeometry(curve, Math.max(40, points.length * 14), 0.24, 12, false);
+      const tubeMat = new THREE.MeshStandardMaterial({
+        color: COLORS.routeGlow,
+        emissive: COLORS.routeGlow,
+        emissiveIntensity: 0.45,
+        roughness: 0.3
+      });
+      const tubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
+      routeGroup.add(tubeMesh);
+
+      // Balizas de Origen (verde #44846B) y Destino (carmesí #5B064B)
+      const startMarker = new THREE.Mesh(
+        new THREE.SphereGeometry(0.55, 20, 20),
+        new THREE.MeshStandardMaterial({ color: COLORS.viaLibre, emissive: COLORS.viaLibre, emissiveIntensity: 0.35 })
+      );
+      startMarker.position.copy(points[0]).add(new THREE.Vector3(0, 0.35, 0));
+
+      const endMarker = new THREE.Mesh(
+        new THREE.SphereGeometry(0.62, 20, 20),
+        new THREE.MeshStandardMaterial({ color: COLORS.renfePrimary, emissive: COLORS.renfeFocus, emissiveIntensity: 0.45 })
+      );
+      endMarker.position.copy(points[points.length - 1]).add(new THREE.Vector3(0, 0.4, 0));
+
+      routeGroup.add(startMarker, endMarker);
+    }
+
+    // ----------------------------------------------------------------------------
+    // 6. ACTUALIZACIÓN VISUAL DE ESTADOS E INCIDENCIAS EN 3D
+    // ----------------------------------------------------------------------------
+    function refresh3DElementMaterials() {
+      stationElements.forEach((el, id) => {
+        const activeInc = incidentOf(id);
+        const isSelected = state.selectedElementId === id;
+
+        el.highlightMeshes.forEach((mesh, idx) => {
+          if (!mesh || !mesh.material) return;
+          if (activeInc) {
+            const c = activeInc.confirmada && activeInc.severity === 'averia' ? COLORS.averia : COLORS.info;
+            mesh.material.color.setHex(c);
+            if (mesh.material.emissive) {
+              mesh.material.emissive.setHex(c);
+              mesh.material.emissiveIntensity = 0.38;
+            }
+          } else if (isSelected) {
+            mesh.material.color.setHex(COLORS.renfeFocus);
+            if (mesh.material.emissive) {
+              mesh.material.emissive.setHex(COLORS.renfeFocus);
+              mesh.material.emissiveIntensity = 0.3;
+            }
+          } else {
+            const orig = el.defaultColors[idx] ?? el.defaultColors[0];
+            if (orig !== undefined) mesh.material.color.setHex(orig);
+            if (mesh.material.emissive) {
+              mesh.material.emissive.setHex(0x000000);
+              mesh.material.emissiveIntensity = 0;
+            }
+          }
+        });
+      });
+
+      // Actualizar indicador superior de estado
+      const dot = document.getElementById('header-status-dot');
+      const txt = document.getElementById('header-status-text');
+      const confirmadas = confirmedIncidents();
+      const pulso = state.incidents.length - confirmadas.length;
+      const textoPulso = pulso > 0 ? ` · ${pulso} aviso${pulso > 1 ? 's' : ''} de Pulso sin confirmar` : '';
+
+      if (confirmadas.length === 0) {
+        dot.style.backgroundColor = pulso > 0 ? '#1C537F' : '#44846B';
+        txt.textContent = `✓ Vía libre · ninguna avería confirmada${textoPulso}`;
+      } else {
+        const hasFault = confirmadas.some(i => i.severity === 'averia');
+        dot.style.backgroundColor = hasFault ? '#D62D61' : '#1C537F';
+        txt.textContent = `✗ ${confirmadas.map(i => `${i.elementId} averiado`).join(', ')}${textoPulso}`;
+      }
+    }
+
+    // La avería confirmada manda sobre el aviso de Pulso del mismo elemento
+    function incidentOf(elementId) {
+      return state.incidents.find(i => i.elementId === elementId && i.confirmada) || state.incidents.find(i => i.elementId === elementId);
+    }
+
+    // ----------------------------------------------------------------------------
+    // 7. ETIQUETAS 3D PROYECTADAS EN PANTALLA
+    // ----------------------------------------------------------------------------
+    const labelsLayer = document.getElementById('labels-layer');
+    const labelDomMap = new Map();
+
+    function initSceneLabels() {
+      const keyIds = [
+        'ACC_CALLE_N',
+        'METRO_L1',
+        'ACC_AVE',
+        'TORNOS_CENTRAL',
+        ASC_CALLE,
+        'ASCEN-04-C',
+        'ASCEN-01-C',
+        'RAMPA_OESTE',
+        'anden-1-2',
+        'anden-5-6',
+        'anden-7-8',
+        'anden-9-10'
+      ];
+
+      keyIds.forEach(id => {
+        const el = stationElements.get(id);
+        if (!el) return;
+        const badge = document.createElement('button');
+        badge.type = 'button';
+        badge.className = 'scene-label bg-white/95 text-[#0D0F12] border border-[#E5ECF1]';
+        badge.tabIndex = -1; // capa oculta al lector: el teclado usa la tarjeta y sus listas
+        badge.dataset.elementId = id;
+        badge.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectStationElement(id);
+        });
+        labelsLayer.appendChild(badge);
+        labelDomMap.set(id, badge);
+      });
+    }
+
+    function textoIncidencia(inc, nombre) {
+      if (!inc.confirmada) return `Pulso · sin confirmar · ${nombre}`;
+      return inc.severity === 'averia' ? `✗ averiado · ${nombre}` : `Aviso · ${nombre}`;
+    }
+
+    function updateSceneLabels() {
+      // Añadir dinámicamente etiquetas para cualquier elemento con incidencia activa
+      state.incidents.forEach(inc => {
+        if (!labelDomMap.has(inc.elementId) && stationElements.has(inc.elementId)) {
+          const badge = document.createElement('button');
+          badge.type = 'button';
+          badge.className = 'scene-label';
+          badge.tabIndex = -1;
+          badge.dataset.elementId = inc.elementId;
+          badge.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectStationElement(inc.elementId);
+          });
+          labelsLayer.appendChild(badge);
+          labelDomMap.set(inc.elementId, badge);
+        }
+      });
+
+      labelDomMap.forEach((dom, id) => {
+        const el = stationElements.get(id);
+        const activeInc = incidentOf(id);
+
+        if (!el || (!state.showLabels && !activeInc)) {
+          dom.style.display = 'none';
+          return;
+        }
+
+        const projected = el.labelPos.clone().project(camera);
+        if (projected.z > 1) {
+          dom.style.display = 'none';
+          return;
+        }
+
+        const x = (projected.x * 0.5 + 0.5) * window.innerWidth;
+        const y = (-projected.y * 0.5 + 0.5) * window.innerHeight;
+
+        dom.style.display = 'block';
+        dom.style.left = `${x}px`;
+        dom.style.top = `${y}px`;
+
+        if (activeInc) {
+          // Nunca solo color: ✗ y «averiado» en la avería confirmada; «Pulso · sin confirmar» en el aviso de viajeros
+          dom.style.backgroundColor = activeInc.confirmada && activeInc.severity === 'averia' ? '#A3123F' : '#1C537F';
+          dom.style.color = '#FFFFFF';
+          dom.style.borderColor = '#FFFFFF';
+          dom.textContent = textoIncidencia(activeInc, el.name);
+        } else if (state.selectedElementId === id) {
+          dom.style.backgroundColor = '#9F0074';
+          dom.style.color = '#FFFFFF';
+          dom.style.borderColor = '#9F0074';
+          dom.textContent = el.name;
+        } else {
+          dom.style.backgroundColor = 'rgba(255,255,255,0.94)';
+          dom.style.color = '#0D0F12';
+          dom.style.borderColor = '#E5ECF1';
+          dom.textContent = el.name;
+        }
+      });
+    }
+
+    // ----------------------------------------------------------------------------
+    // 8. INTERACCIÓN POR RAYCASTING (CLIC / TOQUE EN 3D)
+    // ----------------------------------------------------------------------------
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const moveDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (moveDist > 6) return; // Fue un arrastre de cámara, no un clic
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const intersects = raycaster.intersectObjects(scene.children, true);
+
+      for (const hit of intersects) {
+        let obj = hit.object;
+        while (obj) {
+          if (obj.userData && obj.userData.elementId) {
+            selectStationElement(obj.userData.elementId);
+            return;
+          }
+          obj = obj.parent;
+        }
+      }
+    });
+
+    function selectStationElement(elementId) {
+      state.selectedElementId = elementId;
+      state.mode = 'inspect';
+      state.cardMinimized = false;
+      refresh3DElementMaterials();
+      renderContextualCard();
+    }
+
+    // ----------------------------------------------------------------------------
+    // 9. INTERFAZ DE TARJETA CONTEXTUAL ÚNICA (RUTA / INSPECCIÓN / REPORTE)
+    // ----------------------------------------------------------------------------
+    const cardEl = document.getElementById('contextual-card');
+    const cardTitleEl = document.getElementById('card-title');
+    const cardBadgeEl = document.getElementById('card-badge');
+    const cardBodyEl = document.getElementById('card-body');
+
+    function renderLineChips(lines = []) {
+      if (!lines || lines.length === 0) return '';
+      const mapColors = {
+        C1: 'background:#75B6E0;color:#0D0F12',
+        C2: 'background:#00943D;color:#0D0F12',
+        C3: 'background:#952585;color:#FFFFFF',
+        C4: 'background:#2C2A86;color:#FFFFFF',
+        C5: 'background:#FECB00;color:#0D0F12',
+        C7: 'background:#E5202A;color:#FFFFFF',
+        C8: 'background:#868584;color:#0D0F12',
+        C10: 'background:#BCCF00;color:#0D0F12'
+      };
+      // C4a y C4b son ramales de la C-4: mismo color
+      const base = l => l.replace(/^(C\d+)[ab]$/, '$1');
+      return `<div class="flex flex-wrap gap-1 mt-1.5">${lines
+        .map(l => `<span class="line-badge" style="${mapColors[base(l)] || 'background:#EFE6EE;color:#0D0F12'}">${esc(l)}</span>`)
+        .join('')}</div>`;
+    }
+
+    function esc(t) {
+      return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function badgeEstado(inc) {
+      if (!inc) return `<span class="badge-via-libre"><span class="w-2.5 h-2.5 rounded-full bg-[#44846B]" aria-hidden="true"></span>✓ Vía libre · en servicio</span>`;
+      if (!inc.confirmada) return `<span class="badge-pulso">Pulso · simulado · sin confirmar</span>`;
+      return inc.severity === 'averia'
+        ? `<span class="badge-averia">✗ Averiado · fuera de servicio</span>`
+        : `<span class="badge-info">Aviso confirmado</span>`;
+    }
+
+    function origenTexto(inc) {
+      if (inc.origen === 'iris') return 'IRIS · simulado (GET /api/averias)';
+      if (inc.origen === 'escenario') return 'Escenario A de la demo (IRIS · simulado)';
+      return 'Pulso · simulado: aviso de viajeros sin confirmar';
+    }
+
+    function esRutaMarta() {
+      return state.originId === 'anden-7-8' && state.destinationId === 'ACC_CALLE_N' && state.pmrOnly;
+    }
+
+    function renderContextualCard() {
+      if (state.cardMinimized) {
+        cardBodyEl.classList.add('hidden');
+      } else {
+        cardBodyEl.classList.remove('hidden');
+      }
+
+      if (state.mode === 'route') {
+        cardTitleEl.textContent = 'Guiado y Ruta Accesible';
+        cardBadgeEl.style.backgroundColor = '#5B064B';
+
+        const destNodes = Array.from(graphNodes.values()).filter(n => n.isDestination);
+        const optionsHtml = (selectedVal) =>
+          destNodes
+            .map(n => `<option value="${n.id}" ${n.id === selectedVal ? 'selected' : ''}>${esc(n.name)}</option>`)
+            .join('');
+
+        let routeResultHtml = '';
+        if (esRutaMarta() && DATOS) {
+          routeResultHtml += `
+            <p class="p-3 rounded-2xl bg-[#EFE6EE] text-sm text-[#0D0F12]">
+              <strong class="block">Ruta de Marta en Atocha (usuaria ficticia)</strong>
+              ${esc(DATOS.ruta_marta.texto)}.
+            </p>`;
+        }
+        if (state.activeRoute) {
+          const { warning, note, edges } = state.activeRoute;
+          if (warning) {
+            routeResultHtml += `
+              <div class="p-3 rounded-2xl bg-[#FBEAF0] border-2 border-[#A3123F] text-[#0D0F12] text-sm" role="alert">
+                <strong class="text-[#A3123F] block mb-0.5">✗ Aviso de accesibilidad</strong>
+                ${esc(warning)}
+              </div>
+            `;
+          }
+          if (note) {
+            routeResultHtml += `<p class="p-3 rounded-2xl bg-[#F1F2F8] border border-[#E5ECF1] text-sm text-[#0D0F12]">${esc(note)}</p>`;
+          }
+
+          if (edges.length > 0) {
+            routeResultHtml += `
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-[#40474E]">Itinerario paso a paso (${edges.length} tramos)</span>
+                  <span class="badge-via-libre">
+                    <span class="w-2 h-2 rounded-full bg-[#44846B]" aria-hidden="true"></span>
+                    ✓ Vía libre
+                  </span>
+                </div>
+                <ol class="space-y-2 text-sm">
+                  ${edges
+                    .map(
+                      (e, idx) => `
+                    <li class="p-2.5 rounded-xl bg-[#F1F2F8] border border-[#E5ECF1] flex items-start gap-2.5">
+                      <span class="w-6 h-6 rounded-full bg-[#5B064B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">${idx + 1}</span>
+                      <span class="text-[#0D0F12]">${esc(e.label)}</span>
+                    </li>`
+                    )
+                    .join('')}
+                </ol>
+              </div>
+            `;
+          }
+        }
+
+        cardBodyEl.innerHTML = `
+          <div class="space-y-3">
+            <div>
+              <label for="sel-origin" class="block text-xs font-bold text-[#40474E] mb-1">Origen en la estación</label>
+              <select id="sel-origin" class="w-full min-h-[44px] px-3 rounded-2xl border border-[#E5ECF1] bg-white text-[#0D0F12] font-medium focus:outline-none focus:border-[#9F0074]">
+                ${optionsHtml(state.originId)}
+              </select>
+            </div>
+
+            <div>
+              <label for="sel-dest" class="block text-xs font-bold text-[#40474E] mb-1">Destino</label>
+              <select id="sel-dest" class="w-full min-h-[44px] px-3 rounded-2xl border border-[#E5ECF1] bg-white text-[#0D0F12] font-medium focus:outline-none focus:border-[#9F0074]">
+                ${optionsHtml(state.destinationId)}
+              </select>
+            </div>
+
+            <label class="flex items-center justify-between p-3 rounded-2xl bg-[#EFE6EE] cursor-pointer min-h-[48px]">
+              <span class="font-bold text-sm text-[#0D0F12]">Ruta sin escaleras (PMR)</span>
+              <input id="chk-pmr" type="checkbox" ${state.pmrOnly ? 'checked' : ''} class="w-5 h-5 accent-[#5B064B] cursor-pointer" />
+            </label>
+
+            ${esRutaMarta() ? '' : `<button type="button" id="btn-ruta-marta" class="renfe-btn renfe-btn-secondary w-full">Ver la ruta de Marta</button>`}
+
+            <div aria-live="polite">${routeResultHtml}</div>
+
+            <p class="text-xs text-[#40474E] pt-1 border-t border-[#E5ECF1]">
+              Supuesto: sin plano oficial. Salidas de emergencia no marcadas en el plano del equipo.
+            </p>
+          </div>
+        `;
+
+        document.getElementById('sel-origin').addEventListener('change', (e) => {
+          state.originId = e.target.value;
+          computeAccessibleRoute();
+          renderContextualCard();
+          document.getElementById('sel-origin')?.focus();
+        });
+        document.getElementById('sel-dest').addEventListener('change', (e) => {
+          state.destinationId = e.target.value;
+          computeAccessibleRoute();
+          renderContextualCard();
+          document.getElementById('sel-dest')?.focus();
+        });
+        document.getElementById('chk-pmr').addEventListener('change', (e) => {
+          state.pmrOnly = e.target.checked;
+          computeAccessibleRoute();
+          renderContextualCard();
+          document.getElementById('chk-pmr')?.focus();
+        });
+        document.getElementById('btn-ruta-marta')?.addEventListener('click', () => {
+          state.originId = 'anden-7-8';
+          state.destinationId = 'ACC_CALLE_N';
+          state.pmrOnly = true;
+          computeAccessibleRoute();
+          renderContextualCard();
+          document.getElementById('sel-origin')?.focus();
+        });
+      } else if (state.mode === 'inspect') {
+        const el = stationElements.get(state.selectedElementId);
+        if (!el) {
+          state.mode = 'route';
+          renderContextualCard();
+          return;
+        }
+
+        const activeInc = incidentOf(el.id);
+        cardTitleEl.textContent = el.category;
+        cardBadgeEl.style.backgroundColor = activeInc
+          ? (activeInc.confirmada && activeInc.severity === 'averia' ? '#D62D61' : '#1C537F')
+          : '#44846B';
+
+        const incDetailsHtml = activeInc
+          ? `
+            <div class="p-3 rounded-2xl bg-[#F1F2F8] border border-[#E5ECF1] space-y-2">
+              <div class="text-sm font-bold text-[#0D0F12]">${esc(activeInc.type)}</div>
+              ${activeInc.note ? `<p class="text-sm text-[#40474E]">“${esc(activeInc.note)}”</p>` : ''}
+              <div class="text-xs font-semibold text-[#40474E]">Origen: ${esc(origenTexto(activeInc))}${activeInc.timestamp ? ` · ${esc(activeInc.timestamp)}` : ''}</div>
+              <div class="text-xs font-semibold text-[#40474E]">
+                Impacto sin escalones: ${activeInc.blocksPMR ? 'corta el paso sin escalones' : 'paso sin escalones disponible con precaución'}${activeInc.confirmada ? '' : ' (propuesto, sin confirmar)'}
+              </div>
+              ${activeInc.confirmada
+                ? `<a href="/cau" class="renfe-btn renfe-btn-secondary w-full mt-1">Cerrar la avería en el CAU (lo confirma el operador)</a>`
+                : `<a href="/cau" class="renfe-btn renfe-btn-primary w-full mt-1">Revisar y registrar en IRIS desde el CAU</a>
+                   <button type="button" id="btn-descartar-pulso" class="renfe-btn renfe-btn-secondary w-full">Descartar este aviso de Pulso</button>`}
+            </div>
+          `
+          : '';
+
+        const matchingNode = Array.from(graphNodes.values()).find(n => n.elementId === el.id && n.isDestination);
+
+        cardBodyEl.innerHTML = `
+          <div class="space-y-3">
+            <div>
+              <h3 class="text-lg font-bold text-[#0D0F12]">${esc(el.name)}</h3>
+              <p class="text-xs font-semibold text-[#40474E] mt-0.5">${esc(el.levelName)}</p>
+              <div class="mt-2">${badgeEstado(activeInc)}</div>
+              ${renderLineChips(el.lines)}
+            </div>
+
+            <p class="text-sm text-[#0D0F12] leading-relaxed">${esc(el.description)}</p>
+
+            ${incDetailsHtml}
+
+            <div class="flex flex-col gap-2 pt-1">
+              <button type="button" id="btn-report-this" class="renfe-btn renfe-btn-fault w-full">
+                Reportar incidencia aquí
+              </button>
+              ${
+                matchingNode
+                  ? `<button type="button" id="btn-route-to-this" class="renfe-btn renfe-btn-primary w-full">
+                      Ir hasta aquí (Ruta accesible)
+                    </button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-report-this').addEventListener('click', () => {
+          state.mode = 'report';
+          renderContextualCard();
+        });
+
+        document.getElementById('btn-descartar-pulso')?.addEventListener('click', () => {
+          discardPulso(el.id);
+        });
+
+        const btnRouteTo = document.getElementById('btn-route-to-this');
+        if (btnRouteTo && matchingNode) {
+          btnRouteTo.addEventListener('click', () => {
+            state.destinationId = matchingNode.id;
+            state.mode = 'route';
+            computeAccessibleRoute();
+            renderContextualCard();
+          });
+        }
+      } else if (state.mode === 'report') {
+        cardTitleEl.textContent = 'Reportar incidencia · Pulso (simulado)';
+        cardBadgeEl.style.backgroundColor = '#1C537F';
+
+        const allElements = Array.from(stationElements.values());
+        const preselected = state.selectedElementId || 'ASCEN-03-C';
+
+        cardBodyEl.innerHTML = `
+          <form id="form-incident" class="space-y-3">
+            <p class="p-3 rounded-2xl bg-[#F1F2F8] border border-[#E5ECF1] text-sm text-[#0D0F12]">
+              Se crea un aviso de <strong>Pulso (simulado)</strong>: queda <strong>sin confirmar</strong> y no cambia
+              las rutas hasta que el operador lo registre en IRIS desde el CAU. Nada se registra ni se avisa desde aquí.
+            </p>
+            <div>
+              <label for="inc-element" class="block text-xs font-bold text-[#40474E] mb-1">1. Elemento afectado</label>
+              <select id="inc-element" class="w-full min-h-[44px] px-3 rounded-2xl border border-[#E5ECF1] bg-white text-[#0D0F12] font-medium">
+                ${allElements
+                  .map(el => `<option value="${esc(el.id)}" ${el.id === preselected ? 'selected' : ''}>${esc(el.name)} (${esc(el.category)})</option>`)
+                  .join('')}
+              </select>
+            </div>
+
+            <div>
+              <label for="inc-type" class="block text-xs font-bold text-[#40474E] mb-1">2. Tipo de incidencia</label>
+              <select id="inc-type" class="w-full min-h-[44px] px-3 rounded-2xl border border-[#E5ECF1] bg-white text-[#0D0F12] font-medium">
+                <option value="Ascensor fuera de servicio / avería">Ascensor fuera de servicio / avería</option>
+                <option value="Escalera mecánica parada">Escalera mecánica parada</option>
+                <option value="Rampa o paso con obstáculos">Rampa o paso con obstáculos</option>
+                <option value="Torno cerrado">Torno cerrado</option>
+                <option value="Incidencia en vía / circulación">Incidencia en vía / circulación</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="inc-impact" class="block text-xs font-bold text-[#40474E] mb-1">3. Impacto en accesibilidad (propuesto)</label>
+              <select id="inc-impact" class="w-full min-h-[44px] px-3 rounded-2xl border border-[#E5ECF1] bg-white text-[#0D0F12] font-medium">
+                <option value="averia_pmr">Avería · cortaría el paso sin escalones</option>
+                <option value="info_ok">Informativo · paso sin escalones con precaución</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="inc-note" class="block text-xs font-bold text-[#40474E] mb-1">4. Nota breve (opcional)</label>
+              <input
+                id="inc-note"
+                type="text"
+                maxlength="90"
+                placeholder="Ej. No baja al andén"
+                class="w-full min-h-[44px] px-3 rounded-2xl border border-[#E5ECF1] bg-white text-[#0D0F12]"
+              />
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              <button type="button" id="btn-cancel-report" class="renfe-btn renfe-btn-secondary flex-1">Cancelar</button>
+              <button type="submit" class="renfe-btn renfe-btn-fault flex-1">Crear aviso de Pulso</button>
+            </div>
+          </form>
+        `;
+
+        document.getElementById('btn-cancel-report').addEventListener('click', () => {
+          state.mode = 'route';
+          renderContextualCard();
+        });
+
+        document.getElementById('form-incident').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const elementId = document.getElementById('inc-element').value;
+          const type = document.getElementById('inc-type').value;
+          const impact = document.getElementById('inc-impact').value;
+          const note = document.getElementById('inc-note').value.trim();
+
+          // Un aviso de Pulso por elemento; nunca sustituye a una avería confirmada
+          state.incidents = state.incidents.filter(i => !(i.elementId === elementId && !i.confirmada));
+          state.incidents.push({
+            id: 'PULSO_' + Date.now(),
+            elementId,
+            type,
+            blocksPMR: impact === 'averia_pmr',
+            severity: impact === 'averia_pmr' ? 'averia' : 'info',
+            origen: 'pulso',
+            confirmada: false,
+            note,
+            timestamp: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+          });
+
+          refresh3DElementMaterials();
+          computeAccessibleRoute();
+          state.selectedElementId = elementId;
+          state.mode = 'inspect';
+          renderContextualCard();
+          cardTitleEl.focus();
+        });
+      } else if (state.mode === 'incidents') {
+        const confirmadas = confirmedIncidents();
+        cardTitleEl.textContent = `Incidencias (${state.incidents.length})`;
+        cardBadgeEl.style.backgroundColor = confirmadas.length > 0 ? '#D62D61' : '#44846B';
+
+        const origen = `<p class="text-xs font-semibold text-[#40474E]">${esc(state.estadoOrigen)}</p>`;
+        if (state.incidents.length === 0) {
+          cardBodyEl.innerHTML = `
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-[#F1F2F8] border border-[#E5ECF1] flex items-center gap-3">
+                <span class="badge-via-libre"><span class="w-2.5 h-2.5 rounded-full bg-[#44846B]" aria-hidden="true"></span>✓ Vía libre</span>
+                <span class="text-sm text-[#0D0F12]">Ascensores, rampas y accesos en servicio.</span>
+              </div>
+              ${origen}
+              <button type="button" id="btn-new-inc-from-list" class="renfe-btn renfe-btn-fault w-full">
+                Reportar incidencia
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-new-inc-from-list').addEventListener('click', () => {
+            state.mode = 'report';
+            renderContextualCard();
+          });
+        } else {
+          cardBodyEl.innerHTML = `
+            <div class="space-y-2.5">
+              ${origen}
+              <ul class="space-y-2.5">
+              ${state.incidents
+                .map(inc => {
+                  const el = stationElements.get(inc.elementId);
+                  return `
+                    <li class="p-3 rounded-2xl bg-[#F1F2F8] border border-[#E5ECF1] space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <strong class="text-sm text-[#0D0F12]">${esc(el ? el.name : inc.elementId)}</strong>
+                        ${badgeEstado(inc)}
+                      </div>
+                      <div class="text-xs text-[#40474E]">${esc(inc.type)}${inc.timestamp ? ` · ${esc(inc.timestamp)}` : ''} · ${esc(origenTexto(inc))}</div>
+                      ${inc.note ? `<div class="text-xs text-[#0D0F12] italic">“${esc(inc.note)}”</div>` : ''}
+                      ${inc.confirmada
+                        ? `<a href="/cau" class="renfe-btn renfe-btn-secondary w-full text-sm">Cerrar en el CAU (lo confirma el operador)</a>`
+                        : `<button type="button" data-discard-el="${esc(inc.elementId)}" class="btn-discard-item renfe-btn renfe-btn-secondary w-full text-sm">Descartar este aviso de Pulso</button>`}
+                    </li>
+                  `;
+                })
+                .join('')}
+              </ul>
+              <button type="button" id="btn-reload-state" class="renfe-btn renfe-btn-secondary w-full text-sm">Volver a leer el estado de IRIS</button>
+            </div>
+          `;
+
+          document.querySelectorAll('.btn-discard-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+              discardPulso(btn.dataset.discardEl);
+            });
+          });
+          document.getElementById('btn-reload-state').addEventListener('click', async () => {
+            await loadFaults();
+            renderContextualCard();
+          });
+        }
+      }
+    }
+
+    // Solo se descartan avisos de Pulso (simulados) de esta vista. Las averías de IRIS se cierran en el CAU,
+    // con la confirmación del operador.
+    function discardPulso(elementId) {
+      state.incidents = state.incidents.filter(i => !(i.elementId === elementId && !i.confirmada));
+      refresh3DElementMaterials();
+      computeAccessibleRoute();
+      renderContextualCard();
+    }
+
+    // ----------------------------------------------------------------------------
+    // 10. CÁMARAS PREDEFINIDAS Y CONTROLES DE BARRA INFERIOR
+    // ----------------------------------------------------------------------------
+    const CAMERA_PRESETS = {
+      iso360: { pos: new THREE.Vector3(-34, 34, 48), target: new THREE.Vector3(2, 5.0, 0) },
+      andenes: { pos: new THREE.Vector3(36, 13, 28), target: new THREE.Vector3(10, 1.5, 0) },
+      vestibulo: { pos: new THREE.Vector3(-32, 18, 12), target: new THREE.Vector3(-12, 6.5, -4) },
+      cenital: { pos: new THREE.Vector3(0, 68, 0.1), target: new THREE.Vector3(0, 2, -2) }
+    };
+
+    // Movimiento reducido: sin trenes en marcha ni viajes de cámara animados
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let cameraAnim = null;
+
+    function moveCameraTo(presetKey) {
+      const preset = CAMERA_PRESETS[presetKey];
+      if (!preset) return;
+      if (reducedMotionQuery.matches) {
+        camera.position.copy(preset.pos);
+        controls.target.copy(preset.target);
+        cameraAnim = null;
+      } else {
+        cameraAnim = {
+          startPos: camera.position.clone(),
+          endPos: preset.pos.clone(),
+          startTarget: controls.target.clone(),
+          endTarget: preset.target.clone(),
+          progress: 0
+        };
+      }
+
+      document.querySelectorAll('.cam-btn').forEach(b => {
+        const on = b.dataset.cam === presetKey;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+      btn.addEventListener('click', () => moveCameraTo(btn.dataset.cam));
+    });
+
+    document.getElementById('btn-open-route').addEventListener('click', () => {
+      state.mode = 'route';
+      state.cardMinimized = false;
+      renderContextualCard();
+    });
+
+    document.getElementById('btn-open-report').addEventListener('click', () => {
+      state.mode = 'report';
+      state.cardMinimized = false;
+      renderContextualCard();
+    });
+
+    document.getElementById('btn-toggle-incidents-list').addEventListener('click', () => {
+      state.mode = 'incidents';
+      state.cardMinimized = false;
+      renderContextualCard();
+    });
+
+    document.getElementById('btn-toggle-labels').addEventListener('click', (e) => {
+      state.showLabels = !state.showLabels;
+      e.currentTarget.textContent = `Etiquetas: ${state.showLabels ? 'ON' : 'OFF'}`;
+      e.currentTarget.setAttribute('aria-pressed', state.showLabels ? 'true' : 'false');
+    });
+
+    document.getElementById('btn-close-card').addEventListener('click', (e) => {
+      state.cardMinimized = !state.cardMinimized;
+      e.currentTarget.textContent = state.cardMinimized ? '+' : '✕';
+      e.currentTarget.setAttribute('aria-expanded', state.cardMinimized ? 'false' : 'true');
+      e.currentTarget.setAttribute('aria-label', state.cardMinimized ? 'Desplegar tarjeta' : 'Minimizar tarjeta');
+      renderContextualCard();
+    });
+
+    // ----------------------------------------------------------------------------
+    // 11. TRENES ANIMADOS (se paran con el botón o con «reducir movimiento»)
+    // ----------------------------------------------------------------------------
+    const trainsGroup = new THREE.Group();
+    scene.add(trainsGroup);
+    const trains = [];
+
+    function buildTrain(via, dir, offset) {
+      const z = TRACK_Z.get(via);
+      if (z === undefined) return;
+      const group = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: COLORS.trainBody, roughness: 0.45 });
+      const bandMat = new THREE.MeshStandardMaterial({ color: 0x3A3F47, roughness: 0.5 });
+      for (let i = 0; i < 3; i++) {
+        const car = new THREE.Mesh(new THREE.BoxGeometry(7.2, 1.7, 1.0), bodyMat);
+        car.position.set(i * 7.6, 0.85, 0);
+        car.castShadow = true;
+        const band = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.32, 1.04), bandMat);
+        band.position.set(i * 7.6, 1.15, 0);
+        group.add(car, band);
+      }
+      group.position.set(0, LEVELS.ANDENES - 0.24, z);
+      trainsGroup.add(group);
+      trains.push({ group, dir, x: offset });
+    }
+
+    function buildTrains() {
+      buildTrain(7, 1, -40);  // vía 7: llega desde Sol (la de Marta)
+      buildTrain(2, -1, 30);  // vía 2: sentido Recoletos
+      buildTrain(8, -1, 10);  // vía 8: C-5 sentido Móstoles-El Soto
+      placeTrains();
+    }
+
+    function placeTrains() {
+      trains.forEach(t => { t.group.position.x = t.x; });
+    }
+
+    function updateTrains() {
+      if (state.trainsPaused) return;
+      trains.forEach(t => {
+        t.x += 0.06 * t.dir;
+        if (t.x > 45) t.x = -60;
+        if (t.x < -60) t.x = 45;
+      });
+      placeTrains();
+    }
+
+    const btnTrains = document.getElementById('btn-trains');
+    function setTrainsPaused(paused) {
+      state.trainsPaused = paused;
+      btnTrains.textContent = paused ? 'Reanudar trenes' : 'Pausar trenes';
+      btnTrains.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
+    btnTrains.addEventListener('click', () => setTrainsPaused(!state.trainsPaused));
+    setTrainsPaused(reducedMotionQuery.matches);
+    reducedMotionQuery.addEventListener('change', (e) => { if (e.matches) setTrainsPaused(true); });
+
+    // ----------------------------------------------------------------------------
+    // 12. DATOS DE VÍA LIBRE Y ESTADO DE LOS ASCENSORES
+    // ----------------------------------------------------------------------------
+    async function getJson(url, ms = 4000) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), ms);
+      try {
+        const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return await r.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function shortName(nombre) {
+      // «Andén de las vías 7 y 8 · vía 7 sentido …» → «Andén de las vías 7 y 8»
+      return nombre.split(' · ')[0];
+    }
+
+    function preparePlatforms() {
+      PLATFORMS = DATOS.andenes.map((a, i) => {
+        const sentidos = a.vias.map(v => `Vía ${v.numero}: ${v.sentido || 'sentido no disponible en los datos'}`).join('. ');
+        return {
+          id: a.id,
+          name: shortName(a.nombre),
+          short: shortName(a.nombre),
+          z: -12 + i * 6,
+          vias: a.vias,
+          lines: a.lineas,
+          description: `${a.nombre}. ${sentidos}. Nombres y sentidos del CRTM (datos/estaciones.json).`
+        };
+      });
+    }
+
+    // Estado de los ascensores: GET /api/averias (IRIS · simulado). Si falla, o si no hay averías abiertas de Atocha,
+    // el del escenario A de la demo (ASCEN-03-C averiado). Se dice siempre de dónde sale.
+    async function loadFaults() {
+      const pulso = state.incidents.filter(i => !i.confirmada);
+      let confirmadas = [];
+      try {
+        const api = await getJson('/api/averias');
+        const abiertas = (api.averias || []).filter(a => a.stop_id === DATOS.estacion.stop_id && a.estado !== 'cerrada' && stationElements.has(a.elemento));
+        if (abiertas.length > 0) {
+          confirmadas = abiertas.map(a => ({
+            id: a.id, elementId: a.elemento, type: 'Avería registrada en IRIS', blocksPMR: true, severity: 'averia',
+            origen: 'iris', confirmada: true, note: '', timestamp: ''
+          }));
+          state.estadoOrigen = `Estado: GET /api/averias (${api.registro || 'IRIS · simulado'}) · ${abiertas.length} avería${abiertas.length > 1 ? 's' : ''} abierta${abiertas.length > 1 ? 's' : ''}`;
+        } else {
+          state.estadoOrigen = 'Estado: escenario A de la demo (IRIS · simulado no tiene averías abiertas en Atocha)';
+        }
+      } catch (e) {
+        state.estadoOrigen = `Estado: escenario A de la demo (GET /api/averias no responde: ${e.message || e})`;
+      }
+      if (confirmadas.length === 0) {
+        confirmadas = DATOS.escenario_a.averias.map(a => ({
+          id: `ESC_A_${a.elemento}`, elementId: a.elemento, type: 'Avería del escenario A', blocksPMR: true, severity: 'averia',
+          origen: 'escenario', confirmada: true, note: '', timestamp: '7:38'
+        }));
+      }
+      state.incidents = [...confirmadas, ...pulso];
+      document.getElementById('txt-origen-estado').textContent = state.estadoOrigen;
+      refresh3DElementMaterials();
+      computeAccessibleRoute();
+    }
+
+    // ----------------------------------------------------------------------------
+    // 13. BUCLE DE ANIMACIÓN Y RESIZE RESPONSIVO
+    // ----------------------------------------------------------------------------
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (cameraAnim) {
+        cameraAnim.progress = Math.min(1, cameraAnim.progress + 0.055);
+        const ease = 1 - Math.pow(1 - cameraAnim.progress, 3);
+        camera.position.lerpVectors(cameraAnim.startPos, cameraAnim.endPos, ease);
+        controls.target.lerpVectors(cameraAnim.startTarget, cameraAnim.endTarget, ease);
+        if (cameraAnim.progress >= 1) cameraAnim = null;
+      }
+
+      updateTrains();
+      controls.update();
+      updateSceneLabels();
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Arranque: datos de Vía Libre → modelo → estado de IRIS (o escenario A) → ruta de Marta
+    window.onload = async function () {
+      try {
+        DATOS = await getJson('/atocha-3d/estaciones.json');
+      } catch (e) {
+        document.getElementById('header-status-text').textContent = 'No se han podido leer los datos de la estación';
+        document.getElementById('txt-origen-estado').textContent = `Error al leer /atocha-3d/estaciones.json: ${e.message || e}`;
+        return;
+      }
+      preparePlatforms();
+      buildStationModel();
+      buildTrains();
+      console.info(
+        `[Validación Geométrica Atocha 3D] ${geometricValidationLog.filter(v => v.valid).length}/${geometricValidationLog.length} tramos inclinados verificados sin errores.`,
+        geometricValidationLog
+      );
+      initSceneLabels();
+      animate();
+      await loadFaults();
+      renderContextualCard();
+    };
+  </script>
+</body>
+</html>

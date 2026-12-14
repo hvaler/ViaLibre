@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { accionViajera } from "@/app/acciones";
 import { escenarioDemo } from "@/lib/demo/escenarios";
-import { NECESIDADES, type Alta as TAlta, type Necesidad, type OpcionesAlta, type VistaViajera } from "@/lib/demo/vista";
+import { altaPorDefecto, NECESIDADES, type Alta as TAlta, type Necesidad, type OpcionesAlta, type VistaViajera } from "@/lib/demo/vista";
 import { PIE_DEMO } from "../Atribucion";
 import { useDemo } from "../Demo";
 import { Icono } from "../Icono";
@@ -175,6 +175,16 @@ function Cargando({ texto }: { texto: string }) {
   );
 }
 
+/** Para el CAU y el jurado (enlace «Ver el esquema accesible» de Atocha en 3D): ver la pantalla 6 con el trayecto de demo. */
+function VerConMarta() {
+  const { guardarAlta, escenario } = useDemo();
+  return (
+    <button className="btn btn-s" type="button" onClick={() => guardarAlta(altaPorDefecto(escenarioDemo(escenario).perfil))}>
+      Ver con el trayecto de Marta (usuaria ficticia)
+    </button>
+  );
+}
+
 function Borrar() {
   const { guardarAlta } = useDemo();
   return (
@@ -196,6 +206,7 @@ export function AppViajera({ pantalla, opciones }: { pantalla: "respuestas" | "c
       <MarcoMovil titulo="Cercanías · Vía Libre" pie={PIE_DEMO}>
         <p style={{ margin: 0, fontSize: 20 }}>Primero, guarda tu trayecto.</p>
         <Link className="btn btn-p" href="/">Guardar mi trayecto</Link>
+        {pantalla === "camino" && <VerConMarta />}
       </MarcoMovil>
     );
   }

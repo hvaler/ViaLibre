@@ -45,3 +45,17 @@ describe("GTFS-RT sin red", () => {
     expect(Object.keys(r.dato).length).toBeGreaterThan(0);
   });
 });
+
+describe("Atocha en 3D", () => {
+  it("sale de datos/estaciones.json: cinco andenes de dos vías, los seis ascensores del inventario y la ruta de Marta", async () => {
+    const { datosAtocha3d } = await import("./atocha3d");
+    const d = datosAtocha3d(modeloEstaciones(), "ASCEN-03-C");
+    expect(d.niveles.map((n) => [n.tipo, n.nivel])).toContainEqual(["calle", 0]);
+    expect(d.niveles.map((n) => [n.tipo, n.nivel])).toContainEqual(["vestibulo", -1]);
+    expect(d.andenes.map((a) => a.vias.map((v) => v.numero))).toEqual([[1, 2], [3, 4], [5, 6], [7, 8], [9, 10]]);
+    expect(d.ascensores.map((a) => a.id).sort()).toEqual(["ASCEN-01-C", "ASCEN-02-C", "ASCEN-03-C", "ASCEN-04-C", "ASCEN-05-C", "ASCEN-15-C"]);
+    expect(d.ascensores.find((a) => a.id === "ASCEN-03-C")?.conecta).toEqual(["vestibulo", "anden-5-6"]);
+    expect(d.ruta_marta.pasos).toEqual(["anden-7-8", "ASCEN-04-C", "vestibulo", "ASCEN-15-C", "calle"]);
+    expect(d.escenario_a.averias).toEqual([{ elemento: "ASCEN-03-C", stop_id: "18000" }]);
+  });
+});

@@ -5,12 +5,20 @@
 import path from "node:path";
 import { enMadrid, escribirJson, DIR_DATOS, sello } from "./comun.ts";
 import { descargarCrtm } from "./crtm.ts";
+import { escribirDatosAtocha3d } from "./atocha3d.ts";
 import { modeloEstaciones } from "./estaciones.ts";
 import { descargarFeeds } from "./gtfsrt.ts";
 import { descargarHorario } from "./gtfs.ts";
 
 const hoy = enMadrid().fecha;
 const resumen: string[] = [];
+
+try {
+  escribirDatosAtocha3d();
+  resumen.push("Atocha 3D: public/atocha-3d/estaciones.json");
+} catch (e) {
+  resumen.push(`Atocha 3D: sin generar (${(e as Error).message})`);
+}
 
 try {
   const h = await descargarHorario(hoy);

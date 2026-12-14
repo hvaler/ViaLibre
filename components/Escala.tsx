@@ -102,6 +102,12 @@ export function Escala({ e }: { e: Escenario }) {
             <p className="muted" style={{ margin: 0 }}>
               {s.red.nota}
             </p>
+            <p style={{ margin: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 16px" }}>
+              <a className="btn btn-s btn-sm" href="/atocha-3d">
+                Atocha en 3D
+              </a>
+              <span className="muted">El modelo de una estación con los datos de Vía Libre: niveles del CRTM, ascensores del inventario y estado de IRIS (simulado). Vista para el CAU; la alternativa accesible es el esquema de la pantalla 6.</span>
+            </p>
           </section>
         </div>
 

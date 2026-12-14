@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { VistaViajera } from "@/lib/demo/vista";
 import { useDemo } from "../Demo";
 import { Icono } from "../Icono";
@@ -16,6 +16,10 @@ type Pestana = "camino" | "dentro" | "falla";
 export function Camino({ vista, volver, siguiente, textoSiguiente, pie, cabecera }: { vista: VistaViajera; volver: string; siguiente: string; textoSiguiente: string; pie: string; cabecera?: ReactNode }) {
   const { lineas } = useDemo();
   const [pestana, setPestana] = useState<Pestana>("camino");
+  // /camino#dentro abre «Dentro de la estación» (enlace «Ver el esquema accesible» de Atocha en 3D).
+  useEffect(() => {
+    if (window.location.hash === "#dentro") setPestana("dentro");
+  }, []);
   const [asistencia, setAsistencia] = useState(false);
   const p = vista.plan;
   const pestanas: { id: Pestana; texto: string }[] = [

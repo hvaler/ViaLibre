@@ -222,6 +222,7 @@ mejore la comunidad. Eso exige revisar la licencia ODbL y la política de Renfe.
 | Duración, prioridad y duplicados de noviembre | **Real** (Excel de Renfe, M2) |
 | Asignación ascensor ↔ tramo | **Supuesto** (sin plano oficial), salvo lo confirmado por avisos reales |
 | IRIS, CAU y Pulso | **Simulado** |
+| Modelo 3D de Atocha (geometría, entreplanta, rampa) | **Supuesto** (plano del equipo, sin plano oficial) |
 | Viajeros y trayectos | **Ficticios** |
 | Regla de prioridad | **Simulada** (Renfe lo autorizó) |
 
@@ -329,6 +330,21 @@ DemoProvider (sessionStorage) ──►  app/acciones.ts  ("use server", zod, l�
   carmesí con ✗ y «averiado», el que funciona con ✓ y «funciona», tu camino con borde verde y el texto «tu camino»,
   marcas de llegada, y la misma información como lista numerada. SVG accesible (`role="img"`, `<title>`, `<desc>`),
   sin planos ni imágenes de terceros, con la etiqueta «Esquema supuesto: sin plano oficial».
+- **Atocha en 3D (`/atocha-3d`, vista para el CAU y el jurado, nunca en el flujo de Marta):** modelo 3D hecho por el
+  equipo el 14/12, servido como página estática en `public/atocha-3d/` (reescritura `/atocha-3d` →
+  `/atocha-3d/index.html` en `next.config.ts`). three.js r128 y OrbitControls (paquete npm `three@0.128.0`, MIT) y el
+  CSS de Tailwind (generado una vez, `estilos.css`) se sirven desde el proyecto: **ninguna petición a CDN** (la CSP
+  tampoco lo permitiría). Los datos salen de `public/atocha-3d/estaciones.json`, que `pnpm datos` genera en el build
+  desde `datos/estaciones.json` v1 y el escenario A (`lib/fuentes/atocha3d.ts`, con prueba): niveles del CRTM (calle 0,
+  vestíbulo −1, andenes −3), cinco andenes de dos vías, ascensores `ASCEN-01-C`…`05-C` y `ASCEN-15-C`. El estado sale de
+  `GET /api/averias`; si falla o no hay averías abiertas de Atocha, el del escenario A (`ASCEN-03-C` averiado, en
+  carmesí con ✗ y «averiado»), y la página dice de dónde sale. Ruta por defecto: la de Marta (vía 7 → `ASCEN-04-C` →
+  vestíbulo → `ASCEN-15-C` → calle). «Reportar incidencia» crea un aviso de **Pulso (simulado) sin confirmar**, que no
+  cambia rutas ni se registra: se revisa y registra en IRIS desde el CAU. Las averías confirmadas se cierran solo en el
+  CAU. El lienzo lleva `aria-hidden`; la alternativa accesible es la pestaña «Dentro de la estación» (`/camino#dentro`).
+  La entreplanta Metro L1 / Alta Velocidad y la rampa Oeste del plano del equipo no están en el modelo del CRTM: se
+  dibujan como supuesto y la rampa no entra en el cálculo de rutas. `pnpm atocha3d [URL]` comprueba que no hay
+  peticiones externas y pasa axe.
 
 ## 18. Decisiones y alternativas descartadas
 

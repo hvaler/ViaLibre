@@ -30,6 +30,10 @@ export function MarcoCau({ pie, children }: { pie: string; children: ReactNode }
                 {s.texto}
               </Link>
             ))}
+            {/* Página estática (public/atocha-3d): enlace normal, no navegación de Next */}
+            <a className="navl" href="/atocha-3d">
+              Atocha en 3D
+            </a>
             <button className="navl" type="button" onClick={cambiarOscuro} aria-pressed={oscuro}>
               {oscuro ? "Modo claro" : "Modo oscuro"}
             </button>

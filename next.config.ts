@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
     "/cau": ["./datos-publicos/*.json", "./datos-publicos/*.csv"],
     "/api/**/*": ["./datos/*.json", "./datos/demo/*.json"],
   },
+  // Atocha en 3D: página estática en public/atocha-3d/ (three.js r128 servido desde el proyecto, sin CDN).
+  async rewrites() {
+    return [{ source: "/atocha-3d", destination: "/atocha-3d/index.html" }];
+  },
   async headers() {
     return [
       {

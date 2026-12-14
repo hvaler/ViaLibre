@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "a11y": "tsx scripts/a11y.mts",
-    "capturas": "tsx scripts/capturas.mts"
+    "capturas": "tsx scripts/capturas.mts",
+    "atocha3d": "tsx scripts/atocha-3d.mts"
   },
   "engines": {
     "node": ">=20.9"

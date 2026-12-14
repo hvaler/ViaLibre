@@ -79,6 +79,7 @@ pnpm test         # pruebas de las reglas, el modelo, las fuentes y la API (sin 
 pnpm build        # descarga los datos (pnpm datos) y compila con comprobación de tipos
 pnpm a11y         # axe-core en 7 rutas, móvil y escritorio, claro y oscuro (por defecto, contra producción)
 pnpm capturas     # capturas del escenario A en presentacion/capturas/ (escritorio y móvil)
+pnpm atocha3d     # Atocha en 3D: sin peticiones a CDN externos y axe (escritorio y móvil)
 ```
 
 - **Sin `GROQ_API_KEY`**, la clasificación usa las respuestas guardadas del modelo (`datos/demo/`) y lo dice

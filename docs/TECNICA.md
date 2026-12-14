@@ -48,6 +48,9 @@ pnpm test                     # pruebas
 pnpm build                    # prebuild: pnpm datos (descarga GTFS y CRTM y guarda copias fechadas)
 pnpm a11y [URL]               # axe-core: 7 rutas × móvil/escritorio × claro/oscuro + escenario A
 pnpm capturas [URL]           # PNG del escenario A en presentacion/capturas/{escritorio,movil}
+pnpm atocha3d [URL]           # /atocha-3d sin peticiones externas, axe y capturas en .cache/
+# Si cambian las clases de public/atocha-3d/index.html, regenerar estilos.css una vez:
+# npx tailwindcss@3.4.17 -i in.css --content public/atocha-3d/index.html -o public/atocha-3d/estilos.css --minify
 ```
 
 | Variable | Dónde vive | Sin ella |
