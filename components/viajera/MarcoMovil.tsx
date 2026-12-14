@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Atribucion } from "../Atribucion";
 import { useDemo } from "../Demo";
 import { Icono } from "../Icono";
+import { Sos } from "./Sos";
 
 /** Marco de la app Renfe Cercanías: barra superior, cuerpo con desplazamiento y pie de la demo. */
 export function MarcoMovil({
@@ -36,6 +37,7 @@ export function MarcoMovil({
             <img src="/marca/renfe-blanco.png" alt="Renfe" width={63} height={24} />
           )}
           <div className="bar-tit">{titulo}</div>
+          <Sos />
           <button type="button" className="ico-btn" onClick={cambiarOscuro} aria-pressed={oscuro} aria-label="Modo oscuro">
             <Icono nombre="luna" />
           </button>

@@ -67,6 +67,8 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
 
 - **Próximos trenes:** en el resultado de una ruta, los 4 siguientes de esa línea y sentido desde la hora del reloj de
   la demo, del GTFS real de Renfe, con «tren accesible» en icono y texto. Fuente: «Horario GTFS de Renfe (CC BY 4.0)».
+- **SOS:** botón fijo en la cabecera de la viajera. Abre un diálogo modal (foco atrapado, Escape cierra) con «Llamar al
+  112» (real), «Avisar al personal de la estación · simulado» y «Solicitar asistencia Renfe Atendo».
 
 ## Arquitectura
 

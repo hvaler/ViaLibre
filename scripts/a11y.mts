@@ -53,6 +53,10 @@ async function escenarioA(page: Page, tamano: string, tema: string) {
   await page.getByRole("button", { name: /Guardar mi trayecto/ }).click();
   await page.getByRole("link", { name: "Entendido" }).waitFor({ timeout: 30_000 });
   await medir(page, "/", "escenario", tamano, tema);
+  await page.getByRole("button", { name: "SOS" }).click();
+  await page.getByRole("dialog", { name: "Ayuda ahora" }).waitFor();
+  await medir(page, "/ · SOS", "escenario", tamano, tema);
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Pedir asistencia" }).click();
   await page.getByRole("heading", { name: "Solicitar asistencia a Renfe Atendo" }).waitFor();
   await medir(page, "/ · asistencia", "escenario", tamano, tema);
