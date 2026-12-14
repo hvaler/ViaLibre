@@ -1,0 +1,38 @@
+[
+  {
+    "transcripcion": "Buenos días, llamo de Atocha Cercanías. El ascensor 3, el del andén de la vía 6, se ha quedado parado y no rearma. Ya he avisado a mantenimiento.",
+    "nota": "Escenario A (llamada de las 7:38). Cuerpo de chat completions con la forma de Groq; el contenido lo escribió el equipo como respuesta esperada (no se ha generado con el modelo en este repositorio). Se usa en las pruebas y si el modelo falla.",
+    "respuesta": {
+      "object": "chat.completion",
+      "model": "openai/gpt-oss-120b",
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"tipo_llamada\":\"apertura\",\"estacion\":\"Atocha Cercanías\",\"elemento\":\"ascensor 3\",\"anden\":\"vía 6\",\"subcategoria\":\"Ascensor\",\"estado\":\"parado y no rearma\",\"personas_dentro\":\"no_dicho\",\"confianza\":{\"tipo_llamada\":0.97,\"estacion\":0.95,\"elemento\":0.93,\"anden\":0.9,\"subcategoria\":0.96,\"estado\":0.9,\"personas_dentro\":0.85}}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "transcripcion": "Hola, soy el jefe de estación de Atocha Cercanías. El 3 ya funciona.",
+    "nota": "Llamada de cierre de las 11:20. Cuerpo con la forma de Groq; contenido escrito por el equipo como respuesta esperada.",
+    "respuesta": {
+      "object": "chat.completion",
+      "model": "openai/gpt-oss-120b",
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"tipo_llamada\":\"cierre\",\"estacion\":\"Atocha Cercanías\",\"elemento\":\"el 3\",\"anden\":\"no_dicho\",\"subcategoria\":\"no_dicho\",\"estado\":\"ya funciona\",\"personas_dentro\":\"no_dicho\",\"confianza\":{\"tipo_llamada\":0.95,\"estacion\":0.94,\"elemento\":0.7,\"anden\":0.9,\"subcategoria\":0.6,\"estado\":0.9,\"personas_dentro\":0.8}}"
+          }
+        }
+      ]
+    }
+  }
+]

@@ -210,3 +210,6 @@ export const Escenario = z.object({
   escala: Escala,
 });
 export type Escenario = z.infer<typeof Escenario>;
+
+/** Tipos del dominio de M3 (lógica real): `dominio.Averia`, `dominio.Plan`… Ver `lib/dominio.ts`. */
+export * as dominio from "./dominio";
