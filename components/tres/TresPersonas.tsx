@@ -7,15 +7,18 @@ import { Icono } from "../Icono";
 import { Linea } from "../Linea";
 import { MarcoCau } from "../cau/MarcoCau";
 
-/** Lee un texto con la síntesis de voz del navegador (solo salida: no se usa el micrófono). */
-function decir(texto: string): boolean {
-  if (typeof window === "undefined" || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return false;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(texto);
-  u.lang = "es-ES";
-  window.speechSynthesis.speak(u);
-  return true;
+/** ¿Hay síntesis de voz en este navegador? (solo salida: no se usa el micrófono). */
+function hayVoz(): boolean {
+  return typeof window !== "undefined" && Boolean(window.speechSynthesis) && typeof SpeechSynthesisUtterance !== "undefined";
 }
+
+/** ¿Puede vibrar desde la web? En iPhone (Safari) no existe `navigator.vibrate`. */
+function hayVibracion(): boolean {
+  return typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
+}
+
+const SIN_VOZ = "Este navegador no puede leer en voz alta. Los pasos están escritos aquí, uno a uno.";
+const SIN_VIBRACION = "Este navegador no puede hacer vibrar el móvil (en iPhone, la web no puede). El aviso se ve en pantalla.";
 
 function Datos({ p }: { p: TarjetaPersona }) {
   return (
@@ -35,14 +38,39 @@ function Datos({ p }: { p: TarjetaPersona }) {
 
 function Voz({ p }: { p: TarjetaPersona }) {
   const [i, setI] = useState(0);
-  const [mensaje, setMensaje] = useState("");
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+  const [hablando, setHablando] = useState(false);
+  const [voz, setVoz] = useState<boolean | null>(null);
+  useEffect(() => {
+    setVoz(hayVoz());
+    return () => {
+      if (hayVoz()) window.speechSynthesis.cancel();
+    };
+  }, []);
   const total = p.pasosVoz.length;
   const paso = p.pasosVoz[i] ?? "";
-  const escuchar = (n: number) => {
-    const texto = `Paso ${n + 1} de ${total}. ${p.pasosVoz[n] ?? ""}`;
-    setMensaje(decir(texto) ? "" : "La voz no está disponible en este navegador: el paso está escrito debajo.");
+
+  const parar = () => {
+    if (hayVoz()) window.speechSynthesis.cancel();
+    setHablando(false);
   };
+  const escuchar = (n: number) => {
+    if (!hayVoz()) {
+      setVoz(false);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(`Paso ${n + 1} de ${total}. ${p.pasosVoz[n] ?? ""}`);
+    u.lang = "es-ES";
+    u.onend = () => setHablando(false);
+    u.onerror = () => setHablando(false);
+    setHablando(true);
+    window.speechSynthesis.speak(u);
+  };
+  const ir = (n: number) => {
+    setI(n);
+    escuchar(n);
+  };
+
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <p className="muted" style={{ margin: 0 }}>
@@ -54,44 +82,51 @@ function Voz({ p }: { p: TarjetaPersona }) {
         </div>
         <p style={{ margin: "4px 0 0", fontSize: 18, fontWeight: 700 }}>{paso}</p>
       </div>
+      {voz === false && (
+        <p role="status" className="fuerte" style={{ margin: 0, display: "flex", gap: 8, alignItems: "flex-start" }}>
+          <Icono nombre="aviso" tam={20} style={{ flex: "none", marginTop: 2 }} />
+          {SIN_VOZ}
+        </p>
+      )}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-        <button className="btn btn-s" type="button" onClick={() => escuchar(i)} style={{ minHeight: 44 }}>
-          <Icono nombre="altavoz" />
-          Escuchar
-        </button>
-        <button
-          className="btn btn-p"
-          type="button"
-          style={{ minHeight: 44 }}
-          disabled={i >= total - 1}
-          onClick={() => {
-            const n = Math.min(i + 1, total - 1);
-            setI(n);
-            escuchar(n);
-          }}
-        >
+        {hablando ? (
+          <button className="btn btn-s" type="button" onClick={parar} style={{ minHeight: 44 }}>
+            <Icono nombre="menos" />
+            Parar
+          </button>
+        ) : (
+          <button className="btn btn-s" type="button" onClick={() => escuchar(i)} disabled={voz === false} style={{ minHeight: 44 }}>
+            <Icono nombre="altavoz" />
+            {voz === false ? "Escuchar (no disponible)" : "Escuchar"}
+          </button>
+        )}
+        <button className="btn btn-p" type="button" style={{ minHeight: 44 }} disabled={i >= total - 1} onClick={() => ir(Math.min(i + 1, total - 1))}>
           Siguiente paso
         </button>
         {i > 0 && (
-          <button className="btn btn-s" type="button" style={{ minHeight: 44 }} onClick={() => setI(0)}>
-            Volver al paso 1
+          <button className="btn btn-s" type="button" style={{ minHeight: 44 }} onClick={() => ir(i - 1)}>
+            Paso anterior
           </button>
         )}
       </div>
-      {mensaje && (
-        <p role="status" style={{ margin: 0 }}>
-          {mensaje}
-        </p>
-      )}
+      <p className="muted" style={{ margin: 0 }}>
+        «Escuchar» repite el paso actual; «Parar» corta la voz.
+      </p>
     </div>
   );
 }
 
 function AvisoVisual({ p, megafonia }: { p: TarjetaPersona; megafonia: string }) {
   const [estado, setEstado] = useState("");
+  const [vibra, setVibra] = useState<boolean | null>(null);
+  useEffect(() => setVibra(hayVibracion()), []);
   const vibrar = () => {
-    const ok = typeof navigator !== "undefined" && typeof navigator.vibrate === "function" && navigator.vibrate([200, 100, 200]);
-    setEstado(ok ? "El móvil ha vibrado." : "Este dispositivo no vibra: el aviso se ve en pantalla.");
+    if (!hayVibracion()) {
+      setVibra(false);
+      return;
+    }
+    const ok = navigator.vibrate([200, 100, 200]);
+    setEstado(ok ? "El móvil ha vibrado." : "El navegador no ha dejado vibrar (puede estar en silencio o bloqueado). El aviso se ve en pantalla.");
   };
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -117,9 +152,16 @@ function AvisoVisual({ p, megafonia }: { p: TarjetaPersona; megafonia: string })
           <li key={s}>{s}</li>
         ))}
       </ol>
-      <button className="btn btn-s" type="button" onClick={vibrar} style={{ minHeight: 44, alignSelf: "flex-start" }}>
-        Probar la vibración
-      </button>
+      {vibra === false ? (
+        <p role="status" className="fuerte" style={{ margin: 0, display: "flex", gap: 8, alignItems: "flex-start" }}>
+          <Icono nombre="aviso" tam={20} style={{ flex: "none", marginTop: 2 }} />
+          {SIN_VIBRACION}
+        </p>
+      ) : (
+        <button className="btn btn-s" type="button" onClick={vibrar} style={{ minHeight: 44, alignSelf: "flex-start" }}>
+          Probar la vibración
+        </button>
+      )}
       {estado && (
         <p role="status" style={{ margin: 0 }}>
           {estado}

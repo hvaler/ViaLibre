@@ -220,7 +220,7 @@ a:hover { color: #5B064B; }
 @keyframes vlk { to { stroke-dashoffset: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .vl *, .ph * { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .chk { stroke-dashoffset: 0; }
 }
 @media (max-width: 640px) {

@@ -18,7 +18,12 @@ export function MapaCamino({ mapa, lineas }: { mapa: Plan["mapa"]; lineas: Linea
     let quitar: (() => void) | undefined;
     void import("leaflet").then((L) => {
       if (!vivo || !caja.current) return;
-      const m = L.map(caja.current, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+      // Con «reducir movimiento», el mapa no anima zoom, fundidos ni inercia.
+      const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const m = L.map(caja.current, {
+        scrollWheelZoom: false, zoomControl: true, attributionControl: true,
+        zoomAnimation: !quieto, fadeAnimation: !quieto, markerZoomAnimation: !quieto, inertia: !quieto,
+      });
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL)',
@@ -83,5 +88,6 @@ export function MapaCamino({ mapa, lineas }: { mapa: Plan["mapa"]; lineas: Linea
     };
   }, [mapa, lineas]);
 
-  return <div ref={caja} className="mapa" role="img" aria-label={mapa.descripcion} />;
+  // Región con nombre (no `img`): dentro están los botones de zoom y los enlaces de atribución de Leaflet.
+  return <div ref={caja} className="mapa" role="region" aria-label={`Mapa del camino. ${mapa.descripcion}`} />;
 }
