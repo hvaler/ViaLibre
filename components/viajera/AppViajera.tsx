@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { accionViajera } from "@/app/acciones";
 import { escenarioDemo } from "@/lib/demo/escenarios";
 import { altaPorDefecto, NECESIDADES, type Alta as TAlta, type Necesidad, type OpcionesAlta, type VistaViajera } from "@/lib/demo/vista";
-import { CANALES, NOTA_CANAL, rutasHabituales, type Canal } from "@/lib/demo/rutas";
+import { CANALES, CLAVE_ASISTENCIAS, CLAVE_RUTAS, leerLista, NOTA_CANAL, personasAyudadas, rutasHabituales, type Canal, type RutaHabitual } from "@/lib/demo/rutas";
 import { PIE_DEMO } from "../Atribucion";
 import { useDemo } from "../Demo";
 import { Icono } from "../Icono";
@@ -203,12 +203,26 @@ function VerConMarta() {
 
 /** «Mis rutas habituales»: los trayectos guardados de la demo, con origen, destino, hora y canal. */
 function MisRutas({ opciones }: { opciones: OpcionesAlta }) {
-  const { alta } = useDemo();
+  const { alta, averias } = useDemo();
   const nombre = (s: string) => [...opciones.estaciones, ...opciones.destinos].find((x) => x.stop_id === s)?.nombre ?? s;
-  const rutas = rutasHabituales([alta], nombre);
-  if (!rutas.length) return null;
+  const [extra, setExtra] = useState<RutaHabitual[]>([]);
+  const [asistencias, setAsistencias] = useState(0);
+  useEffect(() => {
+    setExtra(leerLista<RutaHabitual>(CLAVE_RUTAS));
+    const leer = () => setAsistencias(leerLista<string>(CLAVE_ASISTENCIAS).length);
+    leer();
+    window.addEventListener("vl-ayuda", leer);
+    return () => window.removeEventListener("vl-ayuda", leer);
+  }, []);
+  const rutas = [...rutasHabituales([alta], nombre), ...extra];
+  const n = personasAyudadas(averias, asistencias);
   return (
-    <section className="card" aria-labelledby="mis-rutas-t" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+    <>
+    <p className="card fuerte" style={{ margin: 0, padding: "12px 16px", display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+      <span>Hoy Vía Libre ha ayudado a {n} {n === 1 ? "persona" : "personas"}</span>
+      <span className="sup">simulado</span>
+    </p>
+    {rutas.length > 0 && <section className="card" aria-labelledby="mis-rutas-t" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
         <h2 id="mis-rutas-t" style={{ margin: 0, fontSize: 20 }}>Mis rutas habituales</h2>
         <span className="tag"><Icono nombre="persona" tam={18} />Usuarios ficticios</span>
@@ -220,7 +234,8 @@ function MisRutas({ opciones }: { opciones: OpcionesAlta }) {
           </li>
         ))}
       </ul>
-    </section>
+    </section>}
+    </>
   );
 }
 

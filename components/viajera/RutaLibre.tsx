@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { anadirReciente, CANALES, CLAVE_RECIENTES, CLAVE_RUTAS, guardarLista, leerLista, type Busqueda, type RutaHabitual } from "@/lib/demo/rutas";
 import { accionRuta } from "@/app/acciones";
 import type { VistaRuta } from "@/lib/servidor/vistas";
 import { Icono } from "../Icono";
@@ -17,9 +18,22 @@ export function RutaLibre({ estaciones, origenInicial, destinoInicial }: { estac
   const [ruta, setRuta] = useState<VistaRuta | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState(false);
+  const [recientes, setRecientes] = useState<Busqueda[]>([]);
+  const [anadida, setAnadida] = useState(false);
+  useEffect(() => setRecientes(leerLista<Busqueda>(CLAVE_RECIENTES)), []);
+  const nombre = (s: string) => estaciones.find((x) => x.stop_id === s)?.nombre ?? s;
+  const anadir = () => {
+    if (!ruta?.hay || !ruta.proximos[0]) return;
+    const t = ruta.proximos[0];
+    const r: RutaHabitual = { origen: nombre(origen), destino: nombre(destino), hora: t.hora, linea: t.linea, canal: CANALES.app };
+    guardarLista(CLAVE_RUTAS, [...leerLista<RutaHabitual>(CLAVE_RUTAS), r].slice(-10));
+    setAnadida(true);
+  };
 
   const buscar = async () => {
-    setOcupado(true); setError(null);
+    setOcupado(true); setError(null); setAnadida(false);
+    const l = anadirReciente(leerLista<Busqueda>(CLAVE_RECIENTES), { origen, destino, origenNombre: nombre(origen), destinoNombre: nombre(destino) });
+    guardarLista(CLAVE_RECIENTES, l); setRecientes(l);
     try {
       const r = await accionRuta({ origen, destino, reloj, averias });
       if (r.ok) setRuta(r.dato); else { setRuta(null); setError(r.error); }
@@ -48,6 +62,20 @@ export function RutaLibre({ estaciones, origenInicial, destinoInicial }: { estac
         </div>
         <button className="btn btn-s" type="submit" disabled={ocupado}>{ocupado ? "Buscando…" : "Buscar ruta sin escalones"}</button>
       </form>
+      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        <h3 style={{ margin: 0, fontSize: 18 }}>Recientes</h3>
+        {recientes.length === 0 ? (
+          <p className="muted" style={{ margin: 0 }}>Aún no hay búsquedas.</p>
+        ) : (
+          <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {recientes.map((b) => (
+              <li key={`${b.origen}-${b.destino}`}>
+                <button className="btn btn-s btn-sm" type="button" onClick={() => { setOrigen(b.origen); setDestino(b.destino); }}>{b.origenNombre} → {b.destinoNombre}</button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       <div aria-live="polite" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {error && <p className="fuerte" style={{ margin: 0 }}>✗ {error}</p>}
         {ruta && !ruta.hay && <p className="fuerte" style={{ margin: 0 }}>✗ {ruta.texto}</p>}
@@ -58,6 +86,7 @@ export function RutaLibre({ estaciones, origenInicial, destinoInicial }: { estac
               {ruta.pasos.map((p, i) => <li key={i}>{p}</li>)}
             </ol>
             <p className="muted" style={{ margin: 0 }}>{ruta.texto}</p>
+            <button className="btn btn-s" type="button" onClick={anadir} disabled={anadida}>{anadida ? "Añadida a «Mis rutas habituales»" : "Añadir a mis rutas habituales"}</button>
           </>
         )}
         {ruta && ruta.proximos.length > 0 && (

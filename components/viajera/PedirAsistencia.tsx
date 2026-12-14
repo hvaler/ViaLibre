@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ACUSE_ATENDO, comprobarSolicitud, PUNTOS_ENCUENTRO, resumenSolicitud, TIPOS_AYUDA, type PuntoEncuentro, type SolicitudAsistencia, type TipoAyuda } from "@/lib/reglas/asistencia";
+import { CLAVE_ASISTENCIAS, guardarLista, leerLista } from "@/lib/demo/rutas";
 import { Icono } from "../Icono";
 
 /** Botón «Pedir asistencia» y formulario para Renfe Atendo · simulado: no se envía nada ni se promete la asistencia. */
@@ -24,7 +25,11 @@ export function PedirAsistencia({ estacion, tren, hora, etiqueta = "Pedir asiste
   const enviar = () => {
     const e = comprobarSolicitud(s);
     setErrores(e);
-    if (Object.keys(e).length === 0) setEnviada(s);
+    if (Object.keys(e).length === 0) {
+      setEnviada(s);
+      guardarLista(CLAVE_ASISTENCIAS, [...leerLista<string>(CLAVE_ASISTENCIAS), new Date().toISOString()].slice(-50));
+      window.dispatchEvent(new Event("vl-ayuda"));
+    }
   };
   const cerrar = () => { setAbierto(false); setEnviada(null); setErrores({}); };
   const campo = (k: keyof SolicitudAsistencia) => ({ id: `${id}-${k}`, "aria-invalid": errores[k] ? true : undefined, "aria-describedby": errores[k] ? `${id}-${k}-e` : undefined });

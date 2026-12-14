@@ -24,3 +24,18 @@ describe("Mis rutas habituales y canal del aviso", () => {
     expect(a.canal).toBe("whatsapp");
   });
 });
+
+import { anadirReciente, personasAyudadas } from "./rutas";
+
+describe("Recientes y contador (simulado)", () => {
+  const b = (o: string, d: string) => ({ origen: o, destino: d, origenNombre: o, destinoNombre: d });
+  it("guarda las últimas 5 búsquedas, sin repetir, la más nueva primero", () => {
+    let l: ReturnType<typeof anadirReciente> = [];
+    for (const d of ["1", "2", "3", "4", "5", "6", "2"]) l = anadirReciente(l, b("0", d));
+    expect(l.map((x) => x.destino)).toEqual(["2", "6", "5", "4", "3"]);
+  });
+  it("cuenta trayectos avisados distintos más asistencias simuladas", () => {
+    expect(personasAyudadas([{ avisos: [{ trayecto_id: "marta" }, { trayecto_id: "luis" }] }, { avisos: [{ trayecto_id: "marta" }] }], 2)).toBe(4);
+    expect(personasAyudadas([], 0)).toBe(0);
+  });
+});

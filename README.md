@@ -65,6 +65,9 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
 
 **Viajera (14/12, 16:30–17:00)**
 
+- **Inicio:** «Hoy Vía Libre ha ayudado a N personas · simulado» (trayectos avisados en la demo + asistencias
+  simuladas), «Mis rutas habituales» con «Añadir» desde el resultado de una ruta y «Recientes» (últimas 5 búsquedas, en
+  `localStorage`). Usuarios ficticios.
 - **Próximos trenes:** en el resultado de una ruta, los 4 siguientes de esa línea y sentido desde la hora del reloj de
   la demo, del GTFS real de Renfe, con «tren accesible» en icono y texto. Fuente: «Horario GTFS de Renfe (CC BY 4.0)».
 - **SOS:** botón fijo en la cabecera de la viajera. Abre un diálogo modal (foco atrapado, Escape cierra) con «Llamar al
