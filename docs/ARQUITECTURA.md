@@ -1,6 +1,6 @@
 # Vía Libre · Arquitectura, seguridad y usabilidad
 
-> Estado a 14/12 12:55 · modalidad M3 · construido / simulado (IRIS, CAU, usuarios) / propuesta (escala, SSO).
+> Estado a 14/12 13:35 · modalidad M3 · construido / simulado (IRIS, CAU, usuarios) / propuesta (escala, SSO).
 > Preparado el 13/12/2026 y revisado el 14/12 con lo construido. Lo que no está construido se marca **«Propuesta»**.
 > Más detalle: [TECNICA](TECNICA.md) · [FUNCIONAL](FUNCIONAL.md) · [SEGURIDAD](SEGURIDAD.md) ·
 > [PRIVACIDAD](PRIVACIDAD.md) · [ACCESIBILIDAD](ACCESIBILIDAD.md) · [DATOS](DATOS.md) · [API](API.md).

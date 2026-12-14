@@ -1,6 +1,6 @@
 # Vía Libre · Documentación funcional
 
-> Estado a 14/12 12:55 · modalidad M3 · construido (pantallas y reglas) / simulado (IRIS, CAU, usuarios) / propuesta (integración en la app de Renfe)
+> Estado a 14/12 13:35 · modalidad M3 · construido (pantallas y reglas) / simulado (IRIS, CAU, usuarios) / propuesta (integración en la app de Renfe)
 
 ## Personas
 
@@ -31,11 +31,12 @@ Horas del GTFS de Renfe del lunes 14/12:
 
 | Ruta | Persona | Qué ve | Estado |
 |---|---|---|---|
-| `/cau?paso=1` | Operador | La llamada (transcripción de demo, sin micrófono) y «Clasificar»; puede pegar otra | Construido · llamada simulada |
-| `/cau?paso=2` | Operador | Campos propuestos con su comprobación, efecto y prioridad por regla; preguntas pendientes; «Registrar en IRIS · simulado» bloqueado hasta responderlas | Construido · IRIS simulado |
-| `/cau?paso=3` | Operador | Viajeros afectados, cuándo se avisa a cada uno y su plan | Construido · usuarios ficticios |
+| `/cau?paso=1` | Operador | Primero Pulso (4 viajeros marcan la avería: alternativa preparada, sin enviar) y después la llamada del jefe de estación; «Los viajeros lo ven primero. El personal lo confirma.» | Construido · Pulso y llamada simulados |
+| `/cau?paso=2` | Operador | Campos propuestos con su comprobación, efecto y prioridad por regla con su motivo («Andén sin acceso → Alto · hora punta → Crítico»); preguntas pendientes; «Registrar en IRIS · simulado» bloqueado hasta responderlas | Construido · IRIS simulado |
+| `/cau?paso=3` | Operador | Viajeros afectados con lo que necesita cada uno (sin escalones, avisos por voz, avisos visuales, evita escaleras), cuándo se avisa y su plan | Construido · usuarios ficticios |
 | `/cau?paso=4` | Operador | Averías abiertas, llamada de cierre y «Confirmar cierre» | Construido |
 | `/cau/resultados` · `/cau/escala` | Jurado | Cifras de noviembre (M2) y cómo escala | Construido · escala: propuesta |
+| `/tres-personas` | Jurado, Renfe | La misma avería para Marta (discapacidad motriz), Luis (visual: tres pasos por voz con «Escuchar» y «Siguiente paso») y Ana (auditiva: aviso visual con vibración y el texto de la megafonía), cada una con su plan real | Construido · usuarios ficticios |
 | `/` | Viajera | Alta con consentimiento y, si hay aviso, las tres respuestas en lectura fácil, con «Leer en voz alta» | Construido |
 | `/camino` | Viajera | Plan en el mapa con sus pasos y «Dentro de la estación»: esquema de niveles (supuesto, sin plano oficial) y lista numerada | Construido |
 | `/via-libre` | Viajera | «Vía libre» cuando se cierra la avería | Construido |

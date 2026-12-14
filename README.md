@@ -34,15 +34,20 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
 
 ## La solución
 
-1. **Comunica.** El personal de estación llama al CAU, como hoy. *La persona usuaria no tiene que hacer nada.*
+1. **Comunica.** Los viajeros lo ven primero (Pulso, simulado: con 3 o más que marcan la avería se prepara la
+   alternativa, sin enviarla) y el personal de estación llama al CAU, como hoy. *La persona usuaria no tiene que hacer
+   nada.*
 2. **Tipifica.** La IA transcribe la llamada y propone los campos; el código los comprueba con el horario, el
    inventario y la tipología de Renfe; si algo no está claro, pregunta. *El aviso sale bien a la primera: la estación,
    el ascensor y el andén correctos.*
-3. **Confirma.** El operador confirma y la avería queda registrada (IRIS, simulado). *Una persona ha revisado lo que
-   le va a llegar: no recibe avisos falsos.*
+3. **Confirma.** El operador confirma y la avería queda registrada (IRIS, simulado). Si también estaba en Pulso,
+   gana IRIS y no se duplica. Prioridad por regla: andén sin acceso → Alto; en hora punta o repetida en 7 días →
+   Crítico. *Una persona ha revisado lo que le va a llegar: no recibe avisos falsos.*
 4. **Avisa.** Solo a quien pasa por ese andén, 8 minutos antes de salir de casa (o en cuanto se registra la avería, si
    ya es más tarde: Marta, a las 7:41 para salir a las 7:45), con qué hacer: otro ascensor, otro tren con su hora de
-   llegada u otra estación accesible. *Se entera en casa, no en el andén, y sabe a qué hora llegará.*
+   llegada u otra estación accesible, y qué datos usa y de cuándo («Ascensor de la vía 7 · en servicio · confirmado en
+   IRIS · 7:41»; lo no confirmado dice «sin confirmar»). Por voz paso a paso o con aviso visual y vibración, según lo
+   que necesite (`/tres-personas`). *Se entera en casa, no en el andén, y sabe a qué hora llegará.*
 5. **Cierra.** Cuando la estación confirma la reparación, «Vía libre». *Sabe que mañana puede volver a su camino de
    siempre.*
 
@@ -89,7 +94,7 @@ alternativo.
 
 | Real | Simulado | Supuesto |
 |---|---|---|
-| Horarios y trenes accesibles (GTFS de Renfe del 14/12), avisos y retrasos de hoy (GTFS-RT), andenes y accesibilidad (CRTM), códigos ASCEN, cifras de noviembre, la respuesta del modelo (en directo) | IRIS («IRIS · simulado», en memoria), el CAU, las llamadas (texto de demo, sin micrófono), los usuarios y trayectos («Usuarios ficticios»), la regla de prioridad, el reloj de la demo | Qué ascensor une cada nivel y el esquema de cada estación («Supuesto: sin plano oficial») |
+| Horarios y trenes accesibles (GTFS de Renfe del 14/12), avisos y retrasos de hoy (GTFS-RT), andenes y accesibilidad (CRTM), códigos ASCEN, cifras de noviembre, la respuesta del modelo (en directo) | Pulso (reportes de viajeros), IRIS («IRIS · simulado», en memoria), el CAU, las llamadas (texto de demo, sin micrófono), los usuarios y trayectos («Usuarios ficticios»), la regla de prioridad, el reloj de la demo | Qué ascensor une cada nivel y el esquema de cada estación («Supuesto: sin plano oficial») |
 
 ## Datos y atribución
 

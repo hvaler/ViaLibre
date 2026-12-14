@@ -1,6 +1,6 @@
 # Vía Libre · Accesibilidad
 
-> Estado a 14/12 12:55 · modalidad M3 · construido · referencia WCAG 2.2 AA (EN 301 549)
+> Estado a 14/12 13:35 · modalidad M3 · construido · referencia WCAG 2.2 AA (EN 301 549)
 
 | Criterio WCAG 2.2 | Qué hace Vía Libre | Cómo se comprobó |
 |---|---|---|
@@ -22,5 +22,11 @@
   primero, en la línea de UNE 153101 EX; interruptor «Lectura fácil» con la tipografía Atkinson Hyperlegible.
 - **Leer en voz alta:** síntesis de voz del navegador (solo salida, es-ES), con las horas dichas como se dicen («8 y
   37»).
+- **Una avería, tres personas (`/tres-personas`):** para discapacidad visual, el plan en tres pasos con «Escuchar» y
+  «Siguiente paso» (síntesis de voz, solo salida; «La app no conoce tu posición dentro de la estación: avanzas tú»);
+  para discapacidad auditiva, aviso visual con icono de vibración (`navigator.vibrate` si existe) y el texto de la
+  megafonía. Botones de 44 px o más, foco visible y orden de tabulación comprobados con Playwright a 390 px el 14/12.
+- **Transparencia:** cada alternativa dice qué datos usa y de cuándo; lo no confirmado dice «sin confirmar», con icono
+  y texto, y el viaje no se da por accesible.
 - **Movimiento reducido** (`prefers-reduced-motion`) y modo oscuro.
 - **Personal del CAU:** una pregunta cada vez y con su motivo; nada se registra sin su confirmación.

@@ -29,9 +29,9 @@
   <rect x="930" y="30" width="250" height="432" rx="10" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
   <text x="950" y="64" font-size="18" font-weight="700" fill="#0D0F12">Pruebas</text>
   <text x="950" y="96" font-size="14" font-weight="600" fill="#0D0F12">Vitest 5 · pnpm test</text>
-  <text x="950" y="120" font-size="14" font-weight="400" fill="#40474E">54 pruebas, 6 archivos:</text>
-  <text x="950" y="144" font-size="14" font-weight="400" fill="#40474E">reglas, esquema, modelo,</text>
-  <text x="950" y="168" font-size="14" font-weight="400" fill="#40474E">fuentes, http, servicios</text>
+  <text x="950" y="120" font-size="14" font-weight="400" fill="#40474E">62 pruebas, 7 archivos:</text>
+  <text x="950" y="144" font-size="14" font-weight="400" fill="#40474E">reglas, pulso, esquema,</text>
+  <text x="950" y="168" font-size="14" font-weight="400" fill="#40474E">modelo, fuentes, http, API</text>
   <text x="950" y="192" font-size="14" font-weight="600" fill="#0D0F12">Sin llamar a Groq:</text>
   <text x="950" y="216" font-size="14" font-weight="400" fill="#40474E">respuestas guardadas</text>
   <text x="950" y="240" font-size="14" font-weight="400" fill="#40474E">en datos/demo/</text>

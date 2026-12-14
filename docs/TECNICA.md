@@ -1,6 +1,6 @@
 # Vía Libre · Documentación técnica
 
-> Estado a 14/12 12:55 · modalidad M3 · construido (web, reglas, API, modelo) / simulado (IRIS, usuarios) / propuesta (escala)
+> Estado a 14/12 13:35 · modalidad M3 · construido (web, reglas, API, modelo) / simulado (IRIS, usuarios) / propuesta (escala)
 
 ![Pila técnica y carpetas](diagramas/pila.svg)
 
@@ -56,12 +56,13 @@ pnpm build                    # prebuild: pnpm datos (descarga GTFS y CRTM y gua
 
 ## Pruebas
 
-`pnpm test`, última ejecución el 14/12 a las 12:44: **54 pruebas en 6 archivos, todas pasan**. No llaman a Groq: usan
+`pnpm test`, última ejecución el 14/12 a las 13:30: **62 pruebas en 7 archivos, todas pasan**. No llaman a Groq: usan
 las respuestas guardadas de `datos/demo/`.
 
 | Archivo | Qué cubre |
 |---|---|
-| `lib/reglas/reglas.test.ts` | Horario del GTFS real del 14/12, estación, elemento, duplicados, efecto, prioridad, plan de Marta (Sol + C-3 de las 8:32, llega a las 8:37, +14 min), viajeros afectados, cierre |
+| `lib/reglas/pulso.test.ts` | Pulso: 3 viajeros distintos validan, IRIS gana sin duplicados, sin IRIS no se avisa |
+| `lib/reglas/reglas.test.ts` | Horario del GTFS real del 14/12, estación, elemento, duplicados, efecto, prioridad (mínimo Alto, hora punta y repetición en 7 días → Crítico), datos con hora de cada alternativa, plan de Marta (Sol + C-3 de las 8:32, llega a las 8:37, +14 min), viajeros afectados, cierre |
 | `lib/reglas/esquema.test.ts` | Esquema de niveles de Atocha y Sol, camino sin escaleras, aviso por cambio de plan |
 | `lib/modelo/clasificar.test.ts` | Clave solo en la cabecera, esquema estricto, `GROQ_MODEL`, respuesta guardada si falla, 10 s máx., transcripción delimitada como dato |
 | `lib/fuentes/fuentes.test.ts` | Copias locales con su esquema, CRTM de Atocha con su fecha, avisos del GTFS-RT con estación y enlace, copia local si el feed no responde |

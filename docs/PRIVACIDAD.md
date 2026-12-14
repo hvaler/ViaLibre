@@ -1,6 +1,6 @@
 # Vía Libre · Privacidad
 
-> Estado a 14/12 12:55 · modalidad M3 · construido (minimización, consentimiento, borrado) / simulado (usuarios ficticios) / propuesta (trayectos en el dispositivo)
+> Estado a 14/12 13:35 · modalidad M3 · construido (minimización, consentimiento, borrado) / simulado (usuarios ficticios) / propuesta (trayectos en el dispositivo)
 
 ![Flujo de datos personales](diagramas/datos-personales.svg)
 

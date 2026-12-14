@@ -1,6 +1,6 @@
 # Vía Libre · API
 
-> Estado a 14/12 12:55 · modalidad M3 · construido · IRIS simulado · base: https://via-libre-one.vercel.app
+> Estado a 14/12 13:35 · modalidad M3 · construido · IRIS simulado · base: https://via-libre-one.vercel.app
 
 Los ejemplos son respuestas reales de producción del 14/12 (recortadas). Las pantallas no llaman a esta API con la
 clave del operador: lo hacen las Server Actions desde el servidor.

@@ -323,7 +323,7 @@ def pila():
         s.texto(40, y + 82, donde, 14, 600)
     s.p.append(f'  <rect x="930" y="30" width="250" height="432" rx="10" fill="#FFFFFF" stroke="{MORADO_M}" stroke-width="2"/>')
     s.texto(950, 64, "Pruebas", 18, 700)
-    for i, l in enumerate(["Vitest 5 · pnpm test", "54 pruebas, 6 archivos:", "reglas, esquema, modelo,", "fuentes, http, servicios", "Sin llamar a Groq:", "respuestas guardadas", "en datos/demo/"]):
+    for i, l in enumerate(["Vitest 5 · pnpm test", "62 pruebas, 7 archivos:", "reglas, pulso, esquema,", "modelo, fuentes, http, API", "Sin llamar a Groq:", "respuestas guardadas", "en datos/demo/"]):
         s.texto(950, 96 + i * 24, l, 14, 600 if i in (0, 4) else 400, TX if i in (0, 4) else TX2)
     s.p.append(f'  <rect x="20" y="482" width="1160" height="56" rx="8" fill="{NEUTRO}"/>')
     s.texto(40, 516, "pnpm 12 · Node ≥ 20.9 · prebuild: pnpm datos (GTFS y CRTM) · notebook M2: Python 3, pandas, openpyxl, matplotlib", 14)
