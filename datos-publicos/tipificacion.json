@@ -7,7 +7,7 @@
     "acierto_codigo_pct": 84.3,
     "codigo_propuesto_pct": 84.3
   },
-  "claude": {
+  "ia": {
     "ejecutado": false,
     "motivo": "Sin autorización de la organización (VL_IA_AUTORIZADA≠1)"
   }
