@@ -17,7 +17,7 @@ Repositorio público (MIT) del Hackathon Renfe Digital 2026, creado el 14/12/202
    oficial».
 6. **Accesibilidad WCAG 2.2 AA** en todo: contraste, teclado, lector de pantalla, 44 px y nunca solo color.
 7. **Atribuciones:** «Origen de los datos: Renfe Operadora» (CC BY 4.0), «Powered by CRTM» con enlace y
-   «© OpenStreetMap».
+   «© OpenStreetMap (ODbL)».
 8. Un commit por avance, con la modalidad en el mensaje (`M1: …`, `M2: …`, `M3: …`). El historial demuestra que todo
    se hizo el 14/12.
 9. Arquitectura y seguridad: `docs/ARQUITECTURA.md`. Si se cambia algo, se actualiza ese documento.

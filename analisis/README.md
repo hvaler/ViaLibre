@@ -75,4 +75,4 @@ export RUTA_GTFS=/ruta/a/fomento_transit.zip   # https://ssl.renfe.com/ftransit/
 
 ## Atribución
 
-Datos: Renfe (CC BY 4.0) · Origen de los datos: Renfe Operadora · [Powered by CRTM](https://www.crtm.es/) · © OpenStreetMap.
+Datos: Renfe (CC BY 4.0) · Origen de los datos: Renfe Operadora · [Powered by CRTM](https://www.crtm.es/) · © OpenStreetMap (ODbL).

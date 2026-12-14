@@ -220,7 +220,7 @@ export function Resultados({ e, a }: { e: Escenario; a: Analisis }) {
 
         <p className="fuerte" style={{ margin: 0 }}>
           Datos: Renfe (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>) ·{" "}
-          <a href="https://www.crtm.es">Powered by CRTM</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+          <a href="https://www.crtm.es">Powered by CRTM</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap (ODbL)</a>
         </p>
       </main>
     </MarcoCau>

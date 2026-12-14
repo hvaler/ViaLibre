@@ -86,7 +86,7 @@ flowchart LR
 | **CRTM M5_Red** (ArcGIS FeatureServer) | Accesos, vestíbulos y andenes con nivel, sentido y accesibilidad; grado de accesibilidad por estación | REST `…/M5_Red/FeatureServer/{0..3}/query` | Licencia CRTM: uso comercial permitido; «Powered by CRTM» con enlace; conservar la fecha; sin sugerir respaldo | Modelo de estación (`estaciones.json`) |
 | **Inventario de ascensores** (PDF de Renfe) | Códigos `ASCEN-xx` por estación | Facilitado al equipo | Uso en el hackathon; no se publica | Comprobar el código dictado |
 | **Incidencias de noviembre** (Excel de Renfe) | 4.090 incidencias reales con tipología y prioridad | Facilitado al equipo | Uso en el hackathon; solo se publican agregados | M2: duración real, prioridad, duplicados |
-| **OpenStreetMap** (teselas) | Mapa exterior | Teselas públicas (uso moderado) | ODbL · «© OpenStreetMap» | Mapa del escenario B |
+| **OpenStreetMap** (teselas) | Mapa exterior | Teselas públicas (uso moderado) | ODbL · «© OpenStreetMap (ODbL)» | Mapa del escenario B; agrupación de vías en andenes y número de ascensores del modelo de estaciones v1 |
 | **Valhalla** (opcional) | Ruta a pie con perfil de silla de ruedas | Servidor público de demostración | ODbL (datos OSM) | Ruta a pie a la estación alternativa (escenario de reserva) |
 | **API de Groq** (`openai/gpt-oss-120b`) | Transcripción → campos | Clave en el servidor | — | Clasificación |
 | **Web Speech API** | Texto → voz en es-ES (solo salida) | Navegador | — | «Leer en voz alta» |

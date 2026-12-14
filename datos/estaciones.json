@@ -1,0 +1,47 @@
+{
+  "version": "v1",
+  "fuente": "Niveles y vías: CRTM M5_Red, capas 1-3 (datos 29/05/2026, Powered by CRTM). Agrupación de vías en andenes y número de ascensores de andén: OpenStreetMap (© OpenStreetMap, ODbL), consultado el 14/12/2026. Códigos: inventario de ascensores de Renfe. Asignación de cada código a cada andén: supuesta.",
+  "fecha": "2026-12-14",
+  "estaciones": [
+    {
+      "stop_id": "18000",
+      "nombre": "Madrid-Atocha Cercanías",
+      "grado_accesibilidad": "T",
+      "niveles": [
+        { "id": "calle", "tipo": "calle", "nombre": "Calle (Paseo Infanta Isabel / Ciudad de Barcelona)", "nivel": 0 },
+        { "id": "vestibulo", "tipo": "vestibulo", "nombre": "Vestíbulo Atocha (cúpula)", "nivel": -1 },
+        { "id": "anden-1-2", "tipo": "anden", "nombre": "Andén de las vías 1 y 2 · sentido Recoletos-Chamartín", "nivel": -3, "vias": [1, 2], "lineas": [] },
+        { "id": "anden-3-4", "tipo": "anden", "nombre": "Andén de las vías 3 y 4 · Alcalá-Guadalajara / Príncipe Pío", "nivel": -3, "vias": [3, 4], "lineas": [] },
+        { "id": "anden-5-6", "tipo": "anden", "nombre": "Andén de las vías 5 y 6 · vía 6 sentido Chamartín-Colmenar/Alcobendas", "nivel": -3, "vias": [5, 6], "lineas": ["C4a", "C4b"] },
+        { "id": "anden-7-8", "tipo": "anden", "nombre": "Andén de las vías 7 y 8 · vía 7 sentido Villaverde-Parla/Aranjuez · vía 8 sentido Móstoles-El Soto", "nivel": -3, "vias": [7, 8], "lineas": ["C3", "C4a", "C4b", "C5"] },
+        { "id": "anden-9-10", "tipo": "anden", "nombre": "Andén de las vías 9 y 10 · vía 9 sentido Fuenlabrada/Humanes", "nivel": -3, "vias": [9, 10], "lineas": [] }
+      ],
+      "ascensores": [
+        { "id": "ASCEN-15-C", "conecta": ["calle", "vestibulo"], "supuesto": true },
+        { "id": "ASCEN-01-C", "conecta": ["vestibulo", "anden-1-2"], "supuesto": true },
+        { "id": "ASCEN-02-C", "conecta": ["vestibulo", "anden-3-4"], "supuesto": true },
+        { "id": "ASCEN-03-C", "conecta": ["vestibulo", "anden-5-6"], "supuesto": true },
+        { "id": "ASCEN-04-C", "conecta": ["vestibulo", "anden-7-8"], "supuesto": true },
+        { "id": "ASCEN-05-C", "conecta": ["vestibulo", "anden-9-10"], "supuesto": true }
+      ],
+      "escaleras": [
+        { "id": "ESCM-37", "conecta": ["vestibulo", "anden-5-6"], "supuesto": true }
+      ]
+    },
+    {
+      "stop_id": "18101",
+      "nombre": "Sol",
+      "grado_accesibilidad": "T",
+      "niveles": [
+        { "id": "calle", "tipo": "calle", "nombre": "Puerta del Sol", "nivel": 0 },
+        { "id": "vestibulo", "tipo": "vestibulo", "nombre": "Vestíbulo Renfe Puerta del Sol", "nivel": -1 },
+        { "id": "anden-central", "tipo": "anden", "nombre": "Andén central · vía 1 sentido Chamartín · vía 2 sentido Atocha-Parla", "nivel": -2, "vias": [1, 2], "lineas": ["C3", "C4a", "C4b"] }
+      ],
+      "ascensores": [
+        { "id": "ASCEN-01", "conecta": ["calle", "vestibulo"], "supuesto": true },
+        { "id": "ASCEN-03", "conecta": ["vestibulo", "anden-central"], "supuesto": true },
+        { "id": "ASCEN-04", "conecta": ["vestibulo", "anden-central"], "supuesto": true }
+      ]
+    }
+  ]
+}
