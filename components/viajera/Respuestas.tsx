@@ -169,6 +169,10 @@ export function Respuestas({ v, pie, siguiente, cabecera, pieExtra }: { v: Escen
         Ver aviso oficial
       </button>
 
+      <Link className="btn btn-s" href="/tres-personas">
+        <Icono nombre="persona" />
+        La misma avería para tres personas
+      </Link>
       {pieExtra}
       <div aria-live="polite" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {mensajeVoz && (

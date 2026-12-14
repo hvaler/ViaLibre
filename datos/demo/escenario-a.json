@@ -1,7 +1,7 @@
 {
   "id": "escenario-a",
   "descripcion": "Avería del ascensor ASCEN-03-C de Atocha Cercanías (vía 6) un lunes, 14/12, a las 7:38. Horarios y trazados (shapes 10_C4b_INV y 10_C3) del GTFS de Renfe del lunes 14/12; cifras de resultados del notebook M2 (incidencias de noviembre de 2026). Usuarios ficticios; IRIS y CAU simulados.",
-  "pie": "Demostración con usuarios ficticios · IRIS · simulado",
+  "pie": "Demostración con usuarios ficticios · Pulso, IRIS y CAU simulados",
   "lineas": [
     {
       "id": "C-3",

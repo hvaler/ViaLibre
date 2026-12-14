@@ -1,5 +1,5 @@
 /** Pie de la demo con las atribuciones de los datos (Renfe CC BY 4.0, CRTM con enlace, OpenStreetMap ODbL). */
-export const PIE_DEMO = "Usuarios ficticios · IRIS · simulado · Llamadas de demo, sin micrófono";
+export const PIE_DEMO = "Demostración con usuarios ficticios · Pulso, IRIS y CAU simulados";
 
 export function Atribucion() {
   return (

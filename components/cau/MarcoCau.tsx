@@ -10,6 +10,7 @@ const secciones = [
   { href: "/cau", texto: "Avería en curso" },
   { href: "/cau/resultados", texto: "Resultados" },
   { href: "/cau/escala", texto: "Cómo escala" },
+  { href: "/tres-personas", texto: "Tres personas" },
 ];
 
 /** Cabecera, contenido y pie comunes a las pantallas del CAU (escritorio). */
