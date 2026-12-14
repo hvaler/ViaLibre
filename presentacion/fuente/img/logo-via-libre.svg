@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-labelledby="t d">
+  <title id="t">Vía Libre</title>
+  <desc id="d">Logotipo de Vía Libre: un camino que va de un punto de origen a una marca de verificación verde, junto al nombre Vía Libre.</desc>
+  <rect x="10" y="10" width="180" height="180" rx="40" fill="#5B064B"/>
+  <path d="M48 150 C 70 150, 70 100, 100 100 S 130 56, 148 56" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <circle cx="48" cy="150" r="14" fill="#FFFFFF"/>
+  <circle cx="148" cy="56" r="30" fill="#FFFFFF"/>
+  <path d="M133 56 L144 67 L164 45" stroke="#44846B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="222" y="98" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="78" font-weight="700" fill="#5B064B" letter-spacing="-1">Vía Libre</text>
+  <text x="225" y="146" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" fill="#40474E">Cada persona llega</text>
+</svg>
