@@ -15,8 +15,9 @@ M3: se fija a las 17:45].
 
 ## Para quién
 
-- **Personas que no pueden usar escaleras:** en silla de ruedas, con muletas, mayores, con un carrito de bebé o con
-  maletas.
+- **Personas con discapacidad motriz, visual o auditiva:** quien va en silla de ruedas, quien necesita avisos por
+  voz y quien necesita avisos visuales.
+- **Quien evita escaleras:** personas mayores, con muletas, con un carrito de bebé o con maletas.
 - **El personal de estación y del CAU,** que trabaja como hoy: una llamada y una confirmación. Vía Libre les quita
   trabajo de teclear y de avisar uno a uno.
 

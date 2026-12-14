@@ -109,5 +109,15 @@
     "de_ellas_no_funciona_y_registradas_moderado": 90,
     "escaleras_mecanicas_madrid": 183,
     "mediana_real_ascensor_madrid_h": 7.0
+  },
+  "critica_piloto": {
+    "filtro": "E · Ascensor + plataforma + rampa, Cercanías Madrid, noviembre de 2026, sin canceladas",
+    "sin_acceso": 124,
+    "registradas_moderado": 122,
+    "en_hora_punta": 54,
+    "repetidas_7_dias": 42,
+    "criticas": 76,
+    "altas": 48,
+    "ci_vacio": 0
   }
 }

@@ -7,7 +7,7 @@ import { Averia as AveriaEsquema, Aviso as AvisoEsquema, type Averia, type Aviso
 import { crtm, ATRIBUCION_CRTM } from "../fuentes/crtm";
 import { avisosOficiales, retrasos } from "../fuentes/gtfsrt";
 import { clasificarLlamada, LONGITUD_MAXIMA } from "../modelo/clasificar";
-import { averiaACerrar, comprobarAveria, efecto, estadoAveria, prioridad } from "../reglas/averias";
+import { averiaACerrar, comprobarAveria, efecto, estadoAveria, prioridad, repetidaEnSieteDias, type Momento } from "../reglas/averias";
 import { andenesAccesibles } from "../reglas/averias";
 import { elementoDeAviso, llegare, planAlternativo, trenHabitual } from "../reglas/plan";
 import { aHora, aMinutos } from "../reglas/texto";
@@ -30,13 +30,24 @@ function minutosAhora(hora?: string): number {
   return hora ? aMinutos(hora) : enMadrid().minutos;
 }
 
+/** Momento de la avería para la regla de prioridad: día de la semana de hoy (Madrid) y la hora (la de la demo si se pasa). */
+export function momentoDe(hora?: string): Momento {
+  const { fecha } = enMadrid();
+  return { diaSemana: new Date(`${fecha}T12:00:00Z`).getUTCDay(), minutos: minutosAhora(hora) };
+}
+
+/** Contexto de la regla de prioridad: hora punta y repetición del mismo equipo en los 7 días anteriores. */
+export function contextoPrioridad(equipo: { stop_id: string; elemento: string } | null, hora: string | undefined, historial: Pick<Averia, "stop_id" | "elemento" | "abierta_en">[]) {
+  return { momento: momentoDe(hora), repetida: equipo ? repetidaEnSieteDias(equipo, new Date(), historial) : false };
+}
+
 // ---------- Clasificar ----------
 
 export const PeticionClasificar = z.object({
   transcripcion: z.string().trim().min(5, "La transcripción está vacía.").max(LONGITUD_MAXIMA, `Máximo ${LONGITUD_MAXIMA} caracteres.`),
 });
 
-export async function clasificar(transcripcion: string, opciones: { abiertas?: Averia[]; entorno?: Record<string, string | undefined> } = {}) {
+export async function clasificar(transcripcion: string, opciones: { abiertas?: Averia[]; entorno?: Record<string, string | undefined>; hora?: string; historial?: Averia[] } = {}) {
   const { horario, modelo, inventario } = datos();
   const c = await clasificarLlamada(transcripcion, { guardadas: respuestasGuardadas(), ...(opciones.entorno ? { entorno: opciones.entorno } : {}) });
   const abiertas = opciones.abiertas ?? iris.abiertas();
@@ -48,7 +59,8 @@ export async function clasificar(transcripcion: string, opciones: { abiertas?: A
   }
   const r = comprobarAveria(c.campos, horario, inventario, abiertas);
   const ef = r.stop_id && r.elemento ? efecto({ stop_id: r.stop_id, elemento: r.elemento.codigo }, modelo, abiertas) : null;
-  const prio = ef ? prioridad(c.campos, ef) : null;
+  const equipo = r.stop_id && r.elemento ? { stop_id: r.stop_id, elemento: r.elemento.codigo } : null;
+  const prio = ef ? prioridad(c.campos, ef, contextoPrioridad(equipo, opciones.hora, opciones.historial ?? iris.todas().filter((a) => iris.sesionDe(a.id) === SESION_API))) : null;
   return {
     ...base,
     propuesta: {
@@ -90,7 +102,8 @@ export function registrar(p: z.infer<typeof PeticionRegistrar>): { status: numbe
     return { status: 409, cuerpo: { error: `Ya hay una avería abierta de ${p.elemento}: la llamada se suma a ella, no se crea otra.`, averia: sumada } };
   }
   const ef = efecto({ stop_id: p.stop_id, elemento: p.elemento }, modelo, iris.abiertas(p.sesion));
-  const prio = prioridad({ personas_dentro: p.personas_dentro, estado: p.estado }, ef);
+  const historial = iris.todas().filter((a) => iris.sesionDe(a.id) === p.sesion);
+  const prio = prioridad({ personas_dentro: p.personas_dentro, estado: p.estado }, ef, contextoPrioridad({ stop_id: p.stop_id, elemento: p.elemento }, p.hora, historial));
   const ahora = new Date().toISOString();
   const averia: Averia = {
     id: iris.nuevoId(), stop_id: p.stop_id, estacion: el.estacion, elemento: p.elemento, tipo: el.tipo as (typeof SUBCATEGORIAS)[number],
@@ -176,7 +189,7 @@ export async function planDeTrayecto(id: string): Promise<{ status: number; cuer
     avisosOficiales().catch(() => null),
     retrasos().catch(() => null),
   ]);
-  const plan = planAlternativo(t, iris.abiertas(), horario, modelo, oficiales?.dato ?? []);
+  const plan = planAlternativo(t, iris.abiertas(), horario, modelo, oficiales?.dato ?? [], { irisConsultado: aHora(minutosAhora()) });
   const habitual = trenHabitual(t, horario);
   const ll = llegare(plan, habitual ? { viaje: habitual.viaje.id, llega: aHora(habitual.llega) } : null, rt?.dato ?? {});
   return {

@@ -19,7 +19,7 @@ import { elementoDeAviso, llegare, nombreCorto, planAlternativo, trenHabitual } 
 import { aHora, aMinutos, normalizar } from "../reglas/texto";
 import { andenesDelTrayecto, avisosPorCambioDePlan, viajerosAfectados, type TrayectoConAndenes } from "../reglas/viajeros";
 import { datos, IRIS } from "./contexto";
-import { clasificar } from "./servicios";
+import { clasificar, contextoPrioridad } from "./servicios";
 
 // ---------- Utilidades de texto ----------
 
@@ -75,11 +75,9 @@ export function transcripcionConEtiquetas(texto: string, campos: CamposLlamada):
 }
 
 /** Regla de prioridad en corto: «andén sin acceso → Alto». */
-function prioridadVista(campos: Pick<CamposLlamada, "personas_dentro" | "estado">, ef: Parameters<typeof prioridad>[1]): PrioridadVista {
-  const p = prioridad(campos, ef);
-  if (p.valor !== "Alto") return { valor: p.valor, regla: `sin personas, riesgo ni andén sin acceso → ${p.valor}` };
-  const motivos = p.motivos.map((m) => (/atrapadas/.test(m) ? "personas dentro" : /^Riesgo/.test(m) ? "riesgo" : /sin acceso/.test(m) ? "andén sin acceso" : null)).filter((x) => x !== null);
-  return { valor: p.valor, regla: motivos.length ? `${[...new Set(motivos)].join(" y ")} → ${p.valor}` : `sin personas, riesgo ni andén sin acceso → ${p.valor}` };
+function prioridadVista(campos: Pick<CamposLlamada, "personas_dentro" | "estado">, ef: Parameters<typeof prioridad>[1], ctx: Parameters<typeof prioridad>[2]): PrioridadVista {
+  const p = prioridad(campos, ef, ctx);
+  return { valor: p.valor, regla: p.corto };
 }
 
 // ---------- Clasificación (pasos 2 y 4 del CAU) ----------
@@ -88,7 +86,7 @@ const ETIQUETA_CAMPO: Record<string, string> = {
   estacion: "Ubicación", elemento: "CI afectado", subcategoria: "Subcategoría", anden: "Andén", duplicado: "Duplicado", personas_dentro: "Personas dentro", averia: "Avería",
 };
 
-export async function vistaClasificacion(transcripcion: string, abiertas: Averia[], opciones: { entorno?: Record<string, string | undefined> } = {}): Promise<VistaClasificacion> {
+export async function vistaClasificacion(transcripcion: string, abiertas: Averia[], opciones: { entorno?: Record<string, string | undefined>; hora?: string; historial?: Averia[] } = {}): Promise<VistaClasificacion> {
   const { modelo } = datos();
   const r = await clasificar(transcripcion, { abiertas, ...opciones });
   const campos = r.campos;
@@ -156,13 +154,14 @@ export async function vistaClasificacion(transcripcion: string, abiertas: Averia
   const errores = comprobaciones.filter((c) => c.estado === "error").map((c) => c.mensaje);
   const dicho = campos.personas_dentro === NO_DICHO ? null : campos.personas_dentro;
   const efP = ef ?? { andenes_sin_acceso: [] };
+  const ctxP = contextoPrioridad(propuesta.stop_id && elemento ? { stop_id: propuesta.stop_id, elemento } : null, opciones.hora, opciones.historial ?? abiertas);
   const anden = campos.anden === NO_DICHO ? null : campos.anden;
   const est = propuesta.stop_id ? corto(propuesta.stop_id) : campos.estacion;
   return {
     ...base, tipo: propuesta.duplicada_de ? "ya_existe" : "apertura",
     titulo: elemento ? `Avería propuesta: ${tipoElemento === "Escaleras mecánicas" ? "escalera mecánica" : "ascensor"} ${elemento}` : "Avería propuesta: elemento sin identificar",
     estacion: est, filas, preguntas, errores,
-    prioridad: { si: prioridadVista({ personas_dentro: "si", estado: campos.estado }, efP), no: prioridadVista({ personas_dentro: "no", estado: campos.estado }, efP), dicho },
+    prioridad: { si: prioridadVista({ personas_dentro: "si", estado: campos.estado }, efP, ctxP), no: prioridadVista({ personas_dentro: "no", estado: campos.estado }, efP, ctxP), dicho },
     registrable: propuesta.stop_id && elemento && !errores.length && !propuesta.duplicada_de ? { stop_id: propuesta.stop_id, elemento, estado: campos.estado === NO_DICHO ? NO_DICHO : campos.estado.slice(0, 200), anden: anden?.slice(0, 60) ?? null } : null,
     cierre: null,
   };
@@ -206,7 +205,7 @@ function planEnCorto(p: Plan): string {
   }
 }
 
-const necesidad = (t: Trayecto) => `${t.perfil === "sin escalones" ? "Necesita acceso sin escalones" : "Evita escaleras"}${t.sale_de_casa ? ` · sale de casa a las ${t.sale_de_casa}` : ""}`;
+const necesidad = (t: Trayecto) => (t.sale_de_casa ? `Sale de casa a las ${t.sale_de_casa}` : "");
 
 /** Por qué no se avisa a un trayecto (pantalla 3). */
 function motivoSinAviso(t: TrayectoConAndenes, a: Averia): string {
@@ -230,7 +229,7 @@ export function vistaViajeros(demo: AveriaDemo, todas: AveriaDemo[], alta: Alta 
     const enviado = aviso && aMinutos(aviso.hora) <= ahora;
     return {
       origen: corto(t.origen), destino: corto(t.destino), linea: t.linea, ...(t.sale ? { sale: t.sale } : {}),
-      necesidad: necesidad(t), ...(plan ? { plan: planEnCorto(plan) } : {}),
+      necesidad: necesidad(t), necesita: t.necesita ?? [t.perfil === "sin escalones" ? "sin escalones" : "evita escaleras"], ...(plan ? { plan: planEnCorto(plan) } : {}),
       aviso: aviso
         ? { estado: enviado ? ("avisada" as const) : ("programado" as const), hora: aviso.hora, texto: enviado ? `Aviso enviado a las ${aviso.hora}` : `Se avisará a las ${aviso.hora}` }
         : { estado: "no" as const, texto: motivoSinAviso(t, a) },
@@ -244,14 +243,14 @@ export function vistaViajeros(demo: AveriaDemo, todas: AveriaDemo[], alta: Alta 
     ? aMinutos(avisoYo.hora) <= aMinutos(yo.sale_de_casa)
       ? { titulo: "Aviso antes de salir de casa", texto: [{ t: `${quien} recibe el aviso a las ` }, { t: avisoYo.hora, fuerte: true }, { t: " y sale de casa a las " }, { t: yo.sale_de_casa, fuerte: true }, { t: "." }] }
       : { titulo: "Aviso en camino", texto: [{ t: `${quien} ya ha salido de casa (${yo.sale_de_casa}): recibe el aviso a las ` }, { t: avisoYo.hora, fuerte: true }, { t: `. ${avisoYo.motivo}` }] }
-    : { titulo: "La viajera no recibe aviso", texto: [{ t: `${quien} no se ve afectada: ${filas.find((f) => f.necesidad.startsWith(yo?.perfil === "sin escalones" ? "Necesita" : "Evita") && f.origen === corto(yo?.origen ?? ""))?.aviso.texto.replace(/^No se avisa: /, "") ?? "su trayecto no usa este elemento"}.` }] };
+    : { titulo: "La viajera no recibe aviso", texto: [{ t: `${quien} no se ve afectada: ${filas.find((f) => f.necesita[0] === (yo?.perfil === "sin escalones" ? "sin escalones" : "evita escaleras") && f.origen === corto(yo?.origen ?? ""))?.aviso.texto.replace(/^No se avisa: /, "") ?? "su trayecto no usa este elemento"}.` }] };
   return {
     afectados: `${n} de ${filas.length}`,
     titulo: n === 1 ? `trayecto guardado recibe aviso por ${a.elemento} (${corto(a.stop_id)})` : `trayectos guardados reciben aviso por ${a.elemento} (${corto(a.stop_id)})`,
     lista: "Trayectos guardados esta mañana (usuarios ficticios)",
     destacado,
     trayectos: filas,
-    privacidad: "Solo guardamos «necesito acceso sin escalones» o «evito escaleras», el trayecto y la hora.",
+    privacidad: "Solo guardamos lo que eliges, tu trayecto y la hora.",
   };
 }
 
@@ -264,14 +263,14 @@ export function vistaRegistro(averia: Averia, hora: string, horaVista: string, t
 }
 
 /** Avería construida aquí mismo (previas del escenario y modo sin red). Misma regla que `registrar` de la API. */
-export function averiaLocal(id: string, p: { stop_id: string; elemento: string; personas_dentro: "si" | "no" | "no_dicho"; estado: string; anden: string | null }, otras: Averia[]): Averia {
+export function averiaLocal(id: string, p: { stop_id: string; elemento: string; personas_dentro: "si" | "no" | "no_dicho"; estado: string; anden: string | null }, otras: Averia[], hora?: string): Averia {
   const { modelo, inventario } = datos();
   const el = inventario.find((e) => e.stop_id === p.stop_id && e.codigo === p.elemento)!;
   const ef = efecto({ stop_id: p.stop_id, elemento: p.elemento }, modelo, otras);
   const ahora = new Date().toISOString();
   return {
     id, stop_id: p.stop_id, estacion: el.estacion, elemento: p.elemento, tipo: el.tipo as Averia["tipo"], anden: p.anden, estado_texto: p.estado,
-    personas_dentro: p.personas_dentro, prioridad: prioridad({ personas_dentro: p.personas_dentro, estado: p.estado }, ef), efecto: ef,
+    personas_dentro: p.personas_dentro, prioridad: prioridad({ personas_dentro: p.personas_dentro, estado: p.estado }, ef, contextoPrioridad({ stop_id: p.stop_id, elemento: p.elemento }, hora, otras)), efecto: ef,
     abierta_en: ahora, actualizada_en: ahora, cerrada_en: null, llamadas: 1, registro: IRIS,
   };
 }
@@ -429,7 +428,10 @@ export async function vistaViajera(alta: Alta, todas: AveriaDemo[], reloj: strin
   const estado: VistaViajera["estado"] = activos.length ? "avisada" : resueltos.length ? "via_libre" : "sin_avisos";
 
   const [oficiales, rt] = enDirecto ? await Promise.all([avisosOficiales().catch(() => null), retrasos().catch(() => null)]) : [null, null];
-  const plan = planAlternativo(t, abiertas, horario, modelo, oficiales?.dato ?? []);
+  // Última vez que IRIS (simulado) cambió para esta demo: registro o cierre más reciente hasta ahora.
+  const eventosIris = [...vigentes.filter((x) => !x.previa).map((x) => aMinutos(x.hora)), ...vigentes.filter(cerradaYa).map((x) => aMinutos(x.cerrada!))];
+  const irisConsultado = eventosIris.length ? aHora(Math.max(...eventosIris)) : reloj;
+  const plan = planAlternativo(t, abiertas, horario, modelo, oficiales?.dato ?? [], { irisConsultado });
   const habitual = trenHabitual(t, horario);
   const ll = llegare(plan, habitual ? { viaje: habitual.viaje.id, llega: aHora(habitual.llega) } : null, rt?.dato ?? {});
   const nomDestino = corto(t.destino);
@@ -512,7 +514,12 @@ export async function vistaViajera(alta: Alta, todas: AveriaDemo[], reloj: strin
       llegada: plan.llegada ?? "",
       pasos: pasosUI(plan, t, habitualLlega),
       supuesto: plan.supuesto ? "Recorrido supuesto (sin plano oficial)" : "Recorrido según el horario oficial",
-      comprobado: plan.llegada ? "Hemos comprobado estación, ascensor y tren: todo el viaje es accesible." : "No hay ahora un camino sin escalones comprobado: pide asistencia.",
+      comprobado: !plan.llegada
+        ? "No hay ahora un camino sin escalones comprobado: pide asistencia."
+        : (plan.datos ?? []).every((d) => d.confirmado)
+          ? "Hemos comprobado estación, ascensor y tren: todo el viaje es accesible."
+          : "Hay datos sin confirmar: no damos el viaje por accesible hasta confirmarlos. Si lo necesitas, pide asistencia.",
+      datos: plan.datos ?? [],
       llegadaAnden: ultimo?.via_llegada ? `${nombreCorto(ultimo.hasta)}: llegas por la vía ${ultimo.via_llegada} · ascensor en servicio` : plan.llegada_a ? `${nombreCorto(plan.llegada_a)}: ${plan.llegada ? `llegas a las ${plan.llegada}` : "con asistencia"}` : `${nomDestino}: con asistencia`,
       mapa: mapaUI(plan, t),
       siFalla: siFalla.ui,
@@ -523,7 +530,7 @@ export async function vistaViajera(alta: Alta, todas: AveriaDemo[], reloj: strin
 
 // ---------- Opciones del alta ----------
 
-const ESTACIONES_ALTA = ["37012", "37002", "37001", "35001", "18101", "18000"];
+const ESTACIONES_ALTA = ["37012", "37002", "37001", "60200", "18101", "18000"];
 
 export function opcionesAlta(): OpcionesAlta {
   const { horario } = datos();
@@ -551,7 +558,7 @@ export function previasDe(id: IdEscenario): AveriaDemo[] {
   const trayectos = trayectosConAlta(null);
   const res: AveriaDemo[] = [];
   e.previas.forEach((p, i) => {
-    const a = averiaLocal(`VL-${id}${String(i + 1).padStart(3, "0")}`, p, res.map((x) => x.averia));
+    const a = averiaLocal(`VL-${id}${String(i + 1).padStart(3, "0")}`, p, res.map((x) => x.averia), p.hora);
     res.push({ averia: a, avisos: avisosDe(a, res.map((x) => x.averia), trayectos, p.hora), hora: p.hora, cerrada: null, previa: p.nota });
   });
   return res;
@@ -566,11 +573,11 @@ export function instantanea(id: IdEscenario): Promise<Instantanea> {
     p = (async () => {
       const e = escenarioDemo(id);
       const previas = previasDe(id);
-      const clasificacion = await vistaClasificacion(e.llamada.texto, previas.map((x) => x.averia), { entorno: {} });
+      const clasificacion = await vistaClasificacion(e.llamada.texto, previas.map((x) => x.averia), { entorno: {}, hora: e.llamada.hora });
       const reg = clasificacion.registrable!;
       const personas = clasificacion.prioridad.dicho ?? "no";
-      const averia = averiaLocal(`VL-${id}-DEMO`, { ...reg, personas_dentro: personas }, previas.map((x) => x.averia));
       const hora = e.reloj[1]!.hora;
+      const averia = averiaLocal(`VL-${id}-DEMO`, { ...reg, personas_dentro: personas }, previas.map((x) => x.averia), e.llamada.hora);
       const registro = vistaRegistro(averia, hora, e.reloj[2]!.hora, previas, altaPorDefecto(e.perfil), "respuesta guardada", "Sin conexión con la API: registro calculado con la respuesta guardada.");
       const abiertas = [...previas.map((x) => x.averia), averia];
       const cierreClasificacion = await vistaClasificacion(e.cierre.texto, abiertas, { entorno: {} });

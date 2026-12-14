@@ -63,9 +63,14 @@ export const Efecto = z.object({
 export type Efecto = z.infer<typeof Efecto>;
 
 export const PrioridadCalculada = z.object({
-  valor: z.enum(["Alto", "Moderado"]),
+  /** Tipología de prioridad de IRIS. */
+  valor: z.enum(["1 - Crítico", "2 - Alto", "3 - Moderado"]),
   motivos: z.array(z.string()),
   regla: z.string(),
+  /** La regla en una línea, para la pantalla: «Andén sin acceso → Alto · hora punta → Crítico». */
+  corto: z.string(),
+  /** El mismo equipo se repite en 7 días: hay que avisar a mantenimiento. */
+  mantenimiento: z.boolean(),
 });
 export type PrioridadCalculada = z.infer<typeof PrioridadCalculada>;
 
@@ -106,6 +111,8 @@ export const Trayecto = z.object({
   perfil: z.enum(["sin escalones", "evito escaleras"]),
   /** Vía de llegada si se sabe sin el horario (8). El andén se busca por su número en `vias`. Si falta, se deduce del tren y del modelo. */
   via_llegada: z.number().int().optional(),
+  /** Qué necesita (columna «Necesita» de la pantalla 3). Si falta, se deduce del perfil. */
+  necesita: z.array(z.enum(["sin escalones", "avisos por voz", "avisos visuales", "evita escaleras"])).optional(),
   ficticio: z.literal(true),
 });
 export type Trayecto = z.infer<typeof Trayecto>;
@@ -134,6 +141,8 @@ export const Plan = z.object({
   asistencia: z.literal("Pedir asistencia"),
   avisos: z.array(z.string()),
   supuesto: z.string().optional(),
+  /** Qué datos usa el plan y de cuándo. Lo no confirmado lleva «sin confirmar» y nunca se presenta como accesible. */
+  datos: z.array(z.object({ texto: z.string(), confirmado: z.boolean() })).optional(),
 });
 export type Plan = z.infer<typeof Plan>;
 

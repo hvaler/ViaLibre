@@ -101,6 +101,7 @@ export const Trayecto = z.object({
   linea: z.string(),
   sale: z.string().optional(),
   necesidad: z.string().optional(),
+  necesita: z.array(z.string()).optional(),
   plan: z.string().optional(),
   aviso: Aviso,
 });

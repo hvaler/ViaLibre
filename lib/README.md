@@ -61,7 +61,7 @@ Cada respuesta dice `origen` («en directo» o «copia local») y `fecha`.
 | `POST /api/averias/[id]/cerrar` | Con la misma clave del operador. `{confirmado: true, hora?}` → cierra y prepara «Vía libre» para quien recibió el aviso. |
 | `GET /api/averias` | Averías con su estado (`abierta`, `requiere_revision`, `cerrada`). |
 | `GET /api/avisos` | Avisos de Vía Libre y avisos oficiales de Renfe de Parla, Atocha y Sol («Aviso oficial ya publicado», «Ver aviso oficial»). |
-| `GET /api/trayectos/[id]/plan` | Plan alternativo y «¿Llegaré?» del trayecto guardado (`marta`, `getafe`, `villaverde`, `leganes`, `sol`). |
+| `GET /api/trayectos/[id]/plan` | Plan alternativo y «¿Llegaré?» del trayecto guardado (`marta`, `getafe`, `villaverde`, `aranjuez`, `sol`). |
 | `GET /api/estaciones/[stopId]/accesibilidad` | GTFS, CRTM, modelo (andenes con o sin camino sin escalones) y avisos. |
 | `GET /api/gtfsrt/alerts.json` | Las averías confirmadas como GTFS-RT Service Alerts (`ACCESSIBILITY_ISSUE`, estación, elemento, inicio y fin). |
 

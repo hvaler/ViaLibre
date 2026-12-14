@@ -96,7 +96,47 @@ export function planAlternativo(
   horario: Horario,
   modelo: ModeloEstaciones,
   avisosOficiales: Pick<AvisoOficial, "stop_id" | "texto">[] = [],
-  opciones: { cambioMinimo?: number } = {},
+  opciones: { cambioMinimo?: number; irisConsultado?: string } = {},
+): Plan {
+  const plan = calcularPlan(trayecto, averias, horario, modelo, avisosOficiales, opciones);
+  return { ...plan, datos: datosDelPlan(plan, trayecto, averias, modelo, opciones.irisConsultado) };
+}
+
+/** Un dato por tren (accesible según el GTFS o sin confirmar) y por ascensor del camino final (estado en IRIS y hora). */
+export function datosDelPlan(
+  plan: Plan,
+  trayecto: Pick<Trayecto, "destino">,
+  averias: AveriaParaPlan[],
+  modelo: ModeloEstaciones,
+  irisConsultado?: string,
+): { texto: string; confirmado: boolean }[] {
+  const datos = plan.tramos.map((t) => ({
+    texto: `Tren ${t.linea} de las ${t.sale} · ${t.accesible === true ? "accesible según el horario oficial de Renfe" : "accesibilidad sin confirmar"}`,
+    confirmado: t.accesible === true,
+  }));
+  const ultimo = plan.tramos.at(-1);
+  const destino = estacionDelModelo(modelo, trayecto.destino);
+  if (destino && ultimo?.anden_llegada && plan.tipo !== "estacion_cercana") {
+    const rotos = new Set(averias.filter((a) => !a.cerrada_en && a.stop_id === destino.stop_id).map((a) => a.elemento));
+    const donde = ultimo.via_llegada !== null ? `de la vía ${ultimo.via_llegada}` : `del andén`;
+    const camino = caminoHasta(destino, ultimo.anden_llegada, rotos);
+    camino.forEach((id, i) => {
+      const cual = i === camino.length - 1 ? `Ascensor ${donde}` : "Ascensor del vestíbulo";
+      datos.push(irisConsultado
+        ? { texto: `${cual} (${id}) · en servicio · confirmado en IRIS · ${irisConsultado}`, confirmado: true }
+        : { texto: `${cual} (${id}) · sin confirmar`, confirmado: false });
+    });
+  }
+  return datos;
+}
+
+function calcularPlan(
+  trayecto: Pick<Trayecto, "origen" | "destino" | "linea" | "sale" | "via_llegada">,
+  averias: AveriaParaPlan[],
+  horario: Horario,
+  modelo: ModeloEstaciones,
+  avisosOficiales: Pick<AvisoOficial, "stop_id" | "texto">[],
+  opciones: { cambioMinimo?: number },
 ): Plan {
   const cambio = opciones.cambioMinimo ?? CAMBIO_MINIMO;
   const abiertas = averias.filter((a) => !a.cerrada_en);

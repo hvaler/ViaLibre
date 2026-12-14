@@ -10,7 +10,7 @@ import { Trayecto } from "../dominio";
 import { interpretarRespuesta, RespuestaGuardada } from "../modelo/clasificar";
 import {
   andenesDelTrayecto, averiaACerrar, buscarElemento, buscarEstacion, cargarHorario, comprobarAveria, efecto, esLlamadaDeCierre,
-  estadoAveria, Horario, inventarioDe, llegare, planAlternativo, prioridad, trenHabitual, validarModeloEstaciones, viajerosAfectados,
+  esHoraPunta, estadoAveria, Horario, inventarioDe, llegare, planAlternativo, prioridad, repetidaEnSieteDias, trenHabitual, validarModeloEstaciones, viajerosAfectados,
 } from "./index";
 
 const leer = (r: string) => JSON.parse(readFileSync(path.join(process.cwd(), r), "utf8"));
@@ -53,16 +53,48 @@ describe("efecto y prioridad", () => {
     const andenVia6 = modelo.estaciones.find((e) => e.stop_id === ATOCHA)!.niveles.find((n) => n.vias?.includes(6) || /v[ií]a 6\b/i.test(n.nombre))!;
     expect(sin).toEqual([andenVia6.id]);
     const p = prioridad(camposA, ef);
-    expect(p.valor).toBe("Alto");
+    expect(p.valor).toBe("2 - Alto");
     expect(p.motivos.join(" ")).toMatch(/sin acceso/);
+    expect(p.mantenimiento).toBe(false);
+  });
+
+  it("andén sin acceso en hora punta de un lunes a las 7:38: 1 - Crítico con el motivo visible", () => {
+    const ef = efecto({ stop_id: ATOCHA, elemento: "ASCEN-03-C" }, modelo);
+    const p = prioridad(camposA, ef, { momento: { diaSemana: 1, minutos: 7 * 60 + 38 } });
+    expect(p.valor).toBe("1 - Crítico");
+    expect(p.corto).toBe("Andén sin acceso → Alto · hora punta → Crítico");
+  });
+
+  it("hora punta: laborables de 6:00 a 9:59 y de 17:00 a 19:59; fines de semana nunca", () => {
+    expect(esHoraPunta({ diaSemana: 1, minutos: 360 })).toBe(true);
+    expect(esHoraPunta({ diaSemana: 3, minutos: 599 })).toBe(true);
+    expect(esHoraPunta({ diaSemana: 3, minutos: 600 })).toBe(false);
+    expect(esHoraPunta({ diaSemana: 5, minutos: 1020 })).toBe(true);
+    expect(esHoraPunta({ diaSemana: 5, minutos: 1200 })).toBe(false);
+    expect(esHoraPunta({ diaSemana: 6, minutos: 480 })).toBe(false);
+    expect(esHoraPunta({ diaSemana: 0, minutos: 480 })).toBe(false);
+  });
+
+  it("repetida en 7 días en el mismo equipo: 1 - Crítico y aviso a mantenimiento; otro equipo o hace 8 días, no", () => {
+    const equipo = { stop_id: ATOCHA, elemento: "ASCEN-03-C" };
+    const ahora = new Date("2026-12-14T10:30:00Z");
+    const hace = (d: number) => new Date(ahora.getTime() - d * 86_400_000).toISOString();
+    expect(repetidaEnSieteDias(equipo, ahora, [{ ...equipo, abierta_en: hace(3) }])).toBe(true);
+    expect(repetidaEnSieteDias(equipo, ahora, [{ ...equipo, abierta_en: hace(8) }])).toBe(false);
+    expect(repetidaEnSieteDias(equipo, ahora, [{ stop_id: ATOCHA, elemento: "ASCEN-02-C", abierta_en: hace(1) }])).toBe(false);
+    const ef = efecto(equipo, modelo);
+    const p = prioridad(camposA, ef, { momento: { diaSemana: 1, minutos: 11 * 60 }, repetida: true });
+    expect(p.valor).toBe("1 - Crítico");
+    expect(p.mantenimiento).toBe(true);
+    expect(p.corto).toMatch(/repetida en 7 días → Crítico y aviso a mantenimiento/);
   });
 
   it("sin andén afectado, sin personas y sin riesgo, la prioridad es Moderado; con personas dentro, Alto", () => {
     const ef = efecto({ stop_id: ATOCHA, elemento: "ESCM-37" }, modelo);
     expect(ef.andenes_sin_acceso).toEqual([]);
-    expect(prioridad({ personas_dentro: "no", estado: "hace ruido" }, ef).valor).toBe("Moderado");
-    expect(prioridad({ personas_dentro: "si", estado: "parado" }, ef).valor).toBe("Alto");
-    expect(prioridad({ personas_dentro: "no", estado: "sale humo del motor" }, ef).valor).toBe("Alto");
+    expect(prioridad({ personas_dentro: "no", estado: "hace ruido" }, ef).valor).toBe("3 - Moderado");
+    expect(prioridad({ personas_dentro: "si", estado: "parado" }, ef).valor).toBe("2 - Alto");
+    expect(prioridad({ personas_dentro: "no", estado: "sale humo del motor" }, ef).valor).toBe("2 - Alto");
   });
 });
 
@@ -156,11 +188,11 @@ describe("viajerosAfectados", () => {
   const conAndenes = trayectos.map((t) => ({ ...t, andenes: andenesDelTrayecto(t, horario, modelo) }));
   const ahora = 7 * 60 + 41;
 
-  it("avisa a quien llega por la vía 6 (dos perfiles) y no a quien llega por la vía 8 (C-5 desde Leganés) ni por la 7", () => {
+  it("avisa a quien llega por la vía 6 (dos perfiles) y no a quien llega por la vía 7 (C-3 desde Aranjuez y desde Sol)", () => {
     const avisos = viajerosAfectados(averia, conAndenes, ahora);
     const ids = avisos.map((a) => a.trayecto_id).sort();
     expect(ids).toEqual(["getafe", "marta", "villaverde"]);
-    expect(ids).not.toContain("leganes");
+    expect(ids).not.toContain("aranjuez");
     expect(avisos.find((a) => a.trayecto_id === "villaverde")?.perfil).toBe("evito escaleras");
   });
 
@@ -175,7 +207,7 @@ describe("viajerosAfectados", () => {
 
   it("una escalera solo avisa a quien evita escaleras", () => {
     const esc = { id: "AV-2", stop_id: ATOCHA, elemento: "ESCM-37", tipo: "Escaleras mecánicas", efecto: efecto({ stop_id: ATOCHA, elemento: "ESCM-37" }, modelo), conecta: inventario.find((e) => e.codigo === "ESCM-37")?.conecta };
-    expect(viajerosAfectados(esc, conAndenes, ahora).map((a) => a.trayecto_id)).toEqual(["villaverde"]);
+    expect(viajerosAfectados(esc, conAndenes, ahora).map((a) => a.trayecto_id)).toEqual(["getafe", "villaverde"]);
   });
 });
 
@@ -235,10 +267,29 @@ describe("modelo de estaciones", () => {
 });
 
 describe("trayecto sin hora de tren", () => {
-  it("con la vía de llegada (Leganés, vía 8), comprueba ese andén: con el ASCEN-03-C averiado sigue teniendo camino", () => {
-    const leganes = trayectos.find((t) => t.id === "leganes")!;
-    const plan = planAlternativo(leganes, [{ stop_id: "18000", elemento: "ASCEN-03-C" }], horario, modelo, []);
+  it("con la vía de llegada (Aranjuez, C-3, vía 7), comprueba ese andén: con el ASCEN-03-C averiado sigue teniendo camino", () => {
+    const aranjuez = trayectos.find((t) => t.id === "aranjuez")!;
+    const plan = planAlternativo(aranjuez, [{ stop_id: "18000", elemento: "ASCEN-03-C" }], horario, modelo, []);
     expect(plan.tipo).toBe("sin_cambios");
-    expect(plan.pasos[0]).toMatch(/vía 8/);
+    expect(plan.pasos[0]).toMatch(/vía 7/);
+  });
+});
+
+describe("datos del plan", () => {
+  const marta = trayectos.find((t) => t.id === "marta")!;
+  const h = horario;
+  const m = modelo;
+
+  it("con IRIS consultado, cada ascensor dice que está en servicio, que lo confirma IRIS y a qué hora", () => {
+    const plan = planAlternativo(marta, [{ stop_id: "18000", elemento: "ASCEN-03-C" }], h, m, [], { irisConsultado: "7:41" });
+    const ascensores = (plan.datos ?? []).filter((d) => d.texto.startsWith("Ascensor"));
+    expect(ascensores.length).toBeGreaterThan(0);
+    expect(ascensores.at(-1)!.texto).toMatch(/^Ascensor de la vía 7 \(.+\) · en servicio · confirmado en IRIS · 7:41$/);
+  });
+
+  it("sin consulta a IRIS, el ascensor sale como «sin confirmar» y no como confirmado", () => {
+    const plan = planAlternativo(marta, [{ stop_id: "18000", elemento: "ASCEN-03-C" }], h, m, []);
+    const ascensores = (plan.datos ?? []).filter((d) => d.texto.startsWith("Ascensor"));
+    expect(ascensores.every((d) => !d.confirmado && d.texto.endsWith("sin confirmar"))).toBe(true);
   });
 });

@@ -7,7 +7,7 @@
 | Persona | Qué necesita | Qué cambia para ella |
 |---|---|---|
 | **Marta** (usuaria ficticia), en silla de ruedas, C-4 de Parla a Atocha | Saber antes de salir si su camino sin escalones funciona | Recibe en casa qué pasa, qué hacer y a qué hora llegará |
-| Personas mayores, con muletas, carrito o maletas («evito escaleras») | Lo mismo, también con escaleras mecánicas | Solo reciben avisos que les afectan |
+| Personas con discapacidad motriz, visual o auditiva, y quien evita escaleras (mayores, con muletas, carrito o maletas) | Lo mismo, también con escaleras mecánicas | Solo reciben avisos que les afectan |
 | **Operador del CAU** | Registrar bien y rápido | Revisa una propuesta comprobada en vez de teclear; responde lo que falte |
 | **Personal de estación** | Comunicar la avería | Nada: llama como hoy |
 

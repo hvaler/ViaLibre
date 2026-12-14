@@ -85,7 +85,7 @@ export interface VistaViajera {
   /** Aviso programado que aún no ha llegado («Te avisaremos a las 7:53»). */
   proximo: string | null;
   viajera: Escenario["viajera"];
-  plan: PlanUI & { tipo: string; tabFalla: string | null };
+  plan: PlanUI & { tipo: string; tabFalla: string | null; datos: { texto: string; confirmado: boolean }[] };
   esquemas: EsquemaEstacion[];
   fuentes: string;
   origen: "directo" | "respuesta guardada";

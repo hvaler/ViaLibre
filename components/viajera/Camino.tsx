@@ -86,6 +86,25 @@ export function Camino({ vista, volver, siguiente, textoSiguiente, pie, cabecera
             ))}
           </ol>
 
+          {p.datos.length > 0 && (
+            <section className="card" aria-labelledby="datos-t" style={{ padding: "12px 14px" }}>
+              <h2 id="datos-t" style={{ margin: "0 0 6px", fontSize: 18 }}>
+                Datos que usamos
+              </h2>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 6 }}>
+                {p.datos.map((d) => (
+                  <li key={d.texto} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+                    <Icono nombre={d.confirmado ? "escudoOk" : "aviso"} tam={20} color={d.confirmado ? "#44846B" : undefined} style={{ flex: "none", marginTop: 2 }} />
+                    <span>
+                      <span className="sr">{d.confirmado ? "Confirmado: " : "Sin confirmar: "}</span>
+                      {d.texto}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <span className="sup" style={{ alignSelf: "flex-start" }}>
               {p.supuesto}

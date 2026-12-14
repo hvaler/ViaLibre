@@ -1,10 +1,10 @@
 {
   "nota": "Usuarios ficticios: los 5 trayectos guardados de la pantalla 3 de la maqueta. Nombres y horas de salida de casa inventados para la demo.",
   "trayectos": [
-    { "id": "marta", "nombre": "Marta (ficticia)", "origen": "37012", "destino": "18000", "linea": "C-4", "sale": "7:55", "sale_de_casa": "7:45", "perfil": "sin escalones", "ficticio": true },
-    { "id": "getafe", "nombre": "Usuario ficticio 2", "origen": "37002", "destino": "18000", "linea": "C-4", "sale": "8:12", "sale_de_casa": "8:01", "perfil": "sin escalones", "ficticio": true },
-    { "id": "villaverde", "nombre": "Usuario ficticio 3", "origen": "37001", "destino": "18000", "linea": "C-4", "sale": "8:25", "sale_de_casa": "8:14", "perfil": "evito escaleras", "ficticio": true },
-    { "id": "leganes", "nombre": "Usuario ficticio 4", "origen": "35001", "destino": "18000", "linea": "C-5", "sale_de_casa": "8:00", "perfil": "sin escalones", "via_llegada": 8, "ficticio": true },
-    { "id": "sol", "nombre": "Usuario ficticio 5", "origen": "18101", "destino": "18000", "linea": "C-3", "sale_de_casa": "8:10", "perfil": "sin escalones", "via_llegada": 7, "ficticio": true }
+    { "id": "marta", "nombre": "Marta (ficticia)", "origen": "37012", "destino": "18000", "linea": "C-4", "sale": "7:55", "sale_de_casa": "7:45", "perfil": "sin escalones", "necesita": ["sin escalones"], "ficticio": true },
+    { "id": "getafe", "nombre": "Usuario ficticio 2", "origen": "37002", "destino": "18000", "linea": "C-4", "sale": "8:12", "sale_de_casa": "8:01", "perfil": "evito escaleras", "necesita": ["evita escaleras"], "ficticio": true },
+    { "id": "villaverde", "nombre": "Usuario ficticio 3", "origen": "37001", "destino": "18000", "linea": "C-4", "sale": "8:25", "sale_de_casa": "8:14", "perfil": "evito escaleras", "necesita": ["evita escaleras", "avisos visuales"], "ficticio": true },
+    { "id": "aranjuez", "nombre": "Usuario ficticio 4", "origen": "60200", "destino": "18000", "linea": "C-3", "sale_de_casa": "7:50", "perfil": "sin escalones", "necesita": ["sin escalones"], "via_llegada": 7, "ficticio": true },
+    { "id": "sol", "nombre": "Usuario ficticio 5", "origen": "18101", "destino": "18000", "linea": "C-3", "sale_de_casa": "8:10", "perfil": "sin escalones", "necesita": ["sin escalones", "avisos por voz"], "via_llegada": 7, "ficticio": true }
   ]
 }

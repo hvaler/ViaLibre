@@ -136,7 +136,7 @@ export function DemoProvider({ lineas, instantaneas, children }: { lineas: Linea
     let vista: VistaClasificacion | null = null;
     let aviso: string | null = null;
     try {
-      const r = await accionClasificar({ transcripcion: e.transcripcion, averias: e.averias });
+      const r = await accionClasificar({ transcripcion: e.transcripcion, averias: e.averias, hora: escenarioDemo(e.escenario).llamada.hora });
       if (r.ok) vista = r.dato;
       else if (delEscenario(e.transcripcion)) { vista = inst.clasificacion; aviso = `${r.error} Se usa la respuesta guardada.`; }
       else setError(r.error);

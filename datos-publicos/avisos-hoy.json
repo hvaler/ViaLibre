@@ -1,25 +1,34 @@
 {
-  "fecha_feed": "2026-12-14T10:45:45",
+  "fecha_feed": "2026-12-14T13:01:46",
   "origen": "en directo",
-  "avisos_totales": 71,
+  "avisos_totales": 69,
   "avisos_ascensores_escaleras": 33,
   "con_estacion": 23,
   "sin_estacion": 10,
-  "madrid": 6,
+  "madrid": 7,
   "dicen_via_o_anden": 27,
   "dicen_sentido": 13,
-  "formatos_distintos": 8,
+  "formatos_distintos": 9,
   "formatos": {
     "Bilingüe euskera // castellano": 10,
-    "«Ascensor de la estación X, sentido Y de vía N»": 8,
+    "«Ascensor de la estación X, sentido Y de vía N»": 7,
     "«Ascensor de la estación X, con acceso a vía N, sentido Y»": 5,
     "«Actualmente, por motivos técnicos, el ascensor …»": 4,
     "«Renfe Cercanías Málaga informa que …»": 3,
+    "otro: ascensor no 2 de la estacion de pozuelo ": 1,
     "«ASCENSOR N CON ACCESO A …» (mayúsculas)": 1,
     "«Ascensor vía N de la estación X»": 1,
     "otro: ascensor de la estacion de alfafar- bene": 1
   },
   "avisos": [
+    {
+      "id": "AVISO_532434",
+      "estación": "Pozuelo",
+      "madrid": true,
+      "dice_via": true,
+      "dice_sentido": true,
+      "texto": "ASCENSOR Nº 2 DE LA ESTACION DE POZUELO ESTA FUERA DE SERVICIO.VIA 2 SENTIDO VILLALBA."
+    },
     {
       "id": "AVISO_532417",
       "estación": "Madrid-Villaverde Bajo",
@@ -131,14 +140,6 @@
       "dice_via": true,
       "dice_sentido": false,
       "texto": "Renfe Cercanías Málaga informa que el andén 1 de la estación de Guadalhorce no es accesible temporalmente para PMR por avería de ascensor. Rogamos disculpen las molestias."
-    },
-    {
-      "id": "AVISO_531786",
-      "estación": "Gandia",
-      "madrid": false,
-      "dice_via": true,
-      "dice_sentido": true,
-      "texto": "Ascensor de la estación de Sueca, sentido València de vía 2, se encuentra fuera de servicio. Disculpen las molestias."
     },
     {
       "id": "AVISO_531530",

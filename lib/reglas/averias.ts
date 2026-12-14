@@ -155,15 +155,72 @@ export function efecto(averia: { stop_id: string; elemento: string }, modelo: Mo
 
 const RIESGO = /\b(humo|fuego|incendio|chispa\w*|olor a quemado|riesgo|peligro\w*|herid\w*|caid\w*|cayo|golpe\w*|inund\w*|agua|cristal roto)\b/;
 
-export const REGLA_PRIORIDAD = "Regla de M2 (simulada): Alto si hay personas atrapadas, riesgo o un andén sin acceso; si no, Moderado.";
+export const REGLA_PRIORIDAD =
+  "Regla simulada (Renfe autorizó simularla): 2 - Alto si hay personas atrapadas, riesgo o un andén sin acceso sin escalones; " +
+  "si además corta el acceso sin escalones y empieza en hora punta de día laborable (6:00–9:59 o 17:00–19:59) o el mismo " +
+  "equipo (estación + código) tuvo otra avería en los 7 días anteriores, 1 - Crítico (con aviso a mantenimiento si se repite); " +
+  "si no, 3 - Moderado.";
 
-/** La regla de prioridad de M2. */
-export function prioridad(campos: Pick<CamposLlamada, "personas_dentro" | "estado">, ef: Pick<Efecto, "andenes_sin_acceso">): PrioridadCalculada {
+/** Día de la semana (0 = domingo … 6 = sábado) y minutos desde las 0:00, hora de Madrid. */
+export interface Momento { diaSemana: number; minutos: number }
+
+/** Hora punta de día laborable: de lunes a viernes, 6:00–9:59 o 17:00–19:59. */
+export function esHoraPunta(m: Momento): boolean {
+  const laborable = m.diaSemana >= 1 && m.diaSemana <= 5;
+  return laborable && ((m.minutos >= 6 * 60 && m.minutos < 10 * 60) || (m.minutos >= 17 * 60 && m.minutos < 20 * 60));
+}
+
+export const DIAS_REPETICION = 7;
+
+/** ¿El mismo equipo (estación + código) tuvo otra avería abierta en los 7 días anteriores a `instante`? */
+export function repetidaEnSieteDias(
+  equipo: { stop_id: string; elemento: string },
+  instante: Date,
+  historial: { stop_id: string; elemento: string; abierta_en: string }[],
+): boolean {
+  const fin = instante.getTime();
+  const inicio = fin - DIAS_REPETICION * 24 * 3_600_000;
+  return historial.some((h) => {
+    const t = new Date(h.abierta_en).getTime();
+    return h.stop_id === equipo.stop_id && h.elemento === equipo.elemento && t < fin && t >= inicio;
+  });
+}
+
+/**
+ * La regla de prioridad. «Corta el acceso sin escalones» = algún andén se queda sin camino sin escalones (efecto).
+ * `corto` es la regla en una línea para la pantalla: «Andén sin acceso → Alto · hora punta → Crítico».
+ */
+export function prioridad(
+  campos: Pick<CamposLlamada, "personas_dentro" | "estado">,
+  ef: Pick<Efecto, "andenes_sin_acceso">,
+  contexto: { momento?: Momento; repetida?: boolean } = {},
+): PrioridadCalculada {
   const motivos: string[] = [];
-  if (campos.personas_dentro === "si") motivos.push("Hay personas atrapadas.");
-  if (RIESGO.test(normalizar(campos.estado))) motivos.push(`Riesgo: «${campos.estado}».`);
+  const cortos: string[] = [];
+  if (campos.personas_dentro === "si") { motivos.push("Hay personas atrapadas."); cortos.push("personas dentro"); }
+  if (RIESGO.test(normalizar(campos.estado))) { motivos.push(`Riesgo: «${campos.estado}».`); cortos.push("riesgo"); }
   for (const a of ef.andenes_sin_acceso) motivos.push(`${a.nombre} se queda sin acceso sin escalones.`);
-  return { valor: motivos.length ? "Alto" : "Moderado", motivos: motivos.length ? motivos : ["Ni personas atrapadas, ni riesgo, ni andén sin acceso."], regla: REGLA_PRIORIDAD };
+  const sinAcceso = ef.andenes_sin_acceso.length > 0;
+  if (sinAcceso) cortos.push("andén sin acceso");
+  if (!motivos.length) {
+    return { valor: "3 - Moderado", motivos: ["Ni personas atrapadas, ni riesgo, ni andén sin acceso."], regla: REGLA_PRIORIDAD, corto: "Sin personas, riesgo ni andén sin acceso → Moderado", mantenimiento: false };
+  }
+  const may = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  let corto = `${may(cortos.join(" y "))} → Alto`;
+  let valor: PrioridadCalculada["valor"] = "2 - Alto";
+  let mantenimiento = false;
+  if (sinAcceso && contexto.momento && esHoraPunta(contexto.momento)) {
+    valor = "1 - Crítico";
+    motivos.push("Empieza en hora punta de día laborable.");
+    corto += " · hora punta → Crítico";
+  }
+  if (sinAcceso && contexto.repetida) {
+    valor = "1 - Crítico";
+    mantenimiento = true;
+    motivos.push(`El mismo equipo tuvo otra avería en los ${DIAS_REPETICION} días anteriores: aviso a mantenimiento.`);
+    corto += ` · repetida en ${DIAS_REPETICION} días → Crítico y aviso a mantenimiento`;
+  }
+  return { valor, motivos, regla: REGLA_PRIORIDAD, corto, mantenimiento };
 }
 
 /** Horas sin cambios a partir de las cuales una avería abierta requiere revisión. */

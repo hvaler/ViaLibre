@@ -153,8 +153,8 @@
     },
     "prioridad": {
       "sinPersonas": {
-        "valor": "2 - Alto",
-        "regla": "andén sin acceso → Alto"
+        "valor": "1 - Crítico",
+        "regla": "Andén sin acceso → Alto · hora punta → Crítico"
       },
       "conPersonas": {
         "valor": "1 - Crítico",
@@ -258,7 +258,7 @@
         }
       }
     ],
-    "privacidad": "Solo guardamos «necesito acceso sin escalones» o «evito escaleras», el trayecto y la hora."
+    "privacidad": "Solo guardamos lo que eliges, tu trayecto y la hora."
   },
   "elementos": {
     "titulo": "Elevadores en las estaciones del trayecto",

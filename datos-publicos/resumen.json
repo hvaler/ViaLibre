@@ -1,11 +1,11 @@
 {
-  "generado": "2026-12-14T10:46:04",
+  "generado": "2026-12-14T13:01:58",
   "fuentes": {
     "incidencias": "Excel de incidencias de Cercanías, noviembre de 2026 (facilitado por Renfe al equipo; no se publica)",
     "inventario": "Inventario de ascensores de Renfe (PDF facilitado al equipo; no se publica)",
     "gtfs": "GTFS de Renfe Cercanías (data.renfe.com, CC BY 4.0), descargado el 2026-12-14",
     "crtm": "CRTM M5_Red capa 0 (Powered by CRTM), datos del 2026-05-29",
-    "gtfsrt": "GTFS-RT de Renfe, alerts.json, 2026-12-14T10:45:45"
+    "gtfsrt": "GTFS-RT de Renfe, alerts.json, 2026-12-14T13:01:46"
   },
   "incidencias_total": 4089,
   "por_categoria": {

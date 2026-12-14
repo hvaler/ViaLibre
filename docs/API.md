@@ -12,7 +12,7 @@ clave del operador: lo hacen las Server Actions desde el servidor.
 | `POST /api/averias/{id}/cerrar` | Cierra la avería y prepara «Vía libre» para quien recibió el aviso | Ídem |
 | `GET /api/averias` | Averías con su estado (`abierta`, `requiere_revision`, `cerrada`) | Ninguna |
 | `GET /api/avisos` | Avisos de Vía Libre y avisos oficiales de Renfe (GTFS-RT) | Ninguna |
-| `GET /api/trayectos/{id}/plan` | Plan alternativo y «¿Llegaré?» de un trayecto ficticio (`marta`, `getafe`, `villaverde`, `leganes`, `sol`) | Ninguna |
+| `GET /api/trayectos/{id}/plan` | Plan alternativo y «¿Llegaré?» de un trayecto ficticio (`marta`, `getafe`, `villaverde`, `aranjuez`, `sol`) | Ninguna |
 | `GET /api/estaciones/{stop_id}/accesibilidad` | GTFS, CRTM, andenes con o sin camino sin escalones y avisos | Ninguna |
 | `GET /api/gtfsrt/alerts.json` | Averías confirmadas como GTFS-RT Service Alerts estructuradas | Ninguna |
 

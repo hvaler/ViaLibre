@@ -24,7 +24,7 @@
 
 ## Personas ficticias
 
-Todas las personas usuarias de la demo son ficticias (Marta, Getafe-Centro, Villaverde Alto, Leganés, Sol). Las
+Todas las personas usuarias de la demo son ficticias (Marta, Getafe-Centro, Villaverde Alto, Aranjuez, Sol). Las
 pantallas lo dicen con la etiqueta «Usuarios ficticios».
 
 ## RGPD

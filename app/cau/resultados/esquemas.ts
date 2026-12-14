@@ -41,6 +41,17 @@ export const Prioridad = z.object({
     registradas_moderado: z.number().int(),
     alto_con_regla_via_libre: z.number().int(),
   }),
+  critica_piloto: z
+    .object({
+      filtro: z.string(),
+      sin_acceso: z.number().int(),
+      registradas_moderado: z.number().int(),
+      en_hora_punta: z.number().int(),
+      repetidas_7_dias: z.number().int(),
+      criticas: z.number().int(),
+      altas: z.number().int(),
+    })
+    .optional(),
 });
 export type Prioridad = z.infer<typeof Prioridad>;
 

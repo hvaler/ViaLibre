@@ -87,6 +87,7 @@ export function Resultados({ e, a }: { e: Escenario; a: Analisis }) {
   const r = e.resultados;
   const s = a.resumen;
   const p = a.prioridad?.cifras_pitch;
+  const cp = a.prioridad?.critica_piloto;
   const av = a.avisos;
   const comprobamos = r.hoy.find((h) => h.icono === "escudo");
 
@@ -150,7 +151,22 @@ export function Resultados({ e, a }: { e: Escenario; a: Analisis }) {
         </div>
 
         <section className="card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 12 }}>
-          {p ? (
+          {cp ? (
+            <>
+              <p style={{ margin: 0, fontSize: 24, lineHeight: 1.35, fontWeight: 700 }}>
+                De {num(cp.sin_acceso)} averías que dejaron un andén sin acceso, {num(cp.registradas_moderado)} se registraron como moderadas. Con la
+                regla de Vía Libre todas son al menos altas, y {num(cp.criticas)} son críticas.
+              </p>
+              <p style={{ margin: 0 }}>
+                {num(cp.en_hora_punta)} empezaron en hora punta de día laborable y {num(cp.repetidas_7_dias)} se repitieron en el mismo equipo en
+                menos de 7 días (algunas cumplen las dos cosas).
+              </p>
+              <span className="sup" style={{ alignSelf: "flex-start" }}>
+                Regla simulada
+              </span>
+              <Fuente texto={`${cp.filtro} (prioridad.json)`} />
+            </>
+          ) : p ? (
             <>
               <p style={{ margin: 0, fontSize: 24, lineHeight: 1.35, fontWeight: 700 }}>
                 De {num(p.averias_sin_escalones_madrid)} averías que dejaron un andén sin acceso, {num(p.registradas_moderado)} se registraron como

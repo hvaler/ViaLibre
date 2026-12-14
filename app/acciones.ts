@@ -51,7 +51,7 @@ function mal(e: z.ZodError): { ok: false; error: string } {
 
 // ---------- Clasificar (paso 1 → 2, y la llamada de cierre del paso 4) ----------
 
-const EntradaClasificar = z.object({ transcripcion: z.string().trim().min(5, "La transcripción está vacía.").max(LONGITUD_MAXIMA), averias: Averias });
+const EntradaClasificar = z.object({ transcripcion: z.string().trim().min(5, "La transcripción está vacía.").max(LONGITUD_MAXIMA), averias: Averias, hora: Hora.optional() });
 
 export async function accionClasificar(entrada: z.input<typeof EntradaClasificar>): Promise<Resultado<VistaClasificacion>> {
   const p = EntradaClasificar.safeParse(entrada);
@@ -60,7 +60,7 @@ export async function accionClasificar(entrada: z.input<typeof EntradaClasificar
   if (bloqueo) return { ok: false, error: bloqueo };
   const abiertas = p.data.averias.filter((x) => !x.cerrada).map((x) => x.averia);
   try {
-    return { ok: true, dato: await vistaClasificacion(p.data.transcripcion, abiertas) };
+    return { ok: true, dato: await vistaClasificacion(p.data.transcripcion, abiertas, { hora: p.data.hora, historial: p.data.averias.map((x) => x.averia) }) };
   } catch (e) {
     return { ok: false, error: `No se pudo clasificar: ${(e as Error).message}` };
   }

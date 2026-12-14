@@ -124,7 +124,7 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 | Función | Regla |
 |---|---|
 | `comprobarAveria` | La estación existe en el GTFS; el `ASCEN` existe en el inventario de esa estación; la tipología es de Renfe; no hay avería abierta del mismo ascensor; los campos con confianza baja pasan a «por confirmar» |
-| `prioridad` | **Simulada** (Renfe autorizó simularla): Alta si hay personas atrapadas, riesgo eléctrico o de seguridad, o la estación o el andén quedan sin acceso; Moderada en el resto. Validada en M2 contra la prioridad real del Excel |
+| `prioridad` | **Simulada** (Renfe autorizó simularla), en `lib/reglas/averias.ts`: **2 - Alto** como mínimo si deja sin acceso sin escalones (ascensor, plataforma o rampa), hay personas dentro o riesgo; **1 - Crítico** si además empieza en hora punta de día laborable (6:00–9:59 o 17:00–19:59) o el mismo equipo (estación + código) tuvo otra avería en los 7 días anteriores (en ese caso, también aviso a mantenimiento); **3 - Moderado** en el resto. El motivo se ve en pantalla («Andén sin acceso → Alto · hora punta → Crítico»). En noviembre, 76 de las 124 averías sin acceso de Cercanías Madrid habrían sido críticas (`datos-publicos/prioridad.json`) |
 | `itinerarioAccesible` | Búsqueda en anchura (BFS) en el grafo de la estación sin el ascensor averiado → pasos en texto |
 | `efecto` | Qué andenes se quedan sin camino sin escalones calle ↔ andén con los ascensores que funcionan |
 | `planAlternativo` | (1) Camino dentro de la estación; (2) otro tren que llegue al mismo destino por otro andén con ascensor, con transbordo ≥ 5 min en una estación del modelo sin avería abierta ni aviso oficial y **tren accesible** según el GTFS (Marta: sigue hasta Sol y vuelve en la C-3 de las 8:32, que entra por la vía 7; el C-4 de las 8:29 se descarta: 2 min); (3) estación accesible más cercana de la misma línea (GTFS `wheelchair_boarding`); siempre «Pedir asistencia» |
@@ -173,7 +173,7 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 
 **Operador del CAU (escritorio):**
 - Se puede usar entero con teclado.
-- Una sola pregunta cada vez, con el motivo («No lo ha dicho. Si hay alguien dentro, la prioridad sube a Alta»).
+- Una sola pregunta cada vez, con el motivo («No lo ha dicho. Si hay alguien dentro, la prioridad sube a Crítico»).
 - El botón de registro está bloqueado y dice por qué.
 - Se puede deshacer. La persona siempre ve qué propone la IA y qué ha comprobado el código.
 
@@ -312,6 +312,9 @@ DemoProvider (sessionStorage) ──►  app/acciones.ts  ("use server", zod, l�
   el servidor con las respuestas guardadas del modelo (`datos/demo/respuestas-modelo.json`), y lo dice («Respuesta
   guardada»).
 - **Clasificación (pantalla 2):** filas con su comprobación (ok, supuesto, duda, error), efecto y prioridad por regla.
+- **Transparencia del plan:** cada alternativa lista los datos que usa y de cuándo («Ascensor de la vía 7 · en servicio ·
+  confirmado en IRIS · 7:41»; trenes «accesible según el horario oficial de Renfe»). Lo no confirmado dice «sin
+  confirmar» y el viaje no se da por accesible.
   Las dudas son preguntas; «Registrar en IRIS · simulado» no se activa hasta responderlas. En el cierre, si el modelo
   duda («¿se refiere a ASCEN-03-C?»), la persona lo confirma antes de «Confirmar cierre».
 - **Avisos:** la regla del andén (`viajerosAfectados`) y la del cambio de plan (`avisosPorCambioDePlan`: si tu plan

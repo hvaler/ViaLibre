@@ -50,6 +50,11 @@ export function Viajeros({ viajeros, ci, siguiente, origen, aviso }: { viajeros:
                 <div className="tray">
                   {t.origen} → {t.destino} <Linea id={t.linea} /> {t.sale}
                 </div>
+                {t.necesita && t.necesita.length > 0 && (
+                  <div>
+                    <strong>Necesita:</strong> {t.necesita.join(" · ")}
+                  </div>
+                )}
                 {t.necesidad && <div className="muted">{t.necesidad}</div>}
                 {t.plan && (
                   <div>
