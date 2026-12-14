@@ -17,13 +17,15 @@
 
 Horas del GTFS de Renfe del lunes 14/12:
 
-1. 7:38 · El jefe de estación de Atocha llama al CAU: el ascensor 3, el de la vía 6, no rearma.
-2. 7:41 · El operador responde «no hay nadie dentro» y registra en IRIS · simulado.
-3. 7:41 · Marta, en casa (sale a las 7:45), recibe: «El ascensor de tu andén en Atocha (vía 6) no funciona. Sigue
+1. 7:33–7:37 · Cuatro viajeros marcan en Pulso (simulado) que el ascensor no funciona. Con 3 o más, Vía Libre prepara
+   la alternativa, pero no la envía.
+2. 7:38 · El jefe de estación de Atocha llama al CAU: el ascensor 3, el de la vía 6, no rearma.
+3. 7:41 · El operador responde «no hay nadie dentro» y registra en IRIS · simulado. IRIS gana a Pulso: una sola avería, y ahora sí se avisa.
+4. 7:41 · Marta, en casa (sale a las 7:45), recibe: «El ascensor de tu andén en Atocha (vía 6) no funciona. Sigue
    hasta Sol y vuelve en la C-3 de las 8:32. Llegas a las 8:37, 14 minutos más tarde.»
-4. 8:37 · Llega a Atocha por la vía 7, cuyo ascensor funciona. Sin Vía Libre se habría enterado a las 8:23 en el
+5. 8:37 · Llega a Atocha por la vía 7, cuyo ascensor funciona. Sin Vía Libre se habría enterado a las 8:23 en el
    andén.
-5. 11:20 · La estación llama: «El 3 ya funciona». El operador confirma el cierre y Marta recibe «Vía libre».
+6. 11:20 · La estación llama: «El 3 ya funciona». El operador confirma el cierre y Marta recibe «Vía libre».
 
 ![Secuencia de la avería](diagramas/secuencia-averia.svg)
 

@@ -126,39 +126,42 @@ def arquitectura():
 
 
 def secuencia():
-    actores = ["Personal de estación", "Operador del CAU", "Vía Libre (servidor)", "Groq", "App de Marta"]
-    xs = [120, 360, 600, 840, 1080]
+    actores = ["Viajeros · Pulso", "Personal de estación", "Operador del CAU", "Vía Libre (servidor)", "Groq", "App de Marta"]
+    xs = [100, 300, 500, 700, 900, 1100]
     s = Svg(1200, 700, "Secuencia de una avería, escenario A",
-            "A las 7:38 el jefe de estación de Atocha llama al CAU. El operador pulsa Clasificar; el servidor pide los "
+            "Entre las 7:33 y las 7:37, cuatro viajeros marcan en Pulso (simulado) que el ascensor no funciona; con tres "
+            "o más, Vía Libre prepara la alternativa sin enviarla. A las 7:38 el jefe de estación de Atocha llama al CAU. El operador pulsa Clasificar; el servidor pide los "
             "campos a Groq y los comprueba con las reglas. El operador responde que no hay nadie dentro y registra a las "
-            "7:41. Vía Libre avisa a Marta a las 7:41 con las tres respuestas: sigue hasta Sol y vuelve en la C-3, llega "
+            "7:41 en IRIS, que gana a Pulso sin duplicar la avería. Solo entonces Vía Libre avisa a Marta a las 7:41 con las tres respuestas: sigue hasta Sol y vuelve en la C-3, llega "
             "a las 8:37. A las 11:20 la estación llama para decir que el ascensor funciona; el operador confirma el "
             "cierre y Marta recibe Vía libre.")
     for x, a in zip(xs, actores):
-        s.p.append(f'  <rect x="{x - 100}" y="20" width="200" height="44" rx="8" fill="{MORADO}"/>')
+        s.p.append(f'  <rect x="{x - 92}" y="20" width="184" height="44" rx="8" fill="{MORADO}"/>')
         s.texto(x, 48, a, 16, 700, "#FFFFFF", "middle")
-        s.linea(f"M{x} 64 V680", BORDE, 2)
+        s.linea(f"M{x} 64 V650", BORDE, 2)
     filas = [
-        (0, 1, "7:38 · «El ascensor 3, el del andén de la vía 6, se ha quedado parado»"),
-        (1, 2, "7:38 · Clasificar (Server Action)"),
-        (2, 3, "Transcripción como dato → campos (salida estricta)"),
-        (3, 2, "Campos propuestos: Atocha, ascensor 3, vía 6"),
-        (2, 1, "Comprobaciones con reglas · «¿Hay alguien dentro?»"),
-        (1, 2, "7:41 · «No» · Registrar en IRIS · simulado"),
-        (2, 4, "7:41 · Aviso: qué pasa, qué hacer, ¿llegaré? (8:37)"),
-        (0, 1, "11:20 · «El 3 ya funciona»"),
-        (1, 2, "11:20 · Clasificar la llamada · Confirmar cierre"),
-        (2, 4, "11:20 · «Vía libre: el ascensor de tu andén ya funciona»"),
+        (0, 3, "7:33–7:37 · 4 viajeros marcan el ascensor 3 (Pulso · simulado)"),
+        (3, 2, "Validada (3 o más): alternativa preparada, sin enviar"),
+        (1, 2, "7:38 · «El ascensor 3, el del andén de la vía 6, se ha quedado parado»"),
+        (2, 3, "7:38 · Clasificar (Server Action)"),
+        (3, 4, "Transcripción como dato → campos (salida estricta)"),
+        (4, 3, "Campos propuestos: Atocha, ascensor 3, vía 6"),
+        (3, 2, "Comprobaciones con reglas · «¿Hay alguien dentro?»"),
+        (2, 3, "7:41 · «No» · Registrar en IRIS · simulado (gana a Pulso)"),
+        (3, 5, "7:41 · Confirmada en IRIS → aviso: qué pasa, qué hacer, ¿llegaré? (8:37)"),
+        (1, 2, "11:20 · «El 3 ya funciona»"),
+        (2, 3, "11:20 · Clasificar la llamada · Confirmar cierre"),
+        (3, 5, "11:20 · «Vía libre: el ascensor de tu andén ya funciona»"),
     ]
     for i, (de, a, t) in enumerate(filas):
-        y = 100 + i * 56
+        y = 100 + i * 46
         x1, x2 = xs[de], xs[a]
         ajuste = -6 if x2 > x1 else 6
         s.flecha(f"M{x1} {y} H{x2 + ajuste}")
         izq = min(x1, x2)
         s.texto(izq + 12, y - 10, t, 14, 600 if t[0].isdigit() else 400)
     s.p.append(f'  <rect x="20" y="660" width="760" height="30" rx="6" fill="{NEUTRO}"/>')
-    s.texto(32, 680, "Ninguna flecha del modelo registra, avisa ni cierra: lo hace la persona en el CAU.", 14, 600)
+    s.texto(32, 680, "Ni el modelo ni Pulso registran, avisan ni cierran: lo hace la persona en el CAU, con IRIS.", 14, 600)
     s.guardar("secuencia-averia.svg")
 
 
@@ -167,9 +170,14 @@ def recorrido():
             "Marta coge la C-4 en Parla a las 7:55. Su llegada habitual es Atocha a las 8:23 por la vía 6, cuyo ascensor "
             "está averiado. Vía Libre le propone seguir hasta Sol (8:27), cambiar de vía en el mismo andén y volver en "
             "la C-3 de las 8:32, que entra en Atocha por la vía 7, con ascensor en servicio, a las 8:37: 14 minutos más "
-            "tarde. Horario del GTFS de Renfe del 14/12.")
+            "tarde. Antes, entre las 7:33 y las 7:37, cuatro viajeros marcan la avería en Pulso (simulado): se prepara la "
+            "alternativa, pero el aviso a Marta solo sale a las 7:41, cuando el CAU la confirma en IRIS. "
+            "Horario del GTFS de Renfe del 14/12.")
     s.texto(40, 50, "Marta (usuaria ficticia) · necesita acceso sin escalones · C-4 de Parla de las 7:55", 18, 700)
     s.texto(40, 76, "Horas del GTFS de Renfe del lunes 14/12 · asignación de ascensores a andenes supuesta (sin plano oficial)", 14, 400, TX2)
+    s.p.append(f'  <rect x="40" y="96" width="1120" height="64" rx="10" fill="#FFFFFF" stroke="{MORADO_M}" stroke-width="2" stroke-dasharray="6 4"/>')
+    s.texto(56, 122, "7:33–7:37 · Pulso (simulado): 4 viajeros marcan que el ascensor de la vía 6 no funciona", 16, 700)
+    s.texto(56, 146, "Con 3 o más se prepara la alternativa de Marta, sin enviarla. Los viajeros lo ven primero; el personal lo confirma.", 14, 400, TX2)
     y = 220
     s.linea(f"M120 {y} H760", C4, 10)
     s.texto(440, y - 22, "C-4", 18, 700, C4)
@@ -196,7 +204,7 @@ def recorrido():
     s.texto(576, y2 + 16, "✓ ascensor en servicio", 14, 600)
     s.flecha(f"M800 {y2} H806", VERDE, 3, marcador="flecha-v")
     s.p.append(f'  <rect x="40" y="{y2 - 40}" width="480" height="80" rx="10" fill="{NEUTRO}"/>')
-    s.texto(56, y2 - 10, "Aviso a las 7:41, en casa (sale a las 7:45)", 16, 700)
+    s.texto(56, y2 - 10, "Aviso a las 7:41, confirmado en IRIS (sale a las 7:45)", 16, 700)
     s.texto(56, y2 + 16, "Llega a las 8:37: 14 minutos más tarde, sin quedarse atrapada", 14)
     s.guardar("recorrido.svg")
 

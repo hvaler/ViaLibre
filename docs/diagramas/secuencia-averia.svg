@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
   <title id="t">Secuencia de una avería, escenario A</title>
-  <desc id="d">A las 7:38 el jefe de estación de Atocha llama al CAU. El operador pulsa Clasificar; el servidor pide los campos a Groq y los comprueba con las reglas. El operador responde que no hay nadie dentro y registra a las 7:41. Vía Libre avisa a Marta a las 7:41 con las tres respuestas: sigue hasta Sol y vuelve en la C-3, llega a las 8:37. A las 11:20 la estación llama para decir que el ascensor funciona; el operador confirma el cierre y Marta recibe Vía libre.</desc>
+  <desc id="d">Entre las 7:33 y las 7:37, cuatro viajeros marcan en Pulso (simulado) que el ascensor no funciona; con tres o más, Vía Libre prepara la alternativa sin enviarla. A las 7:38 el jefe de estación de Atocha llama al CAU. El operador pulsa Clasificar; el servidor pide los campos a Groq y los comprueba con las reglas. El operador responde que no hay nadie dentro y registra a las 7:41 en IRIS, que gana a Pulso sin duplicar la avería. Solo entonces Vía Libre avisa a Marta a las 7:41 con las tres respuestas: sigue hasta Sol y vuelve en la C-3, llega a las 8:37. A las 11:20 la estación llama para decir que el ascensor funciona; el operador confirma el cierre y Marta recibe Vía libre.</desc>
   <defs>
     <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#40474E"/>
@@ -10,41 +10,48 @@
     </marker>
   </defs>
   <rect width="1200" height="700" fill="#FFFFFF"/>
-  <rect x="20" y="20" width="200" height="44" rx="8" fill="#5B064B"/>
-  <text x="120" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Personal de estación</text>
-  <path d="M120 64 V680" stroke="#E5ECF1" stroke-width="2" fill="none"/>
-  <rect x="260" y="20" width="200" height="44" rx="8" fill="#5B064B"/>
-  <text x="360" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Operador del CAU</text>
-  <path d="M360 64 V680" stroke="#E5ECF1" stroke-width="2" fill="none"/>
-  <rect x="500" y="20" width="200" height="44" rx="8" fill="#5B064B"/>
-  <text x="600" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Vía Libre (servidor)</text>
-  <path d="M600 64 V680" stroke="#E5ECF1" stroke-width="2" fill="none"/>
-  <rect x="740" y="20" width="200" height="44" rx="8" fill="#5B064B"/>
-  <text x="840" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Groq</text>
-  <path d="M840 64 V680" stroke="#E5ECF1" stroke-width="2" fill="none"/>
-  <rect x="980" y="20" width="200" height="44" rx="8" fill="#5B064B"/>
-  <text x="1080" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">App de Marta</text>
-  <path d="M1080 64 V680" stroke="#E5ECF1" stroke-width="2" fill="none"/>
-  <path d="M120 100 H354" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
-  <text x="132" y="90" font-size="14" font-weight="600" fill="#0D0F12">7:38 · «El ascensor 3, el del andén de la vía 6, se ha quedado parado»</text>
-  <path d="M360 156 H594" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
-  <text x="372" y="146" font-size="14" font-weight="600" fill="#0D0F12">7:38 · Clasificar (Server Action)</text>
-  <path d="M600 212 H834" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
-  <text x="612" y="202" font-size="14" font-weight="400" fill="#0D0F12">Transcripción como dato → campos (salida estricta)</text>
-  <path d="M840 268 H606" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
-  <text x="612" y="258" font-size="14" font-weight="400" fill="#0D0F12">Campos propuestos: Atocha, ascensor 3, vía 6</text>
-  <path d="M600 324 H366" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
-  <text x="372" y="314" font-size="14" font-weight="400" fill="#0D0F12">Comprobaciones con reglas · «¿Hay alguien dentro?»</text>
-  <path d="M360 380 H594" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
-  <text x="372" y="370" font-size="14" font-weight="600" fill="#0D0F12">7:41 · «No» · Registrar en IRIS · simulado</text>
-  <path d="M600 436 H1074" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
-  <text x="612" y="426" font-size="14" font-weight="600" fill="#0D0F12">7:41 · Aviso: qué pasa, qué hacer, ¿llegaré? (8:37)</text>
-  <path d="M120 492 H354" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
-  <text x="132" y="482" font-size="14" font-weight="600" fill="#0D0F12">11:20 · «El 3 ya funciona»</text>
-  <path d="M360 548 H594" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
-  <text x="372" y="538" font-size="14" font-weight="600" fill="#0D0F12">11:20 · Clasificar la llamada · Confirmar cierre</text>
-  <path d="M600 604 H1074" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
-  <text x="612" y="594" font-size="14" font-weight="600" fill="#0D0F12">11:20 · «Vía libre: el ascensor de tu andén ya funciona»</text>
+  <rect x="8" y="20" width="184" height="44" rx="8" fill="#5B064B"/>
+  <text x="100" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Viajeros · Pulso</text>
+  <path d="M100 64 V650" stroke="#E5ECF1" stroke-width="2" fill="none"/>
+  <rect x="208" y="20" width="184" height="44" rx="8" fill="#5B064B"/>
+  <text x="300" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Personal de estación</text>
+  <path d="M300 64 V650" stroke="#E5ECF1" stroke-width="2" fill="none"/>
+  <rect x="408" y="20" width="184" height="44" rx="8" fill="#5B064B"/>
+  <text x="500" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Operador del CAU</text>
+  <path d="M500 64 V650" stroke="#E5ECF1" stroke-width="2" fill="none"/>
+  <rect x="608" y="20" width="184" height="44" rx="8" fill="#5B064B"/>
+  <text x="700" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Vía Libre (servidor)</text>
+  <path d="M700 64 V650" stroke="#E5ECF1" stroke-width="2" fill="none"/>
+  <rect x="808" y="20" width="184" height="44" rx="8" fill="#5B064B"/>
+  <text x="900" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Groq</text>
+  <path d="M900 64 V650" stroke="#E5ECF1" stroke-width="2" fill="none"/>
+  <rect x="1008" y="20" width="184" height="44" rx="8" fill="#5B064B"/>
+  <text x="1100" y="48" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">App de Marta</text>
+  <path d="M1100 64 V650" stroke="#E5ECF1" stroke-width="2" fill="none"/>
+  <path d="M100 100 H694" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="112" y="90" font-size="14" font-weight="600" fill="#0D0F12">7:33–7:37 · 4 viajeros marcan el ascensor 3 (Pulso · simulado)</text>
+  <path d="M700 146 H506" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="512" y="136" font-size="14" font-weight="400" fill="#0D0F12">Validada (3 o más): alternativa preparada, sin enviar</text>
+  <path d="M300 192 H494" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="312" y="182" font-size="14" font-weight="600" fill="#0D0F12">7:38 · «El ascensor 3, el del andén de la vía 6, se ha quedado parado»</text>
+  <path d="M500 238 H694" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="512" y="228" font-size="14" font-weight="600" fill="#0D0F12">7:38 · Clasificar (Server Action)</text>
+  <path d="M700 284 H894" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="712" y="274" font-size="14" font-weight="400" fill="#0D0F12">Transcripción como dato → campos (salida estricta)</text>
+  <path d="M900 330 H706" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="712" y="320" font-size="14" font-weight="400" fill="#0D0F12">Campos propuestos: Atocha, ascensor 3, vía 6</text>
+  <path d="M700 376 H506" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="512" y="366" font-size="14" font-weight="400" fill="#0D0F12">Comprobaciones con reglas · «¿Hay alguien dentro?»</text>
+  <path d="M500 422 H694" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="512" y="412" font-size="14" font-weight="600" fill="#0D0F12">7:41 · «No» · Registrar en IRIS · simulado (gana a Pulso)</text>
+  <path d="M700 468 H1094" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="712" y="458" font-size="14" font-weight="600" fill="#0D0F12">7:41 · Confirmada en IRIS → aviso: qué pasa, qué hacer, ¿llegaré? (8:37)</text>
+  <path d="M300 514 H494" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="312" y="504" font-size="14" font-weight="600" fill="#0D0F12">11:20 · «El 3 ya funciona»</text>
+  <path d="M500 560 H694" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="512" y="550" font-size="14" font-weight="600" fill="#0D0F12">11:20 · Clasificar la llamada · Confirmar cierre</text>
+  <path d="M700 606 H1094" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="712" y="596" font-size="14" font-weight="600" fill="#0D0F12">11:20 · «Vía libre: el ascensor de tu andén ya funciona»</text>
   <rect x="20" y="660" width="760" height="30" rx="6" fill="#F1F2F8"/>
-  <text x="32" y="680" font-size="14" font-weight="600" fill="#0D0F12">Ninguna flecha del modelo registra, avisa ni cierra: lo hace la persona en el CAU.</text>
+  <text x="32" y="680" font-size="14" font-weight="600" fill="#0D0F12">Ni el modelo ni Pulso registran, avisan ni cierran: lo hace la persona en el CAU, con IRIS.</text>
 </svg>
