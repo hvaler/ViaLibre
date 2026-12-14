@@ -8,6 +8,10 @@ M3: se fija a las 17:45].
 > **[Vía Libre en Vercel](https://via-libre-one.vercel.app)** (CAU: [/cau](https://via-libre-one.vercel.app/cau) ·
 > viajera: [/](https://via-libre-one.vercel.app/)) · [Notebook M2](analisis/m2-incidencias.ipynb) ·
 > Código: [github.com/hvaler/ViaLibre](https://github.com/hvaler/ViaLibre)
+>
+> Documentación: [Técnica](docs/TECNICA.md) · [Arquitectura](docs/ARQUITECTURA.md) · [Funcional](docs/FUNCIONAL.md) ·
+> [Seguridad](docs/SEGURIDAD.md) · [Privacidad](docs/PRIVACIDAD.md) · [Accesibilidad](docs/ACCESIBILIDAD.md) ·
+> [Datos](docs/DATOS.md) · [API](docs/API.md)
 
 ## Para quién
 
@@ -42,6 +46,8 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
    siempre.*
 
 ## Arquitectura
+
+![Arquitectura de Vía Libre: estación, CAU, servidor, viajera y fuentes externas](docs/diagramas/arquitectura.svg)
 
 **El modelo propone, el código comprueba y la persona decide.** Detalle, seguridad, privacidad y accesibilidad en
 [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md); cada función y endpoint en [lib/README.md](lib/README.md).

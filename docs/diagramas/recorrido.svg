@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Recorrido de Marta el lunes 14/12, escenario A</title>
+  <desc id="d">Marta coge la C-4 en Parla a las 7:55. Su llegada habitual es Atocha a las 8:23 por la vía 6, cuyo ascensor está averiado. Vía Libre le propone seguir hasta Sol (8:27), cambiar de vía en el mismo andén y volver en la C-3 de las 8:32, que entra en Atocha por la vía 7, con ascensor en servicio, a las 8:37: 14 minutos más tarde. Horario del GTFS de Renfe del 14/12.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#40474E"/>
+    </marker>
+    <marker id="flecha-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44846B"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+  <text x="40" y="50" font-size="18" font-weight="700" fill="#0D0F12">Marta (usuaria ficticia) · necesita acceso sin escalones · C-4 de Parla de las 7:55</text>
+  <text x="40" y="76" font-size="14" font-weight="400" fill="#40474E">Horas del GTFS de Renfe del lunes 14/12 · asignación de ascensores a andenes supuesta (sin plano oficial)</text>
+  <path d="M120 220 H760" stroke="#2C2A86" stroke-width="10" fill="none"/>
+  <text x="440" y="198" font-size="18" font-weight="700" fill="#2C2A86">C-4</text>
+  <circle cx="120" cy="220" r="14" fill="#FFFFFF" stroke="#2C2A86" stroke-width="3"/>
+  <text x="120" y="264" font-size="16" font-weight="600" fill="#0D0F12" text-anchor="middle">Parla</text>
+  <text x="120" y="286" font-size="14" font-weight="400" fill="#40474E" text-anchor="middle">sale 7:55</text>
+  <circle cx="330" cy="220" r="14" fill="#FFFFFF" stroke="#2C2A86" stroke-width="3"/>
+  <text x="330" y="264" font-size="16" font-weight="600" fill="#0D0F12" text-anchor="middle">Getafe-Centro</text>
+  <circle cx="520" cy="220" r="14" fill="#FFFFFF" stroke="#2C2A86" stroke-width="3"/>
+  <text x="520" y="264" font-size="16" font-weight="600" fill="#0D0F12" text-anchor="middle">Villaverde Alto</text>
+  <circle cx="760" cy="220" r="18" fill="#FFFFFF" stroke="#D62D61" stroke-width="4"/>
+  <path d="M751 211 l18 18 M769 211 l-18 18" stroke="#D62D61" stroke-width="4" fill="none"/>
+  <text x="760" y="270" font-size="16" font-weight="700" fill="#0D0F12" text-anchor="middle">Atocha · vía 6 · 8:23</text>
+  <text x="760" y="292" font-size="14" font-weight="600" fill="#A3123F" text-anchor="middle">Ascensor ASCEN-03-C averiado</text>
+  <text x="760" y="312" font-size="14" font-weight="400" fill="#40474E" text-anchor="middle">Hoy: no bajes aquí</text>
+  <path d="M778 220 H1040" stroke="#2C2A86" stroke-width="10" fill="none"/>
+  <circle cx="1060" cy="220" r="16" fill="#FFFFFF" stroke="#2C2A86" stroke-width="3"/>
+  <text x="1060" y="270" font-size="16" font-weight="700" fill="#0D0F12" text-anchor="middle">Sol · 8:27</text>
+  <text x="1060" y="292" font-size="14" font-weight="400" fill="#40474E" text-anchor="middle">cambias de vía</text>
+  <text x="1060" y="312" font-size="14" font-weight="400" fill="#40474E" text-anchor="middle">en el mismo andén</text>
+  <path d="M1060 330 V440 H800" stroke="#9B2D8E" stroke-width="8" fill="none" stroke-dasharray="10 6"/>
+  <text x="880" y="424" font-size="16" font-weight="700" fill="#9B2D8E">C-3 · sale 8:32</text>
+  <rect x="560" y="400" width="240" height="80" rx="10" fill="#FFFFFF" stroke="#44846B" stroke-width="4"/>
+  <text x="576" y="430" font-size="18" font-weight="700" fill="#0D0F12">Atocha · vía 7 · 8:37</text>
+  <text x="576" y="456" font-size="14" font-weight="600" fill="#0D0F12">✓ ascensor en servicio</text>
+  <path d="M800 440 H806" stroke="#44846B" stroke-width="3" fill="none" marker-end="url(#flecha-v)"/>
+  <rect x="40" y="400" width="480" height="80" rx="10" fill="#F1F2F8"/>
+  <text x="56" y="430" font-size="16" font-weight="700" fill="#0D0F12">Aviso a las 7:41, en casa (sale a las 7:45)</text>
+  <text x="56" y="456" font-size="14" font-weight="400" fill="#0D0F12">Llega a las 8:37: 14 minutos más tarde, sin quedarse atrapada</text>
+</svg>

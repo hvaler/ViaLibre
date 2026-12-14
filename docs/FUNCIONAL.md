@@ -1,0 +1,55 @@
+# Vía Libre · Documentación funcional
+
+> Estado a 14/12 12:55 · modalidad M3 · construido (pantallas y reglas) / simulado (IRIS, CAU, usuarios) / propuesta (integración en la app de Renfe)
+
+## Personas
+
+| Persona | Qué necesita | Qué cambia para ella |
+|---|---|---|
+| **Marta** (usuaria ficticia), en silla de ruedas, C-4 de Parla a Atocha | Saber antes de salir si su camino sin escalones funciona | Recibe en casa qué pasa, qué hacer y a qué hora llegará |
+| Personas mayores, con muletas, carrito o maletas («evito escaleras») | Lo mismo, también con escaleras mecánicas | Solo reciben avisos que les afectan |
+| **Operador del CAU** | Registrar bien y rápido | Revisa una propuesta comprobada en vez de teclear; responde lo que falte |
+| **Personal de estación** | Comunicar la avería | Nada: llama como hoy |
+
+## Recorrido de Marta (escenario A)
+
+![Recorrido de Marta](diagramas/recorrido.svg)
+
+Horas del GTFS de Renfe del lunes 14/12:
+
+1. 7:38 · El jefe de estación de Atocha llama al CAU: el ascensor 3, el de la vía 6, no rearma.
+2. 7:41 · El operador responde «no hay nadie dentro» y registra en IRIS · simulado.
+3. 7:41 · Marta, en casa (sale a las 7:45), recibe: «El ascensor de tu andén en Atocha (vía 6) no funciona. Sigue
+   hasta Sol y vuelve en la C-3 de las 8:32. Llegas a las 8:37, 14 minutos más tarde.»
+4. 8:37 · Llega a Atocha por la vía 7, cuyo ascensor funciona. Sin Vía Libre se habría enterado a las 8:23 en el
+   andén.
+5. 11:20 · La estación llama: «El 3 ya funciona». El operador confirma el cierre y Marta recibe «Vía libre».
+
+![Secuencia de la avería](diagramas/secuencia-averia.svg)
+
+## Pantallas
+
+| Ruta | Persona | Qué ve | Estado |
+|---|---|---|---|
+| `/cau?paso=1` | Operador | La llamada (transcripción de demo, sin micrófono) y «Clasificar»; puede pegar otra | Construido · llamada simulada |
+| `/cau?paso=2` | Operador | Campos propuestos con su comprobación, efecto y prioridad por regla; preguntas pendientes; «Registrar en IRIS · simulado» bloqueado hasta responderlas | Construido · IRIS simulado |
+| `/cau?paso=3` | Operador | Viajeros afectados, cuándo se avisa a cada uno y su plan | Construido · usuarios ficticios |
+| `/cau?paso=4` | Operador | Averías abiertas, llamada de cierre y «Confirmar cierre» | Construido |
+| `/cau/resultados` · `/cau/escala` | Jurado | Cifras de noviembre (M2) y cómo escala | Construido · escala: propuesta |
+| `/` | Viajera | Alta con consentimiento y, si hay aviso, las tres respuestas en lectura fácil, con «Leer en voz alta» | Construido |
+| `/camino` | Viajera | Plan en el mapa con sus pasos y «Dentro de la estación»: esquema de niveles (supuesto, sin plano oficial) y lista numerada | Construido |
+| `/via-libre` | Viajera | «Vía libre» cuando se cierra la avería | Construido |
+
+## Si también falla la alternativa (escenario B)
+
+A las 7:50 se para el ascensor 3 de Sol, donde Marta iba a cambiar de tren. Vía Libre no la manda por allí: solo
+recomienda un camino si la estación, el ascensor y el tren funcionan. A las 7:52 recibe «Tu plan cambia»: bajar en
+Villaverde Bajo (8:14, accesible según el horario oficial) y pedir asistencia. Al cerrar Sol (10:05), recibe «Vía
+libre» de Sol y vuelve el plan por Sol mientras Atocha siga abierta.
+
+## Lo que no hace
+
+- No escucha llamadas en directo: la llamada es un texto de demo (el operador puede pegar otra).
+- No registra en el IRIS real ni envía notificaciones reales: IRIS y la app son simulados.
+- No reserva la asistencia: «Pedir asistencia» es una solicitud que Renfe confirma.
+- No tiene planos oficiales: qué ascensor une cada nivel es un supuesto y se dice en pantalla.

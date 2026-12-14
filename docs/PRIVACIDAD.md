@@ -1,0 +1,39 @@
+# Vía Libre · Privacidad
+
+> Estado a 14/12 12:55 · modalidad M3 · construido (minimización, consentimiento, borrado) / simulado (usuarios ficticios) / propuesta (trayectos en el dispositivo)
+
+![Flujo de datos personales](diagramas/datos-personales.svg)
+
+## Qué se guarda y qué no
+
+| Se guarda (con consentimiento) | No se guarda nunca |
+|---|---|
+| La necesidad: «Necesito acceso sin escalones» o «Evito escaleras» | La discapacidad o un diagnóstico |
+| El trayecto (origen y destino), el tren y la hora de salir de casa | Nombre, teléfono, correo o ubicación |
+| — | El audio de la llamada (en la demo no hay audio: es un texto) |
+
+## Dónde vive y cuándo se borra
+
+- **En la demo**, el alta se guarda solo en la pestaña del navegador (`sessionStorage`). Se borra con «Cambiar o
+  borrar mi trayecto» o al cerrar la pestaña.
+- El servidor recibe el alta para calcular el aviso y el plan de esa petición y **no la guarda**. Los avisos de la
+  demo viven en la memoria de la instancia (IRIS · simulado) con un trayecto ficticio y el perfil; se vacían al
+  reiniciar.
+- **En producción (propuesta):** los trayectos vivirían en el dispositivo. El servidor publica averías (también como
+  GTFS-RT) y la app decide si afectan a la persona, sin que Renfe sepa quién viaja.
+
+## Personas ficticias
+
+Todas las personas usuarias de la demo son ficticias (Marta, Getafe-Centro, Villaverde Alto, Leganés, Sol). Las
+pantallas lo dicen con la etiqueta «Usuarios ficticios».
+
+## RGPD
+
+- **Categoría especial:** saber que alguien necesita acceso sin escalones puede ser un dato de salud (art. 9). Por
+  eso se guarda la necesidad para avisar, nunca la causa.
+- **Base legal propuesta:** consentimiento explícito y separado (art. 9.2.a). El alta no se guarda sin marcar «Acepto
+  que Vía Libre guarde…», que dice qué se guarda y para qué.
+- **Derechos:** borrar con un toque (supresión), ver y cambiar el trayecto (acceso y rectificación).
+- **Plazo:** los avisos caducan al cerrarse la avería; la avería pasa a «requiere revisión» a las 24 h sin cambios.
+- **Datos de Renfe:** el Excel de incidencias y el inventario de ascensores no salen del equipo (`datos-privados/`,
+  fuera de git); solo se publican agregados.

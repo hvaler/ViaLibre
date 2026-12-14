@@ -1,7 +1,9 @@
 # Vía Libre · Arquitectura, seguridad y usabilidad
 
-> Documento del repositorio. Preparado el 13/12/2026 como texto (sin código) y revisado el 14/12 con lo que se
-> construya. Lo que no esté construido el 14/12 a las 17:45 se marca **«Propuesta»**.
+> Estado a 14/12 12:55 · modalidad M3 · construido / simulado (IRIS, CAU, usuarios) / propuesta (escala, SSO).
+> Preparado el 13/12/2026 y revisado el 14/12 con lo construido. Lo que no está construido se marca **«Propuesta»**.
+> Más detalle: [TECNICA](TECNICA.md) · [FUNCIONAL](FUNCIONAL.md) · [SEGURIDAD](SEGURIDAD.md) ·
+> [PRIVACIDAD](PRIVACIDAD.md) · [ACCESIBILIDAD](ACCESIBILIDAD.md) · [DATOS](DATOS.md) · [API](API.md).
 
 ## 1. Qué resuelve, en una línea
 
@@ -30,13 +32,13 @@ Problemas de esos avisos:
 |---|---|---|
 | Texto libre, con un formato distinto en cada núcleo («ASC 01, VIA 1 SENTIDO ATOCHA Nº 133167») | Una app no puede saber qué andén ni qué ascensor está afectado | Campos estructurados: estación, código ASCEN, tramo, andén y sentido |
 | Algunos avisos no indican la estación (`stopId` vacío) | No llegan a quien viaja a esa estación | Siempre `stop_id` del GTFS, comprobado |
-| Aviso por estación, no por persona | Lo ve quien lo busca, cuando ya está en la estación | Aviso personal, 15 min antes de salir de casa, solo si afecta a su andén |
+| Aviso por estación, no por persona | Lo ve quien lo busca, cuando ya está en la estación | Aviso personal, 8 min antes de salir de casa (o en cuanto se registra, si ya es más tarde), solo si afecta a su andén |
 | No dice qué hacer | La persona se queda sin alternativa | Itinerario alternativo, tren accesible o estación accesible más cercana |
 | Cierre sin aviso | Nadie sabe que vuelve a funcionar | «Vía libre» al confirmarse la reparación |
 
-Además, **las dos fuentes oficiales de accesibilidad se contradicen**. Comparando el CRTM (grado de accesibilidad de
-111 estaciones de Cercanías Madrid) con el GTFS de Renfe (`wheelchair_boarding`), en **35 estaciones dicen lo
-contrario**:
+Además, **las dos fuentes oficiales de accesibilidad no siempre coinciden**. Comparando el CRTM (grado de
+accesibilidad de 111 estaciones de Cercanías Madrid) con el GTFS de Renfe (`wheelchair_boarding`), en **35
+estaciones no coinciden**:
 - 22 son «no accesible» en el CRTM y «accesible» en el GTFS;
 - 13 son al revés.
 
@@ -45,37 +47,25 @@ prudente y lo muestra.
 
 ## 4. Vista general
 
-```mermaid
-flowchart LR
-  subgraph Estacion["Estación"]
-    JE["Personal de estación<br/>(llamada, como hoy)"]
-  end
-  subgraph CAU["CAU · Vía Libre (escritorio)"]
-    VOZ["Transcripción de la llamada<br/>(de demo; sin micrófono en directo)"]
-    IA["Clasificador IA<br/>Groq · gpt-oss-120b<br/>salida estructurada"]
-    REG["Motor de reglas<br/>lib/reglas · determinista"]
-    OP["Operador<br/>confirma / pregunta"]
-  end
-  subgraph Nucleo["Núcleo Vía Libre (servidor)"]
-    AV["Averías<br/>abiertas · cerradas"]
-    CR["Cruce con trayectos<br/>andén · hora · tren"]
-    PRG["Programador de avisos<br/>salida − 15 min"]
-    PUB["Publicador GTFS-RT<br/>Service Alerts estructuradas"]
-  end
-  subgraph Viajero["App Renfe Cercanías · módulo Vía Libre"]
-    APP["Aviso + qué hacer<br/>lectura fácil · voz"]
-  end
-  IRIS[("IRIS<br/>simulado")]
-  EXT[("APIs externas<br/>GTFS · GTFS-RT · CRTM · OSM")]
+![Arquitectura de Vía Libre](diagramas/arquitectura.svg)
 
-  JE --> VOZ --> IA --> REG --> OP
-  OP -->|confirma| AV --> IRIS
-  AV --> CR --> PRG --> APP
-  AV --> PUB
-  EXT --> REG
-  EXT --> CR
-  JE -->|llamada de cierre| VOZ
-```
+| Componente | Dónde | Estado |
+|---|---|---|
+| Pantallas del CAU y de la viajera | `app/`, `components/` | Construido |
+| Server Actions (lo único que llaman las pantallas) | `app/acciones.ts` | Construido |
+| Clasificador (Groq, salida estructurada estricta) | `lib/modelo/` | Construido |
+| Reglas deterministas | `lib/reglas/` | Construido, con pruebas |
+| Adaptadores de fuentes | `lib/fuentes/` | Construido |
+| API propia y GTFS-RT estructurado | `app/api/` | Construido |
+| IRIS | `lib/servidor/contexto.ts` (memoria) | Simulado |
+| Llamada de voz | Texto de demo, sin micrófono | Simulado |
+| Personas usuarias y trayectos | `datos/demo/trayectos.json` | Simulado (ficticios) |
+| Apps de movilidad que leen el GTFS-RT | — | Propuesta |
+| SSO del CAU, trayectos en el dispositivo | — | Propuesta |
+
+Secuencia de una avería (escenario A), de la llamada al cierre:
+
+![Secuencia de la avería](diagramas/secuencia-averia.svg)
 
 ## 5. APIs externas (datos reales)
 
@@ -178,7 +168,7 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
   línea de la norma UNE 153101 EX.
 - **Leer en voz alta** (Web Speech API), compatible con VoiceOver y TalkBack.
 - Movimiento reducido (`prefers-reduced-motion`), modo oscuro y texto ampliable al 200 % sin cortar contenido.
-- El aviso llega **antes de salir** (15 min). La pantalla principal se entiende en un segundo: «Tu llegada tiene un
+- El aviso llega **antes de salir** (8 min antes, o en cuanto se registra si ya es más tarde). La pantalla principal se entiende en un segundo: «Tu llegada tiene un
   cambio».
 
 **Operador del CAU (escritorio):**
@@ -191,8 +181,8 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 
 ## 12. Fiabilidad de la demo
 
-- **Modo demo** con tres escenarios (A: Atocha, `ASCEN-03-C`, 7:38; B: Méndez Álvaro también falla; C: escalera
-  `ESCM-37`). Carga una transcripción, una respuesta del modelo guardada y un reloj simulado.
+- **Modo demo** con tres escenarios (A: Atocha, `ASCEN-03-C`, 7:38; B: Sol también falla, 7:50; C: escalera
+  `ESCM-37`, 7:35). Carga una transcripción, una respuesta del modelo guardada y un reloj simulado.
 - **Sin voz en directo** (decisión del equipo, 13/12): la llamada es una transcripción de demo.
 - Si fallan la red o la API, sigue funcionando y lo dice («Respuesta guardada»).
 - Copias locales fechadas del GTFS, del CRTM y del GTFS-RT.
@@ -201,18 +191,11 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 
 En un día, Vía Libre usa ficheros JSON. Para toda la red de Renfe, el plan es este:
 
-```mermaid
-flowchart LR
-  GF["Geofabrik<br/>extracto de España"] --> O2P["osm2pgsql<br/>carga inicial"]
-  O2P --> PG[("PostgreSQL + PostGIS<br/>estaciones, niveles, ascensores")]
-  DIF["Diferencias OSM<br/>minutely / daily"] --> PYO["PyOsmium<br/>actualización incremental"] --> PG
-  CRTM["CRTM M5_Red"] --> PG
-  GTFS["GTFS Renfe<br/>+ levels/pathways propios"] --> PG
-  PG --> RT["Rutas sin escalones<br/>pgRouting / Valhalla"]
-  PG --> API["API Vía Libre"]
-  API --> OSH["Servicios internos .NET<br/>(OsmSharp, si Renfe usa .NET)"]
-  API --> GRT["GTFS-RT estructurado<br/>para todas las apps"]
-```
+1. **Geofabrik** (extracto de España) → **osm2pgsql** → **PostgreSQL + PostGIS** (estaciones, niveles, ascensores).
+2. Diferencias de OSM con **PyOsmium**; CRTM M5_Red y el GTFS de Renfe (más `levels.txt` y `pathways.txt` propios) a
+   la misma base.
+3. Rutas sin escalones con **pgRouting / Valhalla**; API de Vía Libre; servicios internos .NET (**OsmSharp**) si
+   Renfe usa .NET; GTFS-RT estructurado para todas las apps.
 
 | Herramienta | Para qué serviría | Por qué no se usa el 14/12 |
 |---|---|---|
@@ -342,4 +325,14 @@ DemoProvider (sessionStorage) ──►  app/acciones.ts  ("use server", zod, l�
   carmesí con ✗ y «averiado», el que funciona con ✓ y «funciona», tu camino con borde verde y el texto «tu camino»,
   marcas de llegada, y la misma información como lista numerada. SVG accesible (`role="img"`, `<title>`, `<desc>`),
   sin planos ni imágenes de terceros, con la etiqueta «Esquema supuesto: sin plano oficial».
+
+## 18. Decisiones y alternativas descartadas
+
+| Decisión | Alternativa descartada | Motivo |
+|---|---|---|
+| Server Actions con la clave en el servidor | Llamar a la API desde el navegador con la clave | La clave acabaría en el código del cliente |
+| Servidor sin estado; la sesión de demo en la pestaña | Base de datos para la demo | Vercel reparte las peticiones entre instancias; una demo de un día no justifica una base |
+| Esquema de niveles generado del modelo de estaciones | Planos o imágenes de las estaciones | No hay plano oficial abierto; así sirve para cualquier estación y se marca como supuesto |
+| Reglas deterministas para comprobar, priorizar y avisar | Que el modelo decida la prioridad o a quién avisar | Lo que se puede comprobar con datos se comprueba con código y con pruebas |
+| Transcripción de demo | Voz en directo | Fiabilidad de la demo (decisión del 13/12); la voz no cambia el resto del flujo |
 

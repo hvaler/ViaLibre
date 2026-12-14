@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Fuentes de datos y licencias</title>
+  <desc id="d">Las fuentes abiertas (GTFS y GTFS-RT de Renfe, CC BY 4.0; CRTM M5_Red, Powered by CRTM; OpenStreetMap, ODbL) pasan por los adaptadores de lib/fuentes con caché, tiempo máximo, validación zod y copia fechada en datos/, y llegan a las reglas y a la app. Los datos de Renfe no abiertos (Excel de incidencias e inventario de ascensores) solo los lee el notebook M2 en local, que publica agregados en datos-publicos/.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#40474E"/>
+    </marker>
+    <marker id="flecha-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44846B"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+  <rect x="20" y="30" width="360" height="560" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="38" y="60" font-size="18" font-weight="700" fill="#0D0F12">Fuentes</text>
+  <rect x="36" y="84" width="328" height="72" rx="8" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="50" y="108" font-size="16" font-weight="600" fill="#0D0F12">GTFS de Renfe Cercanías</text>
+  <text x="50" y="128" font-size="14" font-weight="400" fill="#40474E">data.renfe.com · CC BY 4.0</text>
+  <rect x="36" y="166" width="328" height="72" rx="8" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="50" y="190" font-size="16" font-weight="600" fill="#0D0F12">GTFS-RT de Renfe</text>
+  <text x="50" y="210" font-size="14" font-weight="400" fill="#40474E">alerts y trip_updates · en directo</text>
+  <rect x="36" y="248" width="328" height="72" rx="8" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="50" y="272" font-size="16" font-weight="600" fill="#0D0F12">CRTM M5_Red (capas 0–3)</text>
+  <text x="50" y="292" font-size="14" font-weight="400" fill="#40474E">Powered by CRTM · datos del 29/05</text>
+  <rect x="36" y="330" width="328" height="72" rx="8" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="50" y="354" font-size="16" font-weight="600" fill="#0D0F12">OpenStreetMap</text>
+  <text x="50" y="374" font-size="14" font-weight="400" fill="#40474E">teselas del mapa · ODbL</text>
+  <rect x="36" y="412" width="328" height="72" rx="8" fill="#FFFFFF" stroke="#D62D61" stroke-width="2"/>
+  <text x="50" y="436" font-size="16" font-weight="600" fill="#0D0F12">Excel de incidencias (nov.)</text>
+  <text x="50" y="456" font-size="14" font-weight="400" fill="#40474E">de Renfe · no se publica</text>
+  <rect x="36" y="494" width="328" height="72" rx="8" fill="#FFFFFF" stroke="#D62D61" stroke-width="2"/>
+  <text x="50" y="518" font-size="16" font-weight="600" fill="#0D0F12">Inventario de ascensores</text>
+  <text x="50" y="538" font-size="14" font-weight="400" fill="#40474E">de Renfe · no se publica</text>
+  <rect x="420" y="30" width="360" height="360" rx="12" fill="#EFE6EE" stroke="#E5ECF1"/>
+  <text x="438" y="60" font-size="18" font-weight="700" fill="#0D0F12">Adaptadores · lib/fuentes</text>
+  <rect x="436" y="84" width="328" height="112" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="450" y="108" font-size="16" font-weight="600" fill="#0D0F12">Al compilar (pnpm datos)</text>
+  <text x="450" y="128" font-size="14" font-weight="400" fill="#40474E">GTFS y CRTM → copia fechada</text>
+  <text x="450" y="148" font-size="14" font-weight="400" fill="#40474E">horario-madrid-2026-12-14.json</text>
+  <text x="450" y="168" font-size="14" font-weight="400" fill="#40474E">crtm-m5red-2026-12-14.json</text>
+  <rect x="436" y="210" width="328" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="450" y="234" font-size="16" font-weight="600" fill="#0D0F12">En directo</text>
+  <text x="450" y="254" font-size="14" font-weight="400" fill="#40474E">GTFS-RT: caché 60 s, 5 s máx.,</text>
+  <text x="450" y="274" font-size="14" font-weight="400" fill="#40474E">copia de reserva fechada</text>
+  <rect x="436" y="316" width="328" height="60" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="450" y="340" font-size="16" font-weight="600" fill="#0D0F12">Siempre: zod y recorte de espacios</text>
+  <rect x="420" y="410" width="360" height="180" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="438" y="440" font-size="18" font-weight="700" fill="#0D0F12">Notebook M2 · local</text>
+  <rect x="436" y="464" width="328" height="112" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="450" y="488" font-size="16" font-weight="600" fill="#0D0F12">analisis/m2-incidencias.ipynb</text>
+  <text x="450" y="508" font-size="14" font-weight="400" fill="#40474E">lee el Excel y el inventario</text>
+  <text x="450" y="528" font-size="14" font-weight="400" fill="#40474E">desde datos-privados/</text>
+  <text x="450" y="548" font-size="14" font-weight="400" fill="#40474E">(fuera de git)</text>
+  <rect x="820" y="30" width="360" height="360" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="838" y="60" font-size="18" font-weight="700" fill="#0D0F12">Uso</text>
+  <rect x="836" y="84" width="328" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="850" y="108" font-size="16" font-weight="600" fill="#0D0F12">Reglas y API</text>
+  <text x="850" y="128" font-size="14" font-weight="400" fill="#40474E">horario, andenes, avisos,</text>
+  <text x="850" y="148" font-size="14" font-weight="400" fill="#40474E">plan alternativo, esquema</text>
+  <rect x="836" y="190" width="328" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="850" y="214" font-size="16" font-weight="600" fill="#0D0F12">Modelo de estaciones</text>
+  <text x="850" y="234" font-size="14" font-weight="400" fill="#40474E">datos/estaciones.json (v1)</text>
+  <text x="850" y="254" font-size="14" font-weight="400" fill="#40474E">ascensor ↔ andén: supuesto</text>
+  <rect x="836" y="296" width="328" height="72" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="850" y="320" font-size="16" font-weight="600" fill="#0D0F12">Mapa de la viajera</text>
+  <text x="850" y="340" font-size="14" font-weight="400" fill="#40474E">© OpenStreetMap (ODbL)</text>
+  <rect x="820" y="410" width="360" height="180" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="838" y="440" font-size="18" font-weight="700" fill="#0D0F12">Publicado</text>
+  <rect x="836" y="464" width="328" height="112" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="850" y="488" font-size="16" font-weight="600" fill="#0D0F12">datos-publicos/</text>
+  <text x="850" y="508" font-size="14" font-weight="400" fill="#40474E">solo agregados: 4.089</text>
+  <text x="850" y="528" font-size="14" font-weight="400" fill="#40474E">incidencias, 692 de</text>
+  <text x="850" y="548" font-size="14" font-weight="400" fill="#40474E">elevadores, medianas…</text>
+  <path d="M364 120 H436" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M364 202 H400 V256 H436" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M364 284 H400 V150 H436" stroke="#40474E" stroke-width="2" fill="none" stroke-dasharray="4 3" marker-end="url(#flecha)"/>
+  <path d="M364 366 H400 V399 H800 V332 H836" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M364 448 H400 V520 H436" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M364 530 H436" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M764 140 H836" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M764 236 H836" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M764 520 H836" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+</svg>

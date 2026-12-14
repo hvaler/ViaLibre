@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Fronteras de confianza</title>
+  <desc id="d">El navegador no tiene ninguna clave: llama a las Server Actions, que validan con zod y limitan por IP. Dentro de la frontera del servidor de Vercel viven GROQ_API_KEY y VL_CLAVE_OPERADOR; las Server Actions llaman a la API propia en el mismo proceso con la clave del operador, y el clasificador llama a Groq por HTTPS. Las fuentes públicas se leen con caché, tiempo máximo de espera y validación zod.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#40474E"/>
+    </marker>
+    <marker id="flecha-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44846B"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="#FFFFFF"/>
+  <rect x="20" y="40" width="280" height="440" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="38" y="70" font-size="18" font-weight="700" fill="#0D0F12">Navegador</text>
+  <text x="38" y="92" font-size="14" font-weight="400" fill="#40474E">No fiable: sin claves</text>
+  <rect x="36" y="110" width="248" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="50" y="134" font-size="16" font-weight="600" fill="#0D0F12">Pantallas CAU y viajera</text>
+  <text x="50" y="154" font-size="14" font-weight="400" fill="#40474E">estado de la demo en la</text>
+  <text x="50" y="174" font-size="14" font-weight="400" fill="#40474E">pestaña (sessionStorage)</text>
+  <rect x="36" y="220" width="248" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="50" y="244" font-size="16" font-weight="600" fill="#0D0F12">Cliente REST externo</text>
+  <text x="50" y="264" font-size="14" font-weight="400" fill="#40474E">Authorization: Bearer</text>
+  <text x="50" y="284" font-size="14" font-weight="400" fill="#40474E">(si tiene la clave)</text>
+  <rect x="36" y="330" width="248" height="120" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="50" y="354" font-size="16" font-weight="600" fill="#0D0F12">Entradas no fiables</text>
+  <text x="50" y="374" font-size="14" font-weight="400" fill="#40474E">texto de la llamada (2.000</text>
+  <text x="50" y="394" font-size="14" font-weight="400" fill="#40474E">caracteres), alta, copia</text>
+  <text x="50" y="414" font-size="14" font-weight="400" fill="#40474E">del cierre: todo con zod</text>
+  <rect x="340" y="40" width="520" height="520" rx="12" fill="#FFFFFF" stroke="#D62D61" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="360" y="72" font-size="18" font-weight="700" fill="#0D0F12">Frontera del servidor · Vercel</text>
+  <text x="360" y="96" font-size="14" font-weight="600" fill="#40474E">Variables de entorno: GROQ_API_KEY · VL_CLAVE_OPERADOR</text>
+  <rect x="360" y="120" width="480" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="374" y="144" font-size="16" font-weight="600" fill="#0D0F12">Server Actions · app/acciones.ts</text>
+  <text x="374" y="164" font-size="14" font-weight="400" fill="#40474E">zod, límite por IP, sesión de demo (nunca «api»),</text>
+  <text x="374" y="184" font-size="14" font-weight="400" fill="#40474E">añaden la clave del operador en el servidor</text>
+  <rect x="360" y="230" width="480" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="374" y="254" font-size="16" font-weight="600" fill="#0D0F12">API propia · app/api</text>
+  <text x="374" y="274" font-size="14" font-weight="400" fill="#40474E">cuerpo con tope (413), límite por IP, registrar y</text>
+  <text x="374" y="294" font-size="14" font-weight="400" fill="#40474E">cerrar con Bearer en tiempo constante (401/503)</text>
+  <rect x="360" y="340" width="230" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="374" y="364" font-size="16" font-weight="600" fill="#0D0F12">Clasificador</text>
+  <text x="374" y="384" font-size="14" font-weight="400" fill="#40474E">transcripción como</text>
+  <text x="374" y="404" font-size="14" font-weight="400" fill="#40474E">dato, 10 s máx.</text>
+  <rect x="610" y="340" width="230" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="624" y="364" font-size="16" font-weight="600" fill="#0D0F12">Reglas</text>
+  <text x="624" y="384" font-size="14" font-weight="400" fill="#40474E">deciden: el modelo</text>
+  <text x="624" y="404" font-size="14" font-weight="400" fill="#40474E">no ejecuta acciones</text>
+  <rect x="360" y="450" width="480" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="374" y="474" font-size="16" font-weight="600" fill="#0D0F12">IRIS · simulado</text>
+  <text x="374" y="494" font-size="14" font-weight="400" fill="#40474E">en memoria, separado por sesión</text>
+  <rect x="900" y="40" width="280" height="200" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="918" y="70" font-size="18" font-weight="700" fill="#0D0F12">Groq</text>
+  <rect x="916" y="100" width="248" height="92" rx="8" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="930" y="124" font-size="16" font-weight="600" fill="#0D0F12">API de Groq</text>
+  <text x="930" y="144" font-size="14" font-weight="400" fill="#40474E">HTTPS · GROQ_API_KEY</text>
+  <text x="930" y="164" font-size="14" font-weight="400" fill="#40474E">salida JSON estricta</text>
+  <rect x="900" y="260" width="280" height="220" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="918" y="290" font-size="18" font-weight="700" fill="#0D0F12">Fuentes públicas</text>
+  <rect x="916" y="320" width="248" height="120" rx="8" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="930" y="344" font-size="16" font-weight="600" fill="#0D0F12">GTFS, GTFS-RT, CRTM</text>
+  <text x="930" y="364" font-size="14" font-weight="400" fill="#40474E">caché, tiempo máximo,</text>
+  <text x="930" y="384" font-size="14" font-weight="400" fill="#40474E">zod y copia fechada</text>
+  <text x="930" y="404" font-size="14" font-weight="400" fill="#40474E">en datos/</text>
+  <path d="M284 156 H360" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M284 266 H360" stroke="#40474E" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+  <path d="M600 212 V230" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M475 322 V340" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M590 386 H610" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M475 432 V441 H880 V146 H916" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M916 380 H840" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <rect x="20" y="520" width="300" height="60" rx="8" fill="#F1F2F8"/>
+  <text x="34" y="546" font-size="14" font-weight="400" fill="#0D0F12">Comprobado antes de desplegar: ni gsk_,</text>
+  <text x="34" y="566" font-size="14" font-weight="400" fill="#0D0F12">ni los nombres de las claves en .next/static</text>
+  <rect x="900" y="500" width="200" height="76" rx="8" fill="#FFFFFF" stroke="#E5ECF1"/>
+  <text x="914" y="520" font-size="14" font-weight="700" fill="#0D0F12">Leyenda</text>
+  <rect x="914" y="530" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="958" y="544" font-size="14" font-weight="400" fill="#0D0F12">Construido</text>
+  <rect x="914" y="556" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#81005E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="958" y="570" font-size="14" font-weight="400" fill="#0D0F12">Simulado</text>
+</svg>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Arquitectura de Vía Libre</title>
+  <desc id="d">El personal de estación llama al CAU como hoy. En el navegador del CAU, el operador ve la propuesta. En el servidor de Vercel, las Server Actions llaman al clasificador (Groq), a las reglas y a la API propia, que registra en IRIS simulado con la clave del operador. La app de la viajera recibe el aviso, el plan y el esquema de la estación. Las fuentes externas son el GTFS y el GTFS-RT de Renfe, el CRTM y OpenStreetMap. La API publica las averías como GTFS-RT estructurado; que otras apps lo consuman es una propuesta.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#40474E"/>
+    </marker>
+    <marker id="flecha-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44846B"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="#FFFFFF"/>
+  <rect x="20" y="20" width="210" height="250" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="38" y="50" font-size="18" font-weight="700" fill="#0D0F12">Estación</text>
+  <rect x="36" y="80" width="178" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="50" y="104" font-size="16" font-weight="600" fill="#0D0F12">Personal</text>
+  <text x="50" y="124" font-size="14" font-weight="400" fill="#40474E">de estación</text>
+  <text x="50" y="144" font-size="14" font-weight="400" fill="#40474E">llama, como hoy</text>
+  <rect x="250" y="20" width="250" height="250" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="268" y="50" font-size="18" font-weight="700" fill="#0D0F12">CAU · navegador</text>
+  <rect x="266" y="80" width="218" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="280" y="104" font-size="16" font-weight="600" fill="#0D0F12">Pantallas /cau</text>
+  <text x="280" y="124" font-size="14" font-weight="400" fill="#40474E">llamada, clasificación,</text>
+  <text x="280" y="144" font-size="14" font-weight="400" fill="#40474E">viajeros, cierre</text>
+  <rect x="266" y="186" width="218" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="280" y="210" font-size="16" font-weight="600" fill="#0D0F12">Operador del CAU</text>
+  <text x="280" y="230" font-size="14" font-weight="400" fill="#40474E">confirma o pregunta</text>
+  <rect x="520" y="20" width="440" height="460" rx="12" fill="#EFE6EE" stroke="#E5ECF1"/>
+  <text x="538" y="50" font-size="18" font-weight="700" fill="#0D0F12">Servidor · Vercel</text>
+  <text x="538" y="72" font-size="14" font-weight="400" fill="#40474E">Las claves solo viven aquí</text>
+  <rect x="536" y="84" width="200" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="550" y="108" font-size="16" font-weight="600" fill="#0D0F12">Server Actions</text>
+  <text x="550" y="128" font-size="14" font-weight="400" fill="#40474E">app/acciones.ts</text>
+  <rect x="746" y="84" width="198" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="760" y="108" font-size="16" font-weight="600" fill="#0D0F12">Clasificador</text>
+  <text x="760" y="128" font-size="14" font-weight="400" fill="#40474E">lib/modelo · Groq</text>
+  <rect x="536" y="168" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="550" y="192" font-size="16" font-weight="600" fill="#0D0F12">API propia</text>
+  <text x="550" y="212" font-size="14" font-weight="400" fill="#40474E">app/api · clave</text>
+  <text x="550" y="232" font-size="14" font-weight="400" fill="#40474E">del operador</text>
+  <rect x="746" y="168" width="198" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="760" y="192" font-size="16" font-weight="600" fill="#0D0F12">Reglas</text>
+  <text x="760" y="212" font-size="14" font-weight="400" fill="#40474E">lib/reglas · puras,</text>
+  <text x="760" y="232" font-size="14" font-weight="400" fill="#40474E">con pruebas</text>
+  <rect x="536" y="274" width="200" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="550" y="298" font-size="16" font-weight="600" fill="#0D0F12">IRIS · simulado</text>
+  <text x="550" y="318" font-size="14" font-weight="400" fill="#40474E">en memoria, por sesión</text>
+  <rect x="746" y="274" width="198" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="760" y="298" font-size="16" font-weight="600" fill="#0D0F12">Vistas</text>
+  <text x="760" y="318" font-size="14" font-weight="400" fill="#40474E">lib/servidor/vistas.ts</text>
+  <rect x="536" y="358" width="408" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="550" y="382" font-size="16" font-weight="600" fill="#0D0F12">GTFS-RT estructurado</text>
+  <text x="550" y="402" font-size="14" font-weight="400" fill="#40474E">/api/gtfsrt/alerts.json · ACCESSIBILITY_ISSUE</text>
+  <rect x="980" y="20" width="200" height="330" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="998" y="50" font-size="18" font-weight="700" fill="#0D0F12">Viajera · móvil</text>
+  <rect x="996" y="80" width="168" height="112" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="1010" y="104" font-size="16" font-weight="600" fill="#0D0F12">Pantallas</text>
+  <text x="1010" y="124" font-size="14" font-weight="400" fill="#40474E">/ · /camino</text>
+  <text x="1010" y="144" font-size="14" font-weight="400" fill="#40474E">/via-libre</text>
+  <text x="1010" y="164" font-size="14" font-weight="400" fill="#40474E">tres respuestas</text>
+  <rect x="996" y="206" width="168" height="112" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1010" y="230" font-size="16" font-weight="600" fill="#0D0F12">Alta ficticia</text>
+  <text x="1010" y="250" font-size="14" font-weight="400" fill="#40474E">en la pestaña</text>
+  <text x="1010" y="270" font-size="14" font-weight="400" fill="#40474E">(sessionStorage)</text>
+  <text x="1010" y="290" font-size="14" font-weight="400" fill="#40474E">simulado</text>
+  <rect x="980" y="370" width="200" height="110" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="998" y="400" font-size="18" font-weight="700" fill="#0D0F12">Otras apps</text>
+  <rect x="996" y="404" width="168" height="62" rx="8" fill="#F1F2F8" stroke="#40474E" stroke-width="2" stroke-dasharray="2 4"/>
+  <text x="1010" y="428" font-size="16" font-weight="600" fill="#0D0F12">Apps de movilidad</text>
+  <text x="1010" y="448" font-size="14" font-weight="400" fill="#40474E">propuesta</text>
+  <rect x="20" y="500" width="940" height="180" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="38" y="530" font-size="18" font-weight="700" fill="#0D0F12">Fuentes externas</text>
+  <rect x="36" y="552" width="210" height="92" rx="8" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="50" y="576" font-size="16" font-weight="600" fill="#0D0F12">GTFS de Renfe</text>
+  <text x="50" y="596" font-size="14" font-weight="400" fill="#40474E">horario, trenes</text>
+  <text x="50" y="616" font-size="14" font-weight="400" fill="#40474E">CC BY 4.0</text>
+  <rect x="262" y="552" width="210" height="92" rx="8" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="276" y="576" font-size="16" font-weight="600" fill="#0D0F12">GTFS-RT de Renfe</text>
+  <text x="276" y="596" font-size="14" font-weight="400" fill="#40474E">avisos y retrasos</text>
+  <text x="276" y="616" font-size="14" font-weight="400" fill="#40474E">en directo</text>
+  <rect x="488" y="552" width="210" height="92" rx="8" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="502" y="576" font-size="16" font-weight="600" fill="#0D0F12">CRTM M5_Red</text>
+  <text x="502" y="596" font-size="14" font-weight="400" fill="#40474E">accesos y andenes</text>
+  <text x="502" y="616" font-size="14" font-weight="400" fill="#40474E">Powered by CRTM</text>
+  <rect x="714" y="552" width="230" height="92" rx="8" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="728" y="576" font-size="16" font-weight="600" fill="#0D0F12">API de Groq</text>
+  <text x="728" y="596" font-size="14" font-weight="400" fill="#40474E">openai/gpt-oss-120b</text>
+  <text x="728" y="616" font-size="14" font-weight="400" fill="#40474E">GROQ_API_KEY</text>
+  <path d="M214 126 H266" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M484 126 H536" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M736 119 H746" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M636 154 V168" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M736 214 H746" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M636 260 V274" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M636 344 V358" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M944 309 H970 V136 H996" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M944 410 H970 V435 H996" stroke="#40474E" stroke-width="2" fill="none" stroke-dasharray="2 4" marker-end="url(#flecha)"/>
+  <path d="M141 552 V490 H593" stroke="#40474E" stroke-width="2" fill="none"/>
+  <path d="M367 552 V490" stroke="#40474E" stroke-width="2" fill="none"/>
+  <path d="M593 552 V490" stroke="#40474E" stroke-width="2" fill="none"/>
+  <path d="M593 490 V482" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="612" y="494" font-size="14" font-weight="400" fill="#40474E">datos a las reglas y la API</text>
+  <path d="M944 598 H952 V130 H944" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <rect x="980" y="500" width="200" height="128" rx="8" fill="#FFFFFF" stroke="#E5ECF1"/>
+  <text x="994" y="520" font-size="14" font-weight="700" fill="#0D0F12">Leyenda</text>
+  <rect x="994" y="530" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="1038" y="544" font-size="14" font-weight="400" fill="#0D0F12">Construido</text>
+  <rect x="994" y="556" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#81005E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1038" y="570" font-size="14" font-weight="400" fill="#0D0F12">Simulado</text>
+  <rect x="994" y="582" width="34" height="18" rx="4" fill="#F1F2F8" stroke="#40474E" stroke-width="2" stroke-dasharray="2 4"/>
+  <text x="1038" y="596" font-size="14" font-weight="400" fill="#0D0F12">Propuesta</text>
+  <rect x="994" y="608" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#1C537F" stroke-width="2"/>
+  <text x="1038" y="622" font-size="14" font-weight="400" fill="#0D0F12">Externo, con licencia</text>
+</svg>

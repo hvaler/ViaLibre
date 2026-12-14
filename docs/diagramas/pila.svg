@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Pila técnica y carpetas</title>
+  <desc id="d">Capas de Vía Libre de arriba abajo: el navegador con React 19, Leaflet 1.9.4 y la síntesis de voz; Next.js 16.5.1 con App Router en Vercel (páginas, API y Server Actions); la lógica en lib/ con TypeScript estricto y zod 4; y los datos en datos/ y datos-publicos/. Las pruebas son de Vitest 5.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#40474E"/>
+    </marker>
+    <marker id="flecha-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44846B"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+  <rect x="20" y="30" width="880" height="96" rx="10" fill="#EFE6EE" stroke="#E5ECF1"/>
+  <text x="40" y="64" font-size="18" font-weight="700" fill="#0D0F12">Navegador</text>
+  <text x="40" y="90" font-size="14" font-weight="400" fill="#40474E">React 19.3 · Leaflet 1.9.4 + teselas OSM · Web Speech API (solo salida)</text>
+  <text x="40" y="112" font-size="14" font-weight="600" fill="#0D0F12">components/</text>
+  <rect x="20" y="142" width="880" height="96" rx="10" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="40" y="176" font-size="18" font-weight="700" fill="#0D0F12">Next.js 16.5.1 · App Router · Vercel</text>
+  <text x="40" y="202" font-size="14" font-weight="400" fill="#40474E">páginas, API REST y Server Actions</text>
+  <text x="40" y="224" font-size="14" font-weight="600" fill="#0D0F12">app/ · app/api/ · app/acciones.ts</text>
+  <rect x="20" y="254" width="880" height="96" rx="10" fill="#EFE6EE" stroke="#E5ECF1"/>
+  <text x="40" y="288" font-size="18" font-weight="700" fill="#0D0F12">Lógica · TypeScript 7 estricto · zod 4</text>
+  <text x="40" y="314" font-size="14" font-weight="400" fill="#40474E">reglas puras, adaptadores, modelo (fetch a Groq), servidor, demo</text>
+  <text x="40" y="336" font-size="14" font-weight="600" fill="#0D0F12">lib/reglas · fuentes · modelo · servidor · demo</text>
+  <rect x="20" y="366" width="880" height="96" rx="10" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="40" y="400" font-size="18" font-weight="700" fill="#0D0F12">Datos</text>
+  <text x="40" y="426" font-size="14" font-weight="400" fill="#40474E">copias fechadas, modelo de estaciones, escenarios y agregados</text>
+  <text x="40" y="448" font-size="14" font-weight="600" fill="#0D0F12">datos/ · datos/demo/ · datos-publicos/</text>
+  <rect x="930" y="30" width="250" height="432" rx="10" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="950" y="64" font-size="18" font-weight="700" fill="#0D0F12">Pruebas</text>
+  <text x="950" y="96" font-size="14" font-weight="600" fill="#0D0F12">Vitest 5 · pnpm test</text>
+  <text x="950" y="120" font-size="14" font-weight="400" fill="#40474E">54 pruebas, 6 archivos:</text>
+  <text x="950" y="144" font-size="14" font-weight="400" fill="#40474E">reglas, esquema, modelo,</text>
+  <text x="950" y="168" font-size="14" font-weight="400" fill="#40474E">fuentes, http, servicios</text>
+  <text x="950" y="192" font-size="14" font-weight="600" fill="#0D0F12">Sin llamar a Groq:</text>
+  <text x="950" y="216" font-size="14" font-weight="400" fill="#40474E">respuestas guardadas</text>
+  <text x="950" y="240" font-size="14" font-weight="400" fill="#40474E">en datos/demo/</text>
+  <rect x="20" y="482" width="1160" height="56" rx="8" fill="#F1F2F8"/>
+  <text x="40" y="516" font-size="14" font-weight="400" fill="#0D0F12">pnpm 12 · Node ≥ 20.9 · prebuild: pnpm datos (GTFS y CRTM) · notebook M2: Python 3, pandas, openpyxl, matplotlib</text>
+</svg>

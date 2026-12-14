@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Flujo de datos personales</title>
+  <desc id="d">La viajera da su consentimiento y guarda su necesidad (sin escalones o evito escaleras), el trayecto, el tren y la hora de salir de casa. En la demo se guarda solo en la pestaña y se borra con «Cambiar o borrar mi trayecto» o al cerrarla. El servidor lo usa para calcular su aviso y no lo guarda; los avisos de la demo viven en memoria con un trayecto ficticio. No se guardan nombre, teléfono ni diagnóstico. En producción, los trayectos vivirían en el dispositivo (propuesta).</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#40474E"/>
+    </marker>
+    <marker id="flecha-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44846B"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+  <rect x="20" y="30" width="340" height="400" rx="12" fill="#EFE6EE" stroke="#E5ECF1"/>
+  <text x="38" y="60" font-size="18" font-weight="700" fill="#0D0F12">Qué entra</text>
+  <text x="38" y="82" font-size="14" font-weight="400" fill="#40474E">Con consentimiento explícito</text>
+  <rect x="36" y="100" width="308" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="50" y="124" font-size="16" font-weight="600" fill="#0D0F12">Necesidad</text>
+  <text x="50" y="144" font-size="14" font-weight="400" fill="#40474E">«sin escalones» o «evito escaleras»</text>
+  <rect x="36" y="184" width="308" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="50" y="208" font-size="16" font-weight="600" fill="#0D0F12">Trayecto y tren</text>
+  <text x="50" y="228" font-size="14" font-weight="400" fill="#40474E">Parla → Atocha, C-4 de las 7:55</text>
+  <rect x="36" y="268" width="308" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="50" y="292" font-size="16" font-weight="600" fill="#0D0F12">Hora de salir de casa</text>
+  <text x="50" y="312" font-size="14" font-weight="400" fill="#40474E">7:45</text>
+  <rect x="36" y="352" width="308" height="62" rx="8" fill="#FFFFFF" stroke="#D62D61" stroke-width="2"/>
+  <text x="50" y="376" font-size="16" font-weight="600" fill="#0D0F12">Nunca: nombre, teléfono,</text>
+  <text x="50" y="396" font-size="14" font-weight="400" fill="#40474E">diagnóstico ni ubicación</text>
+  <rect x="400" y="30" width="380" height="400" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="418" y="60" font-size="18" font-weight="700" fill="#0D0F12">Dónde vive (demo)</text>
+  <rect x="416" y="100" width="348" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="430" y="124" font-size="16" font-weight="600" fill="#0D0F12">Pestaña del navegador</text>
+  <text x="430" y="144" font-size="14" font-weight="400" fill="#40474E">sessionStorage · usuarios ficticios</text>
+  <text x="430" y="164" font-size="14" font-weight="400" fill="#40474E">simulado</text>
+  <rect x="416" y="206" width="348" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="430" y="230" font-size="16" font-weight="600" fill="#0D0F12">Servidor: solo de paso</text>
+  <text x="430" y="250" font-size="14" font-weight="400" fill="#40474E">calcula aviso y plan en la petición</text>
+  <text x="430" y="270" font-size="14" font-weight="400" fill="#40474E">no lo guarda</text>
+  <rect x="416" y="312" width="348" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="430" y="336" font-size="16" font-weight="600" fill="#0D0F12">IRIS · simulado (memoria)</text>
+  <text x="430" y="356" font-size="14" font-weight="400" fill="#40474E">aviso con trayecto ficticio y perfil</text>
+  <text x="430" y="376" font-size="14" font-weight="400" fill="#40474E">se vacía al reiniciar · simulado</text>
+  <rect x="820" y="30" width="360" height="400" rx="12" fill="#F1F2F8" stroke="#E5ECF1"/>
+  <text x="838" y="60" font-size="18" font-weight="700" fill="#0D0F12">Cuándo se borra</text>
+  <rect x="836" y="100" width="328" height="92" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="850" y="124" font-size="16" font-weight="600" fill="#0D0F12">«Cambiar o borrar</text>
+  <text x="850" y="144" font-size="14" font-weight="400" fill="#40474E">mi trayecto»</text>
+  <text x="850" y="164" font-size="14" font-weight="400" fill="#40474E">un toque</text>
+  <rect x="836" y="206" width="328" height="70" rx="8" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="850" y="230" font-size="16" font-weight="600" fill="#0D0F12">Al cerrar la pestaña</text>
+  <text x="850" y="250" font-size="14" font-weight="400" fill="#40474E">sessionStorage se vacía</text>
+  <rect x="836" y="290" width="328" height="112" rx="8" fill="#F1F2F8" stroke="#40474E" stroke-width="2" stroke-dasharray="2 4"/>
+  <text x="850" y="314" font-size="16" font-weight="600" fill="#0D0F12">Producción · propuesta</text>
+  <text x="850" y="334" font-size="14" font-weight="400" fill="#40474E">trayectos en el dispositivo:</text>
+  <text x="850" y="354" font-size="14" font-weight="400" fill="#40474E">el servidor publica averías y</text>
+  <text x="850" y="374" font-size="14" font-weight="400" fill="#40474E">la app decide si te afectan</text>
+  <path d="M344 146 H416" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M590 192 V206" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M590 298 V312" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <path d="M764 146 H836" stroke="#40474E" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <rect x="20" y="450" width="760" height="90" rx="8" fill="#F1F2F8"/>
+  <text x="36" y="478" font-size="14" font-weight="400" fill="#0D0F12">La necesidad de movilidad puede ser dato de salud (art. 9 RGPD): se pide</text>
+  <text x="36" y="500" font-size="14" font-weight="400" fill="#0D0F12">consentimiento separado y se guarda lo mínimo para avisar, nunca la causa.</text>
+  <text x="36" y="522" font-size="14" font-weight="400" fill="#0D0F12">En la demo todas las personas usuarias son ficticias, y así se indica en pantalla.</text>
+  <rect x="820" y="450" width="200" height="102" rx="8" fill="#FFFFFF" stroke="#E5ECF1"/>
+  <text x="834" y="470" font-size="14" font-weight="700" fill="#0D0F12">Leyenda</text>
+  <rect x="834" y="480" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#81005E" stroke-width="2"/>
+  <text x="878" y="494" font-size="14" font-weight="400" fill="#0D0F12">Construido</text>
+  <rect x="834" y="506" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#81005E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="878" y="520" font-size="14" font-weight="400" fill="#0D0F12">Simulado</text>
+  <rect x="834" y="532" width="34" height="18" rx="4" fill="#F1F2F8" stroke="#40474E" stroke-width="2" stroke-dasharray="2 4"/>
+  <text x="878" y="546" font-size="14" font-weight="400" fill="#0D0F12">Propuesta</text>
+</svg>
