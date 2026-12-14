@@ -3,6 +3,9 @@
 import { useId, useState } from "react";
 import { accionRuta } from "@/app/acciones";
 import type { VistaRuta } from "@/lib/servidor/vistas";
+import { Icono } from "../Icono";
+
+const FUENTE_PROXIMOS = "Horario GTFS de Renfe (CC BY 4.0)";
 import { useDemo } from "../Demo";
 
 /** Ruta sin escalones a cualquier estación del piloto, con la hora del reloj de la demo y las averías de IRIS · simulado. */
@@ -56,6 +59,20 @@ export function RutaLibre({ estaciones, origenInicial, destinoInicial }: { estac
             </ol>
             <p className="muted" style={{ margin: 0 }}>{ruta.texto}</p>
           </>
+        )}
+        {ruta && ruta.proximos.length > 0 && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <h3 style={{ margin: "6px 0 0", fontSize: 18 }}>Próximos trenes</h3>
+            <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6 }}>
+              {ruta.proximos.map((t) => (
+                <li key={`${t.linea}-${t.hora}`} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <Icono nombre={t.accesible ? "hecho" : "alerta"} tam={20} />
+                  <span><span className="fuerte">{t.hora}</span> · {t.linea} hacia {t.destino} · {t.accesible === true ? "tren accesible" : t.accesible === false ? "tren no accesible" : "accesibilidad sin dato"}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="muted" style={{ margin: 0 }}>Desde las {reloj} del lunes 14/12 · {FUENTE_PROXIMOS}</p>
+          </div>
         )}
       </div>
     </section>

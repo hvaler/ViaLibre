@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { opcionesRuta, rutaSinEscalones, SIN_RUTA } from "./vistas";
+import { opcionesRuta, proximosTrenes, rutaSinEscalones, SIN_RUTA } from "./vistas";
 
 describe("Rutas sin escalones a cualquier estación del piloto", () => {
   it("ofrece las estaciones del modelo y las paradas de la C-3 y la C-4", () => {
@@ -13,6 +13,12 @@ describe("Rutas sin escalones a cualquier estación del piloto", () => {
     expect(r.tren).toMatch(/^C-4 de las \d{1,2}:\d{2}$/);
     expect(r.hay).toBe(true);
     expect(r.pasos.length).toBeGreaterThan(0);
+  });
+  it("próximos trenes desde Parla a las 7:50: el primero accesible es la C-4 de las 7:55", () => {
+    const p = proximosTrenes("37012", "18000", "7:50");
+    expect(p.length).toBe(4);
+    expect(p.find((x) => x.accesible === true)).toMatchObject({ hora: "7:55", linea: "C-4" });
+    expect(rutaSinEscalones("37012", "18000", "7:50", []).proximos).toEqual(p);
   });
   it("misma estación o sin trenes: pide asistencia", () => {
     expect(rutaSinEscalones("18000", "18000", "7:50", []).texto).toBe(SIN_RUTA);

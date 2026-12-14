@@ -608,7 +608,21 @@ export { nombreCortoNivel };
 
 // ---------- Rutas sin escalones a cualquier estación del piloto (Fase 2) ----------
 
-export interface VistaRuta { hay: boolean; tren: string | null; llegada: string | null; pasos: string[]; texto: string }
+export interface TrenProximo { hora: string; linea: string; destino: string; accesible: boolean | null }
+export interface VistaRuta { hay: boolean; tren: string | null; llegada: string | null; pasos: string[]; texto: string; proximos: TrenProximo[] }
+export const FUENTE_PROXIMOS = "Horario GTFS de Renfe (CC BY 4.0)";
+
+/** Los n siguientes trenes de origen hacia destino (línea y sentido) desde la hora del reloj, del GTFS real de Renfe. */
+export function proximosTrenes(origen: string, destino: string, reloj: string, n = 4): TrenProximo[] {
+  const { horario } = datos();
+  const ahora = aMinutos(reloj);
+  return viajesEntre(horario, origen, destino)
+    .map(({ viaje, i }) => ({ viaje, sale: viaje.paradas[i]![2] }))
+    .filter((x) => x.sale >= ahora)
+    .sort((a, b) => a.sale - b.sale)
+    .slice(0, n)
+    .map(({ viaje, sale }) => ({ hora: aHora(sale), linea: `C-${viaje.linea.replace(/^C-?/, "").replace(/[a-z]$/, "")}`, destino: corto(viaje.paradas[viaje.paradas.length - 1]![0]), accesible: viaje.accesible }));
+}
 export const SIN_RUTA = "No hay ruta sin escalones: pide asistencia.";
 
 /** Estaciones del piloto: las del modelo (`estaciones.json`) y las paradas de la C-3 y la C-4 del horario. */
@@ -629,14 +643,15 @@ export function rutaSinEscalones(origen: string, destino: string, reloj: string,
     .filter((x) => x.sale >= ahora)
     .sort((a, b) => a.sale - b.sale);
   const primero = viajes[0];
-  if (!primero || origen === destino) return { hay: false, tren: null, llegada: null, pasos: [], texto: SIN_RUTA };
+  const proximos = origen === destino ? [] : proximosTrenes(origen, destino, reloj);
+  if (!primero || origen === destino) return { hay: false, tren: null, llegada: null, pasos: [], texto: SIN_RUTA, proximos };
   const linea = `C-${primero.viaje.linea.replace(/^C-?/, "").replace(/[a-z]$/, "")}`;
   const t = { origen, destino, linea, sale: aHora(primero.sale) };
   const plan = planAlternativo(t, abiertas, horario, modelo, [], { irisConsultado: reloj });
-  if (plan.tipo === "solo_asistencia" || plan.pasos.length === 0) return { hay: false, tren: `${linea} de las ${t.sale}`, llegada: null, pasos: plan.pasos, texto: SIN_RUTA };
+  if (plan.tipo === "solo_asistencia" || plan.pasos.length === 0) return { hay: false, tren: `${linea} de las ${t.sale}`, llegada: null, pasos: plan.pasos, texto: SIN_RUTA, proximos };
   const sinConfirmar = (plan.datos ?? []).some((d) => !d.confirmado);
   return {
-    hay: true, tren: `${linea} de las ${t.sale}`, llegada: plan.llegada, pasos: plan.pasos,
+    hay: true, tren: `${linea} de las ${t.sale}`, llegada: plan.llegada, pasos: plan.pasos, proximos,
     texto: sinConfirmar ? "Hay datos sin confirmar: no damos el viaje por accesible hasta confirmarlos. Si lo necesitas, pide asistencia." : "Hemos comprobado estación, ascensor y tren.",
   };
 }

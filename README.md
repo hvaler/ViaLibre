@@ -63,6 +63,11 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
   `estaciones.json` y las paradas de la C-3 y la C-4; `planAlternativo` con la hora del reloj de la demo (o «No hay ruta
   sin escalones: pide asistencia»).
 
+**Viajera (14/12, 16:30–17:00)**
+
+- **Próximos trenes:** en el resultado de una ruta, los 4 siguientes de esa línea y sentido desde la hora del reloj de
+  la demo, del GTFS real de Renfe, con «tren accesible» en icono y texto. Fuente: «Horario GTFS de Renfe (CC BY 4.0)».
+
 ## Arquitectura
 
 ![Arquitectura de Vía Libre: estación, CAU, servidor, viajera y fuentes externas](docs/diagramas/arquitectura.svg)
