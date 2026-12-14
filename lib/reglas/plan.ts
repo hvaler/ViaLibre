@@ -122,7 +122,18 @@ export function planAlternativo(
   const base = { tramos: [] as TramoPlan[], descartes, asistencia: "Pedir asistencia" as const, avisos };
 
   if (!habitual) {
-    return { ...base, tipo: "solo_asistencia", pasos: [`No encuentro el tren de la ${trayecto.linea} de las ${trayecto.sale ?? "?"} en el horario de hoy.`, pedirAsistencia], llegada: null, llegada_a: null };
+    // Sin hora de tren: si se sabe la vía de llegada, al menos se comprueba el camino sin escalones de ese andén.
+    const anden = destino && trayecto.via_llegada !== undefined ? andenPorVia(destino, trayecto.via_llegada) : null;
+    if (destino && anden) {
+      const ok = andenesAccesibles(destino, averiados.get(destino.stop_id) ?? new Set()).has(anden.id);
+      return {
+        ...base, tipo: ok ? "sin_cambios" : "solo_asistencia",
+        pasos: [ok ? `Llegas a ${nomDestino} por la vía ${trayecto.via_llegada}: su camino sin escalones funciona.` : `La vía ${trayecto.via_llegada} de ${nomDestino} no tiene ahora camino sin escalones.`, pedirAsistencia],
+        llegada: null, llegada_a: nombreDe(horario, trayecto.destino), supuesto: "Asignación de ascensores a andenes supuesta: sin plano oficial.",
+      };
+    }
+    const cual = trayecto.sale ? `de la ${trayecto.linea} de las ${trayecto.sale}` : `de la ${trayecto.linea}: el trayecto no tiene hora de salida`;
+    return { ...base, tipo: "solo_asistencia", pasos: [`No encuentro el tren ${cual}.`, pedirAsistencia], llegada: null, llegada_a: null };
   }
   if (habitual.viaje.accesible !== true) avisos.push(TREN_NO_ACCESIBLE);
 

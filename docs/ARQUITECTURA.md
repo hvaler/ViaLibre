@@ -104,10 +104,11 @@ flowchart LR
 | `POST /api/llamadas/clasificar` | Transcripción → campos propuestos + comprobaciones + preguntas | CAU | M3 |
 | `POST /api/averias` | Registra la avería confirmada (IRIS simulado) y calcula afectados | CAU | M3 |
 | `POST /api/averias/{id}/cerrar` | Cierre confirmado → avisos «Vía libre» | CAU | M3 |
-| `GET /api/averias?estado=abierta` | Averías abiertas con su estado (requiere revisión a las 24 h) | CAU, panel | M3 |
-| `GET /api/avisos?trayecto={id}` | Avisos de un trayecto guardado | App viajera | M3 |
-| `GET /api/estaciones/{stop_id}/accesibilidad` | Grado CRTM, `wheelchair_boarding` GTFS, discrepancia, ascensores y averías abiertas | App, terceros | M3 (si da tiempo) |
-| `GET /api/gtfsrt/alerts.json` | Las averías confirmadas en **GTFS-RT Service Alerts estructurado** | Cualquier app de movilidad | Propuesta |
+| `GET /api/averias` | Averías con su estado (requiere revisión a las 24 h) | CAU, panel | M3 |
+| `GET /api/avisos` | Avisos de Vía Libre y avisos oficiales de Renfe (GTFS-RT) de Parla, Atocha y Sol | App viajera, CAU | M3 |
+| `GET /api/trayectos/{id}/plan` | Plan alternativo y «¿Llegaré?» del trayecto guardado | App viajera | M3 |
+| `GET /api/estaciones/{stop_id}/accesibilidad` | Grado CRTM, `wheelchair_boarding` GTFS, andenes con o sin camino sin escalones y avisos | App, terceros | M3 |
+| `GET /api/gtfsrt/alerts.json` | Las averías confirmadas en **GTFS-RT Service Alerts estructurado** (`ACCESSIBILITY_ISSUE`, estación, elemento, inicio y fin) | Cualquier app de movilidad | M3 |
 
 El último punto es la apuesta de escala. Si Renfe publica sus averías así, las ven Renfe Cercanías, Google Maps,
 Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre.
@@ -136,8 +137,8 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 | `prioridad` | **Simulada** (Renfe autorizó simularla): Alta si hay personas atrapadas, riesgo eléctrico o de seguridad, o la estación o el andén quedan sin acceso; Moderada en el resto. Validada en M2 contra la prioridad real del Excel |
 | `itinerarioAccesible` | Búsqueda en anchura (BFS) en el grafo de la estación sin el ascensor averiado → pasos en texto |
 | `efecto` | Qué andenes se quedan sin camino sin escalones calle ↔ andén con los ascensores que funcionan |
-| `planAlternativo` | (1) Camino dentro de la estación; (2) otro tren que llegue al mismo destino por otro andén con ascensor, con transbordo ≥ 5 min en una estación sin avería abierta ni aviso oficial y **tren accesible** según el GTFS (Marta: Méndez Álvaro + C-10 de las 8:29); (3) estación accesible más cercana de la misma línea (valor más prudente de CRTM y GTFS); siempre «Pedir asistencia» |
-| `llegare` | Hora de llegada del plan frente a la del tren habitual, con el retraso de `trip_updates` (Marta: 8:34, +10 min) |
+| `planAlternativo` | (1) Camino dentro de la estación; (2) otro tren que llegue al mismo destino por otro andén con ascensor, con transbordo ≥ 5 min en una estación del modelo sin avería abierta ni aviso oficial y **tren accesible** según el GTFS (Marta: sigue hasta Sol y vuelve en la C-3 de las 8:32, que entra por la vía 7; el C-4 de las 8:29 se descarta: 2 min); (3) estación accesible más cercana de la misma línea (GTFS `wheelchair_boarding`); siempre «Pedir asistencia» |
+| `llegare` | Hora de llegada del plan frente a la del tren habitual, con el retraso de `trip_updates` (Marta: 8:37, +14 min) |
 | `viajerosAfectados` | Solo los trayectos que llegan, salen o transbordan en el andén afectado, con su perfil («sin escalones» o «evito escaleras»); aviso a la hora de salida − 8 min; uno por avería y trayecto |
 | `estadoAveria` | Más de 24 h sin cambios → «requiere revisión» |
 
@@ -150,7 +151,7 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 | Abuso del endpoint de clasificación (coste) | Límite por IP, longitud máxima de la transcripción y modo demo con respuestas guardadas |
 | Datos de terceros | El Excel y el inventario **no se suben** al repositorio público. Solo se publican agregados |
 | Dependencias | Pocas dependencias, versiones fijadas en `pnpm-lock.yaml` y `pnpm audit` antes de entregar |
-| Cabeceras web | CSP restringida a las fuentes usadas (teselas OSM y las APIs), `X-Content-Type-Options` y `Referrer-Policy` |
+| Cabeceras web | CSP en todas las páginas (`default-src 'self'`, teselas de OSM, `frame-ancestors 'none'`; scripts en línea permitidos porque Next los necesita sin nonce) y `default-src 'none'` en la API; `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` |
 | Suplantación de llamadas (producción) | **Propuesta:** la llamada entra por la centralita del CAU (número identificado). Solo el personal autenticado con SSO corporativo puede confirmar |
 | Trazabilidad | Cada decisión deja rastro: qué propuso el modelo, qué comprobó el código y qué confirmó la persona (registro sin datos personales) |
 
@@ -266,7 +267,7 @@ OpenStreetMap. Sin servidor propio todavía: `/cau` se genera en cada petición 
   pestaña del navegador. Nada sale del navegador.
 
 **Seguridad de la maqueta:** no usa claves ni APIs propias. Cabeceras `X-Content-Type-Options`, `Referrer-Policy` y
-`X-Frame-Options: DENY`; la CSP restringida de la sección 9 queda para M3. `.vercelignore` deja fuera del despliegue
+`X-Frame-Options: DENY`; desde M3, también la CSP de la sección 9. `.vercelignore` deja fuera del despliegue
 `diseno/`, `datos-privados/`, `analisis/` y el resto del material interno.
 
 **Accesibilidad:** enlace «Saltar al contenido», foco visible, objetivos de 44 px (también el zoom del mapa), estados
@@ -276,3 +277,22 @@ la lista de pasos dice lo mismo en texto.
 
 **Banda «Maqueta · datos de demostración»:** fija arriba en todas las pantallas; M3 la sustituye cuando los datos
 salgan de las APIs.
+
+## 16. La lógica real (M3, 14/12)
+
+Detalle de cada función, fuente y endpoint en [`lib/README.md`](../lib/README.md).
+
+- **`lib/reglas/`**: funciones puras con pruebas (Vitest, `pnpm test`), con el GTFS real del lunes 14/12. Incluye las
+  pruebas del recorrido (Marta: Sol + C-3 de las 8:32, llegada 8:37 por la vía 7, +14 min; duplicado; vía 8 sin aviso;
+  cierre «el 3 ya funciona»).
+- **`lib/modelo/`**: Groq (`openai/gpt-oss-120b`, configurable con `GROQ_MODEL`) por `fetch` desde el servidor, salida
+  estructurada estricta y zod; 10 s máx.; si falla, respuesta guardada de `datos/demo/` o reglas, y se dice.
+- **`lib/fuentes/`**: `pnpm datos` (antes de `next build`) descarga el GTFS y el CRTM (capas 0–3) y guarda copias
+  fechadas en `datos/`; el GTFS-RT se lee en vivo con copia de reserva. El zip del GTFS se guarda en `.cache/gtfs`
+  (privada, fuera de git) y el descomprimido tiene un tope.
+- **Modelo de estaciones**: `datos/estaciones.json` (v1: CRTM + OpenStreetMap + inventario), validado con zod al
+  cargar; los andenes son de dos vías (`vias`) y el andén de llegada se busca por la vía.
+- **IRIS · simulado**: registro en memoria de la instancia; se vacía al reiniciar. Los trayectos son de usuarios
+  ficticios.
+- **Seguridad**: clave solo en el servidor; 10 clasificaciones por minuto e IP; transcripción de 2.000 caracteres como
+  máximo y delimitada como dato; registro y cierre exigen `confirmado: true`.

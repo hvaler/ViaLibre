@@ -233,3 +233,12 @@ describe("modelo de estaciones", () => {
     expect(() => validarModeloEstaciones({ version: "v1" })).toThrow(/estaciones/);
   });
 });
+
+describe("trayecto sin hora de tren", () => {
+  it("con la vía de llegada (Leganés, vía 8), comprueba ese andén: con el ASCEN-03-C averiado sigue teniendo camino", () => {
+    const leganes = trayectos.find((t) => t.id === "leganes")!;
+    const plan = planAlternativo(leganes, [{ stop_id: "18000", elemento: "ASCEN-03-C" }], horario, modelo, []);
+    expect(plan.tipo).toBe("sin_cambios");
+    expect(plan.pasos[0]).toMatch(/vía 8/);
+  });
+});

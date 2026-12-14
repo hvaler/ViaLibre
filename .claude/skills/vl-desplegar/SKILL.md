@@ -23,7 +23,7 @@ pnpm test                         # todas las pruebas pasan
 pnpm build                        # el build de producción compila
 git status --short                # nada sin commit: se despliega lo que está en el commit
 git ls-files | grep -Ei '(^|/)\.env|privado|incidencias.*\.xlsx|inventario' && echo "✗ ARCHIVO PRIVADO EN GIT"
-grep -rIl 'gsk_' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.claude . && echo "✗ CLAVE EN EL CÓDIGO"
+grep -rIl 'gsk_' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.claude --exclude-dir=.venv --exclude='.env*' . && echo "✗ CLAVE EN EL CÓDIGO"
 grep -rIl -e 'gsk_' -e 'GROQ_API_KEY' .next/static 2>/dev/null && echo "✗ CLAVE EN EL CLIENTE"
 ```
 
