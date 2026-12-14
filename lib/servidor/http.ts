@@ -2,6 +2,7 @@
  * Respuestas de la API propia: JSON con cabeceras de seguridad, errores legibles, validación del cuerpo con zod,
  * límite de tamaño y límite de peticiones por IP. Solo servidor.
  */
+import { createHash, timingSafeEqual } from "node:crypto";
 import type { z } from "zod";
 
 /** CSP de las respuestas de la API: no cargan nada ni se pueden incrustar. */
@@ -88,4 +89,25 @@ export function limitador(maximo: number, ventanaMs: number, maxIps = 5_000) {
     }
     return null;
   };
+}
+
+/** Variable de entorno con la clave del operador del CAU. Solo en Vercel y en `.env.local`; nunca en el cliente. */
+export const VARIABLE_CLAVE_OPERADOR = "VL_CLAVE_OPERADOR";
+
+const resumen = (t: string) => createHash("sha256").update(t, "utf8").digest();
+
+/**
+ * Comprueba en el servidor la clave del operador (`Authorization: Bearer <clave>`) antes de registrar o cerrar.
+ * Sin la variable configurada, registrar y cerrar quedan desactivados (503): nunca abiertos por defecto.
+ * La comparación es de tiempo constante sobre el SHA-256, para no filtrar la longitud ni el prefijo.
+ */
+export function operador(req: Request, entorno: Record<string, string | undefined> = process.env): Response | null {
+  const clave = entorno[VARIABLE_CLAVE_OPERADOR]?.trim();
+  if (!clave) return error(503, "Registrar y cerrar están desactivados: falta la clave del operador en el servidor.");
+  const m = /^Bearer\s+(.+)$/i.exec(req.headers.get("authorization") ?? "");
+  const dada = m?.[1]?.trim();
+  if (!dada || !timingSafeEqual(resumen(dada), resumen(clave))) {
+    return json({ error: "Hace falta la clave del operador del CAU." }, 401, { "WWW-Authenticate": 'Bearer realm="cau"' });
+  }
+  return null;
 }

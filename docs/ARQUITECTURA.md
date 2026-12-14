@@ -146,13 +146,13 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 
 | Riesgo | Medida |
 |---|---|
-| Fuga de la clave de la API | `GROQ_API_KEY` solo en variables de entorno de Vercel y en `.env.local` (fuera de git). Llamadas solo desde el servidor. `.gitignore` con `.env*` antes del primer commit |
+| Fuga de la clave de la API | `GROQ_API_KEY` y `VL_CLAVE_OPERADOR` solo en variables de entorno de Vercel y en `.env.local` (fuera de git). Llamadas solo desde el servidor. `.gitignore` con `.env*` antes del primer commit |
 | Inyección de instrucciones en la transcripción | La transcripción se trata como **dato**, entre delimitadores y sin capacidad de acción. La salida del modelo se valida con un esquema (zod) y contra el inventario. El modelo no puede registrar, avisar ni cerrar: solo propone |
 | Abuso del endpoint de clasificación (coste) | Límite por IP (la que pone el proxy de Vercel, no la primera de `x-forwarded-for`; al llenarse se descartan las IP más antiguas, nunca todas), longitud máxima de la transcripción, cuerpo leído con tope (413 por `Content-Length` o en cuanto el flujo lo supera) y modo demo con respuestas guardadas |
 | Datos de terceros | El Excel y el inventario **no se suben** al repositorio público. Solo se publican agregados |
 | Dependencias | Pocas dependencias, versiones fijadas en `pnpm-lock.yaml` y `pnpm audit` antes de entregar |
 | Cabeceras web | CSP en todas las páginas (`default-src 'self'`, teselas de OSM, `frame-ancestors 'none'`; scripts en línea permitidos porque Next los necesita sin nonce) y `default-src 'none'` en la API; `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` |
-| Registrar y cerrar sin autenticación (demo) | En la demo, `POST /api/averias` y `/cerrar` no piden sesión: `confirmado: true` es la confirmación del operador, **no** una autorización. El riesgo se limita a «IRIS · simulado» en memoria y a usuarios ficticios, con límite por IP. En producción irían tras el SSO del CAU (fila siguiente) |
+| Registrar y cerrar sin permiso | `POST /api/averias` y `/cerrar` exigen `Authorization: Bearer <clave del operador>`, comprobada en el servidor contra `VL_CLAVE_OPERADOR` (comparación de tiempo constante). Sin la variable configurada, registrar y cerrar quedan desactivados (503), nunca abiertos. `confirmado: true` es la confirmación del operador, no la autorización. Las pantallas no llevan la clave al navegador: la usan desde código de servidor. En producción, el SSO del CAU sustituiría a la clave compartida (fila siguiente) |
 | Suplantación de llamadas (producción) | **Propuesta:** la llamada entra por la centralita del CAU (número identificado). Solo el personal autenticado con SSO corporativo puede confirmar |
 | Trazabilidad | Cada decisión deja rastro: qué propuso el modelo, qué comprobó el código y qué confirmó la persona (registro sin datos personales) |
 

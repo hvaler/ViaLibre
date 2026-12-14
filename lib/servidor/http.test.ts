@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { cuerpo, ipCliente, limitador } from "./http";
+import { cuerpo, ipCliente, limitador, operador } from "./http";
 
 const peticion = (body: BodyInit | null, headers: Record<string, string> = {}) =>
   new Request("http://x/api", { method: "POST", body, headers, ...(body instanceof ReadableStream ? { duplex: "half" } : {}) } as RequestInit);
@@ -50,5 +50,24 @@ describe("ipCliente y limitador", () => {
     expect(de("A")?.status).toBe(429);
     de("B"); de("C");
     expect(de("A")?.status).toBe(429); // A sigue limitada; sale la más antigua solo si pasa de 3
+  });
+});
+
+describe("operador", () => {
+  const conClave = { VL_CLAVE_OPERADOR: "clave-de-prueba" };
+  const con = (auth?: string) => peticion(null, auth ? { authorization: auth } : {});
+
+  it("sin la variable en el servidor, registrar y cerrar quedan desactivados (503)", () => {
+    expect(operador(con("Bearer algo"), {})?.status).toBe(503);
+  });
+
+  it("sin cabecera o con otra clave: 401", () => {
+    expect(operador(con(), conClave)?.status).toBe(401);
+    expect(operador(con("Bearer otra"), conClave)?.status).toBe(401);
+    expect(operador(con("clave-de-prueba"), conClave)?.status).toBe(401);
+  });
+
+  it("con la clave correcta deja pasar", () => {
+    expect(operador(con("Bearer clave-de-prueba"), conClave)).toBeNull();
   });
 });

@@ -31,7 +31,8 @@ confirmación del operador (`confirmado: true` en la API).
 ## Modelo (`lib/modelo/clasificar.ts`)
 
 - `POST https://api.groq.com/openai/v1/chat/completions`, modelo `openai/gpt-oss-120b` (o `GROQ_MODEL`), clave en
-  `GROQ_API_KEY` (solo servidor; nunca en el código, el cliente ni los registros).
+  `GROQ_API_KEY` (solo servidor; nunca en el código, el cliente ni los registros). `VL_CLAVE_OPERADOR`, igual: la
+  comprueba `operador()` en `lib/servidor/http.ts` antes de registrar o cerrar.
 - `response_format: { type: "json_schema", json_schema: { name, strict: true, schema } }`: todos los campos
   obligatorios y `additionalProperties: false`; lo que la llamada no dice va como `"no_dicho"`.
 - Se valida otra vez con zod. Tiempo máximo: 10 s. Si falla, la respuesta guardada de `datos/demo/` para esa
@@ -54,8 +55,8 @@ Cada respuesta dice `origen` («en directo» o «copia local») y `fecha`.
 | Ruta | Qué hace |
 |---|---|
 | `POST /api/llamadas/clasificar` | `{transcripcion}` (máx. 2.000 caracteres, 10 por minuto e IP) → campos del modelo, comprobaciones, efecto, prioridad y preguntas. No registra. |
-| `POST /api/averias` | `{confirmado: true, stop_id, elemento, personas_dentro, estado?, anden?, hora?}` → registra en «IRIS · simulado» y programa los avisos. 409 si ya hay una abierta del mismo elemento. |
-| `POST /api/averias/[id]/cerrar` | `{confirmado: true, hora?}` → cierra y prepara «Vía libre» para quien recibió el aviso. |
+| `POST /api/averias` | Con `Authorization: Bearer <VL_CLAVE_OPERADOR>` (401 sin ella; 503 si el servidor no la tiene). `{confirmado: true, stop_id, elemento, personas_dentro, estado?, anden?, hora?}` → registra en «IRIS · simulado» y programa los avisos. 409 si ya hay una abierta del mismo elemento. |
+| `POST /api/averias/[id]/cerrar` | Con la misma clave del operador. `{confirmado: true, hora?}` → cierra y prepara «Vía libre» para quien recibió el aviso. |
 | `GET /api/averias` | Averías con su estado (`abierta`, `requiere_revision`, `cerrada`). |
 | `GET /api/avisos` | Avisos de Vía Libre y avisos oficiales de Renfe de Parla, Atocha y Sol («Aviso oficial ya publicado», «Ver aviso oficial»). |
 | `GET /api/trayectos/[id]/plan` | Plan alternativo y «¿Llegaré?» del trayecto guardado (`marta`, `getafe`, `villaverde`, `leganes`, `sol`). |

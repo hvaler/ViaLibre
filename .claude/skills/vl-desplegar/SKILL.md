@@ -24,7 +24,7 @@ pnpm build                        # el build de producción compila
 git status --short                # nada sin commit: se despliega lo que está en el commit
 git ls-files | grep -Ei '(^|/)\.env|privado|incidencias.*\.xlsx|inventario' && echo "✗ ARCHIVO PRIVADO EN GIT"
 grep -rIl 'gsk_' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.claude --exclude-dir=.venv --exclude='.env*' . && echo "✗ CLAVE EN EL CÓDIGO"
-grep -rIl -e 'gsk_' -e 'GROQ_API_KEY' .next/static 2>/dev/null && echo "✗ CLAVE EN EL CLIENTE"
+grep -rIl -e 'gsk_' -e 'GROQ_API_KEY' -e 'VL_CLAVE_OPERADOR' .next/static 2>/dev/null && echo "✗ CLAVE EN EL CLIENTE"
 ```
 
 Si algo sale con ✗, **no se despliega**: se arregla primero. La clave de Groq solo se usa en código de servidor
@@ -33,6 +33,9 @@ Si algo sale con ✗, **no se despliega**: se arregla primero. La clave de Groq 
 ## Variables de entorno
 
 - `GROQ_API_KEY` vive **solo** en Vercel (Production y Preview) y en `.env.local` (en `.gitignore`).
+- `VL_CLAVE_OPERADOR` (clave del operador del CAU para registrar y cerrar), igual. Sin ella, registrar y cerrar
+  responden 503. Se genera y se añade sin pasar por esta sesión:
+  `! vercel env add VL_CLAVE_OPERADOR production` (y `preview`).
 - **No pasa por la conversación con el asistente**: ni se pega en el chat ni se exporta en un comando de esta
   sesión, para que el valor no quede en ningún registro.
 - La persona que tiene la clave la añade en el panel de Vercel (Project → Settings → Environment Variables) o
