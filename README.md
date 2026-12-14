@@ -9,6 +9,18 @@ M3: se fija a las 17:45].
 > viajera: [/](https://via-libre-one.vercel.app/)) · [Notebook M2](analisis/m2-incidencias.ipynb) ·
 > Código: [github.com/hvaler/ViaLibre](https://github.com/hvaler/ViaLibre)
 
+## Para quién
+
+- **Personas que no pueden usar escaleras:** en silla de ruedas, con muletas, mayores, con un carrito de bebé o con
+  maletas.
+- **El personal de estación y del CAU,** que trabaja como hoy: una llamada y una confirmación. Vía Libre les quita
+  trabajo de teclear y de avisar uno a uno.
+
+**Marta** (usuaria ficticia) va en silla de ruedas y coge cada mañana la C-4 de Parla de las 7:55 hasta Atocha.
+A las 7:38 se para el ascensor de su andén en Atocha (vía 6), y el jefe de estación llama al CAU.
+A las 7:41, todavía en casa, Marta recibe el aviso: 42 minutos antes de descubrirlo en el andén.
+Sigue hasta Sol, vuelve en la C-3 y llega a Atocha a las 8:37 por la vía 7 (+14 min), en vez de quedarse atrapada.
+
 ## El problema
 
 Cuando se avería un ascensor de Cercanías, quien no puede usar escaleras se entera al llegar. En noviembre de 2026,
@@ -17,13 +29,17 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
 
 ## La solución
 
-1. **Comunica.** El personal de estación llama al CAU, como hoy.
+1. **Comunica.** El personal de estación llama al CAU, como hoy. *La persona usuaria no tiene que hacer nada.*
 2. **Tipifica.** La IA transcribe la llamada y propone los campos; el código los comprueba con el horario, el
-   inventario y la tipología de Renfe; si algo no está claro, pregunta.
-3. **Confirma.** El operador confirma y la avería queda registrada (IRIS, simulado).
-4. **Avisa.** Solo a quien llega a ese andén, 15 minutos antes de salir de casa, con qué hacer: otro ascensor, otra
-   posición en el tren u otra estación accesible.
-5. **Cierra.** Cuando la estación confirma la reparación, «Vía libre».
+   inventario y la tipología de Renfe; si algo no está claro, pregunta. *El aviso sale bien a la primera: la estación,
+   el ascensor y el andén correctos.*
+3. **Confirma.** El operador confirma y la avería queda registrada (IRIS, simulado). *Una persona ha revisado lo que
+   le va a llegar: no recibe avisos falsos.*
+4. **Avisa.** Solo a quien pasa por ese andén, 8 minutos antes de salir de casa (o en cuanto se registra la avería, si
+   ya es más tarde: Marta, a las 7:41 para salir a las 7:45), con qué hacer: otro ascensor, otro tren con su hora de
+   llegada u otra estación accesible. *Se entera en casa, no en el andén, y sabe a qué hora llegará.*
+5. **Cierra.** Cuando la estación confirma la reparación, «Vía libre». *Sabe que mañana puede volver a su camino de
+   siempre.*
 
 ## Arquitectura
 
