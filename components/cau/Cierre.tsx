@@ -44,11 +44,11 @@ export function Cierre({ historiales, siguiente }: { historiales: Record<string,
             {!cc ? (
               <div className="propuesta">
                 <div>
-                  <div className="muted fuerte">Llamada de cierre</div>
+                  <div className="muted fuerte">Aviso de cierre</div>
                   <div className="muted">El modelo propone qué avería se cierra. Tú confirmas.</div>
                 </div>
                 <button className="btn btn-p" type="button" onClick={() => void clasificarCierre()} disabled={ocupado !== null}>
-                  {ocupado === "cierre" ? "Clasificando…" : "Clasificar la llamada"}
+                  {ocupado === "cierre" ? "Revisando…" : "Revisar el aviso"}
                 </button>
               </div>
             ) : !cerrada ? (
@@ -57,8 +57,8 @@ export function Cierre({ historiales, siguiente }: { historiales: Record<string,
                 <div className="propuesta">
                   <div>
                     <div className="muted fuerte">Propuesta</div>
-                    <div style={{ fontSize: 22, fontWeight: 700 }}>{cc.cierre?.propuesta ?? "No es una llamada de cierre"}</div>
-                    <div className="muted">{listo && cc.cierre ? cc.cierre.detalle : cc.cierre?.mensaje ?? "Revisa la llamada."}</div>
+                    <div style={{ fontSize: 22, fontWeight: 700 }}>{cc.cierre?.propuesta ?? "No es un aviso de cierre"}</div>
+                    <div className="muted">{listo && cc.cierre ? cc.cierre.detalle : cc.cierre?.mensaje ?? "Revisa el aviso."}</div>
                   </div>
                   {duda && objetivo && (
                     <button className="btn" type="button" onClick={() => setConfirmada(objetivo.averia.id)} disabled={ocupado !== null}>
@@ -143,7 +143,7 @@ export function Cierre({ historiales, siguiente }: { historiales: Record<string,
         </ul>
       </section>
       <p className="muted" style={{ margin: 0 }}>
-        La IA propone. Las reglas priorizan. Tú confirmas.
+        El sistema propone. Las reglas priorizan. Tú confirmas.
       </p>
     </main>
   );

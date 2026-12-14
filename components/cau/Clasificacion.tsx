@@ -20,11 +20,11 @@ export function Clasificacion({ siguiente }: { siguiente: string }) {
   const motivo = registrada
     ? ""
     : c.tipo === "cierre"
-      ? "Es una llamada de cierre: se gestiona en «Averías abiertas y cierre»."
+      ? "Es un aviso de cierre: se gestiona en «Averías abiertas y cierre»."
       : c.tipo === "ya_existe"
-        ? "Ya hay una avería abierta de este elemento: la llamada se suma a ella, no se crea otra."
+        ? "Ya hay una avería abierta de este elemento: el aviso se suma a ella, no se crea otra."
         : c.errores.length
-          ? "Hay comprobaciones con error: corrige la llamada y vuelve a clasificar."
+          ? "Hay comprobaciones con error: corrige el aviso y vuelve a revisarlo."
           : bloqueo
             ? bloqueo.texto
             : pendientes.length
@@ -37,7 +37,7 @@ export function Clasificacion({ siguiente }: { siguiente: string }) {
         <div className="fila-tit">
           <div>
             <div className="muted fuerte">
-              {c.estacion} · {e.llamada.hora} · {propia ? "Llamada pegada" : e.llamada.quien}
+              {c.estacion} · {e.llamada.hora} · {propia ? "Aviso pegado" : e.llamada.quien}
             </div>
             <h1 className="h1">{c.titulo}</h1>
           </div>
@@ -194,7 +194,7 @@ export function Clasificacion({ siguiente }: { siguiente: string }) {
           </section>
         )}
         <p className="muted" style={{ margin: 0 }}>
-          La IA propone. Las reglas priorizan. Tú confirmas.
+          El sistema propone. Las reglas priorizan. Tú confirmas.
         </p>
       </main>
       <div className="barra-fija">

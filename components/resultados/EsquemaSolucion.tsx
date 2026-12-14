@@ -15,7 +15,7 @@ interface Caja {
 
 const W = 1100;
 const FUENTES: Caja[] = [
-  ["L", "Llamada del personal", "de estación"],
+  ["L", "Aviso del personal", "de estación"],
   ["X", "Excel / IRIS", "(simulado)"],
   ["I", "Inventario de", "ascensores"],
   ["G", "GTFS de Renfe", "horarios y trenes accesibles"],
@@ -24,7 +24,7 @@ const FUENTES: Caja[] = [
 ].map(([id, a, b], i) => ({ id: id!, x: 0, y: 48 + i * 66, w: 300, h: 56, lineas: [a!, b!] }));
 
 const PROCESO: Caja[] = [
-  { id: "IA", x: 400, y: 48, w: 300, h: 64, lineas: ["IA propone", "tipología, elemento, estación"], clase: "esq-marca" },
+  { id: "IA", x: 400, y: 48, w: 300, h: 64, lineas: ["El sistema propone", "tipología, elemento, estación"], clase: "esq-marca" },
   { id: "RG", x: 400, y: 200, w: 300, h: 64, lineas: ["Reglas comprueban y priorizan", "inventario, duplicados, prioridad"], clase: "esq-marca" },
   { id: "OP", x: 400, y: 352, w: 300, h: 64, lineas: ["Operador confirma", "o pregunta"], clase: "esq-marca" },
 ];
@@ -60,7 +60,7 @@ export function EsquemaSolucion() {
         <svg viewBox={`0 0 ${W} 452`} className="esq" role="img" aria-labelledby="esq-tit esq-desc">
           <title id="esq-tit">Esquema de la solución</title>
           <desc id="esq-desc">
-            Seis fuentes alimentan el procesamiento: la IA propone, las reglas comprueban y priorizan, y el operador
+            Seis fuentes alimentan el procesamiento: el sistema propone, las reglas comprueban y priorizan, y el operador
             confirma. Al confirmar, la viajera recibe el aviso; al confirmarse la reparación, el cierre «Vía libre».
           </desc>
           <defs>
@@ -92,7 +92,7 @@ export function EsquemaSolucion() {
       </div>
       <ol className="sr">
         <li>Fuentes: {FUENTES.map((f) => f.lineas.join(" ")).join("; ")}.</li>
-        <li>La llamada va a la IA, que propone tipología, elemento y estación.</li>
+        <li>El aviso del personal va al sistema, que propone tipología, elemento y estación.</li>
         <li>Las reglas comprueban y priorizan con el resto de fuentes: inventario, duplicados y prioridad.</li>
         <li>El operador confirma o pregunta.</li>
         <li>Si confirma: aviso 15 minutos antes de salir (¿Me afecta? ¿Qué hago? ¿Llegaré?).</li>

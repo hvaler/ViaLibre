@@ -23,7 +23,7 @@ export function MarcoCau({ pie, children }: { pie: string; children: ReactNode }
         <div className="hd-in">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/marca/renfe-blanco.png" alt="Renfe" width={83} height={32} />
-          <div className="hd-tit">Vía Libre · CAU · Núcleo Madrid</div>
+          <div className="hd-tit">Vía Libre · Centro de control · Núcleo Madrid</div>
           <nav aria-label="Secciones" className="hd-nav">
             {secciones.map((s) => (
               <Link key={s.href} className="navl" href={s.href} aria-current={ruta === s.href ? "page" : undefined}>

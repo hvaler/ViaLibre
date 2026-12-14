@@ -142,7 +142,7 @@ export function DemoProvider({ lineas, instantaneas, children }: { lineas: Linea
       else setError(r.error);
     } catch {
       if (delEscenario(e.transcripcion)) { vista = inst.clasificacion; aviso = "Sin conexión con el servidor: se usa la respuesta guardada del modelo."; }
-      else setError("Sin conexión con el servidor. Vuelve a probar o usa la llamada del escenario.");
+      else setError("Sin conexión con el servidor. Vuelve a probar o usa el aviso del escenario.");
     }
     if (vista) setEstado((x) => ({ ...x, clasificacion: vista, respuestas: {}, aviso }));
     setOcupado(null);
@@ -214,7 +214,7 @@ export function DemoProvider({ lineas, instantaneas, children }: { lineas: Linea
     const e = ref.current;
     const id = e.cierreClasificacion?.cierre?.averia_id;
     const demo = e.averias.find((a) => a.averia.id === id);
-    if (!demo) { setError("No hay ninguna avería abierta que cerrar con esta llamada."); return false; }
+    if (!demo) { setError("No hay ninguna avería abierta que cerrar con este aviso."); return false; }
     setOcupado("cerrar");
     setError(null);
     const hora = esc.cierre.hora;

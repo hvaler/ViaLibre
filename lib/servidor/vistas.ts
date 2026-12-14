@@ -100,7 +100,7 @@ export async function vistaClasificacion(transcripcion: string, abiertas: Averia
     const c = r.propuesta as { estado: "ok" | "duda" | "error"; averia_id?: string | null; mensaje: string };
     const a = abiertas.find((x) => x.id === c.averia_id);
     return {
-      ...base, tipo: "cierre", titulo: a ? `Cierre propuesto: ${queEs(a).replace(/^el |^la /, "")} ${a.elemento}` : "Llamada de cierre", estacion: a?.estacion ?? campos.estacion,
+      ...base, tipo: "cierre", titulo: a ? `Cierre propuesto: ${queEs(a).replace(/^el |^la /, "")} ${a.elemento}` : "Aviso de cierre", estacion: a?.estacion ?? campos.estacion,
       filas: [], preguntas: [], prioridad: { si: sinPrio, no: sinPrio, dicho: null }, errores: c.estado === "error" ? [c.mensaje] : [], registrable: null,
       cierre: { averia_id: a?.id ?? null, estado: c.estado, mensaje: c.mensaje, propuesta: a ? `Cerrar la avería ${a.elemento}` : c.mensaje, detalle: "El personal de estación confirma la resolución. Tú cierras." },
     };
@@ -133,7 +133,7 @@ export async function vistaClasificacion(transcripcion: string, abiertas: Averia
     if (c.campo === "personas_dentro") {
       const dentro = tipoElemento === "Escaleras mecánicas" ? "en la escalera" : "dentro del ascensor";
       return {
-        campo: c.campo, texto: `¿Hay alguien ${dentro}?`, motivo: "No lo ha dicho en la llamada.",
+        campo: c.campo, texto: `¿Hay alguien ${dentro}?`, motivo: "No lo ha dicho en el aviso.",
         opciones: [
           { etiqueta: "No", valor: "no", texto: `No hay nadie ${dentro}.` },
           { etiqueta: "Sí, hay personas dentro", valor: "si", texto: "Sí, hay personas dentro. La prioridad sube y se sigue el protocolo de atrapamiento (simulado)." },
@@ -494,7 +494,7 @@ export async function vistaViajera(alta: Alta, todas: AveriaDemo[], reloj: strin
       notificacion: { hora: avisoP?.hora ?? reloj, texto: noti },
       trayecto: { origen: corto(t.origen), destino: nomDestino, linea: t.linea, sale: t.sale ?? "", saleDeCasa: t.sale_de_casa ?? "" },
       respuestas: { quePasa: conLineas(quePasaTxt), queHacer: conLineas(queHacerTxt), llegare: llegareTxt, retraso: retrasoTxt, barras },
-      confirmacion: activos[0] ? `Confirmado por el CAU · ${activos[0].x.hora}` : "Sin avisos del CAU",
+      confirmacion: activos[0] ? `Confirmado por el centro de control · ${activos[0].x.hora}` : "Sin avisos del centro de control",
       voz,
       asistencia: "Solicitud enviada. Te confirmaremos si hay personal disponible.",
       avisoOficial: oficialesAqui.length

@@ -99,7 +99,7 @@ export function registrar(p: z.infer<typeof PeticionRegistrar>): { status: numbe
   if (previa) {
     const sumada = { ...previa, llamadas: previa.llamadas + 1, actualizada_en: new Date().toISOString() };
     iris.guardar(sumada, p.sesion);
-    return { status: 409, cuerpo: { error: `Ya hay una avería abierta de ${p.elemento}: la llamada se suma a ella, no se crea otra.`, averia: sumada } };
+    return { status: 409, cuerpo: { error: `Ya hay una avería abierta de ${p.elemento}: el aviso se suma a ella, no se crea otra.`, averia: sumada } };
   }
   const ef = efecto({ stop_id: p.stop_id, elemento: p.elemento }, modelo, iris.abiertas(p.sesion));
   const historial = iris.todas().filter((a) => iris.sesionDe(a.id) === p.sesion);

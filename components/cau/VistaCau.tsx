@@ -15,7 +15,7 @@ import { Progreso, type EstadoEtapa } from "./Progreso";
 import { Viajeros } from "./Viajeros";
 
 export type PasoCau = 1 | 2 | 3 | 4;
-const TITULOS: Record<PasoCau, string> = { 1: "Llamada", 2: "Clasificación", 3: "Viajeros afectados", 4: "Averías abiertas y cierre" };
+const TITULOS: Record<PasoCau, string> = { 1: "Aviso del personal", 2: "Clasificación", 3: "Viajeros afectados", 4: "Averías abiertas y cierre" };
 export const rutaPaso = (p: PasoCau) => (p === 1 ? "/cau" : `/cau?paso=${p}`);
 
 /** Origen de lo que se ve: el modelo en directo, la respuesta guardada o las reglas. Siempre con texto. */
@@ -40,7 +40,7 @@ export function VistaCau({ paso, pie, historiales }: { paso: PasoCau; pie: strin
   const e = escenarioDemo(escenario);
 
   useEffect(() => {
-    document.title = `Vía Libre · CAU · ${TITULOS[paso]}`;
+    document.title = `Vía Libre · Centro de control · ${TITULOS[paso]}`;
   }, [paso]);
 
   // Reloj simulado: llamada → registro → avisos → cierre.
@@ -75,7 +75,7 @@ export function VistaCau({ paso, pie, historiales }: { paso: PasoCau; pie: strin
   };
 
   // Sin los pasos anteriores hechos, se dice qué falta (y no se inventa nada).
-  const falta = paso === 2 && !clasificacion ? "Primero, clasifica la llamada." : (paso === 3 || paso === 4) && !registro ? "Primero, clasifica y registra la avería." : null;
+  const falta = paso === 2 && !clasificacion ? "Primero, revisa el aviso." : (paso === 3 || paso === 4) && !registro ? "Primero, clasifica y registra la avería." : null;
 
   return (
     <MarcoCau pie={pie}>
@@ -115,7 +115,7 @@ export function VistaCau({ paso, pie, historiales }: { paso: PasoCau; pie: strin
             <h1 className="h1">{TITULOS[paso]}</h1>
             <p style={{ margin: 0, fontSize: 20 }}>{falta}</p>
             <Link className="btn btn-p" href={rutaPaso(1)}>
-              Ir a la llamada
+              Ir al aviso
             </Link>
           </section>
         </main>

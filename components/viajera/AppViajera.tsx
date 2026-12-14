@@ -219,7 +219,7 @@ export function AppViajera({ pantalla, opciones }: { pantalla: "respuestas" | "c
         <MarcoMovil titulo="Cercanías · Vía Libre" pie={PIE_DEMO}>
           {cab}
           <p style={{ margin: 0, fontSize: 20 }}>Todavía no hay ninguna avería cerrada de tu camino.</p>
-          <Link className="btn btn-p" href="/cau?paso=4">Ir al cierre en el CAU</Link>
+          <Link className="btn btn-p" href="/cau?paso=4">Ir al cierre en el centro de control</Link>
         </MarcoMovil>
       );
     }
@@ -227,7 +227,7 @@ export function AppViajera({ pantalla, opciones }: { pantalla: "respuestas" | "c
   }
 
   if (pantalla === "camino") {
-    return <Camino vista={vista} volver="/" siguiente="/cau?paso=4" textoSiguiente={`Seguir la demo: el CAU a las ${e.cierre.hora}`} pie={PIE_DEMO} cabecera={cab} />;
+    return <Camino vista={vista} volver="/" siguiente="/cau?paso=4" textoSiguiente={`Seguir la demo: el centro de control a las ${e.cierre.hora}`} pie={PIE_DEMO} cabecera={cab} />;
   }
 
   if (vista.estado === "sin_avisos") {
@@ -252,7 +252,7 @@ export function AppViajera({ pantalla, opciones }: { pantalla: "respuestas" | "c
         </section>
         {!registro && (
           <Link className="btn btn-p" href="/cau">
-            Seguir la demo: la llamada al CAU
+            Seguir la demo: el aviso al centro de control
           </Link>
         )}
         <Borrar />

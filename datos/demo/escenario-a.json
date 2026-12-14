@@ -1,7 +1,7 @@
 {
   "id": "escenario-a",
-  "descripcion": "Avería del ascensor ASCEN-03-C de Atocha Cercanías (vía 6) un lunes, 14/12, a las 7:38. Horarios y trazados (shapes 10_C4b_INV y 10_C3) del GTFS de Renfe del lunes 14/12; cifras de resultados del notebook M2 (incidencias de noviembre de 2026). Usuarios ficticios; IRIS y CAU simulados.",
-  "pie": "Demostración con usuarios ficticios · Pulso, IRIS y CAU simulados",
+  "descripcion": "Avería del ascensor ASCEN-03-C de Atocha Cercanías (vía 6) un lunes, 14/12, a las 7:38. Horarios y trazados (shapes 10_C4b_INV y 10_C3) del GTFS de Renfe del lunes 14/12; cifras de resultados del notebook M2 (incidencias de noviembre de 2026). Usuarios ficticios; IRIS y centro de control simulados.",
+  "pie": "Demostración con usuarios ficticios · Pulso, IRIS y centro de control simulados",
   "lineas": [
     {
       "id": "C-3",
@@ -23,7 +23,7 @@
     {
       "hora": "7:38",
       "paso": 1,
-      "evento": "Llamada del jefe de estación"
+      "evento": "Aviso del jefe de estación"
     },
     {
       "hora": "7:41",
@@ -38,7 +38,7 @@
     {
       "hora": "11:20",
       "paso": 4,
-      "evento": "Llamada de cierre"
+      "evento": "Aviso de cierre"
     }
   ],
   "llamada": {
@@ -145,7 +145,7 @@
     ],
     "pregunta": {
       "texto": "¿Hay alguien dentro del ascensor?",
-      "motivo": "No lo ha dicho en la llamada.",
+      "motivo": "No lo ha dicho en el aviso.",
       "respuestaNo": "No",
       "respuestaSi": "Sí, hay personas dentro",
       "textoNo": "No hay nadie dentro del ascensor.",
@@ -332,7 +332,7 @@
         "etiquetaHoy": "Hoy, por Sol"
       }
     },
-    "confirmacion": "Confirmado por el CAU · 7:41",
+    "confirmacion": "Confirmado por el centro de control · 7:41",
     "voz": "Qué pasa: el ascensor de tu andén en Atocha, vía 6, no funciona. Qué hacer: no bajes en Atocha. Sigue hasta Sol y vuelve en la C-3 de las 8 y 32. Entra en Atocha por el andén de enfrente, que tiene su propio ascensor. ¿Llegaré? Sí. A las 8 y 37. 14 minutos más tarde.",
     "asistencia": "Solicitud enviada. Te confirmaremos si hay personal disponible.",
     "avisoOficial": {
@@ -1173,8 +1173,8 @@
       }
     ],
     "flujo": [
-      "Llamada",
-      "IA propone",
+      "Aviso del personal",
+      "El sistema propone",
       "Reglas comprueban y priorizan",
       "Operador confirma",
       "IRIS (simulado)",
@@ -1205,7 +1205,7 @@
         },
         {
           "nombre": "API de Groq",
-          "texto": "Entiende la llamada y propone los campos."
+          "texto": "Entiende el aviso y propone los campos."
         }
       ]
     },
@@ -1250,7 +1250,7 @@
         },
         {
           "nombre": "API Vía Libre",
-          "texto": "Da planes comprobados a la app y al CAU."
+          "texto": "Da planes comprobados a la app y al centro de control."
         },
         {
           "nombre": "Servicios internos .NET (OsmSharp)",
@@ -1267,7 +1267,7 @@
       {
         "icono": "escudo",
         "titulo": "Seguridad",
-        "texto": "La IA propone, las reglas priorizan y la persona decide. Lo no confirmado no se presenta como accesible. Las claves, solo en el servidor."
+        "texto": "El sistema propone, las reglas priorizan y la persona decide. Lo no confirmado no se presenta como accesible. Las claves, solo en el servidor."
       },
       {
         "icono": "candado",

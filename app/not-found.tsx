@@ -7,7 +7,7 @@ export default function NoEncontrada() {
       <p>La maqueta tiene dos puntos de entrada:</p>
       <p style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         <Link className="btn btn-p" href="/cau">
-          CAU · avería en curso
+          Centro de control · avería en curso
         </Link>
         <Link className="btn btn-s" href="/">
           App de la viajera

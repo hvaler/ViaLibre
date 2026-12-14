@@ -41,24 +41,24 @@ export function Llamada({ siguiente }: { siguiente: string }) {
   return (
     <main id="contenido" className="main w960">
       <div className="fila-tit">
-        <h1 className="h1">Una llamada nueva</h1>
+        <h1 className="h1">Un aviso nuevo</h1>
         <span className="tag">
           <Icono nombre="aviso" tam={18} />
-          Llamada de demo · sin micrófono
+          Aviso de demo · sin micrófono
         </span>
       </div>
       <p style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>Los viajeros lo ven primero. El personal lo confirma.</p>
       <Pulso />
-      <div className="muted fuerte">Segundo origen · Llamada al CAU · jefe de estación</div>
+      <div className="muted fuerte">Segundo origen · Aviso al centro de control · jefe de estación</div>
       <section className="card fade" aria-labelledby="ll-t" style={{ padding: 32, display: "flex", flexDirection: "column", gap: 24 }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 20px" }}>
           <div className="circ" style={{ width: 56, height: 56 }}>
             <Icono nombre="telefono" tam={28} />
           </div>
           <div style={{ flex: 1, minWidth: 240 }}>
-            <div className="muted fuerte">Llamada entrante · {e.llamada.hora}</div>
+            <div className="muted fuerte">Aviso entrante · {e.llamada.hora}</div>
             <h2 id="ll-t" style={{ margin: 0, fontSize: 26, lineHeight: 1.25 }}>
-              {propia ? "Llamada pegada por el operador" : `${e.llamada.quien} · ${e.llamada.estacion}`}
+              {propia ? "Aviso pegado por el operador" : `${e.llamada.quien} · ${e.llamada.estacion}`}
             </h2>
           </div>
           <div className={terminado ? "wave idle" : "wave"} aria-hidden="true">
@@ -79,7 +79,7 @@ export function Llamada({ siguiente }: { siguiente: string }) {
                 </button>
               )}
               <button className="btn btn-s btn-sm" type="button" aria-expanded={pegar} aria-controls="pegar" onClick={() => { setBorrador(transcripcion); setPegar(!pegar); }}>
-                {pegar ? "Cancelar" : "Pegar otra llamada"}
+                {pegar ? "Cancelar" : "Pegar otro aviso"}
               </button>
               {propia && !pegar && (
                 <button className="btn btn-s btn-sm" type="button" onClick={() => cambiarTranscripcion(e.llamada.texto)}>
@@ -91,7 +91,7 @@ export function Llamada({ siguiente }: { siguiente: string }) {
           {pegar ? (
             <div id="pegar" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <label htmlFor="pegar-t" className="fuerte">
-                Transcripción de la llamada (máximo {MAXIMO} caracteres)
+                Transcripción del aviso (máximo {MAXIMO} caracteres)
               </label>
               <textarea id="pegar-t" className="area" rows={5} maxLength={MAXIMO} value={borrador} onChange={(ev) => setBorrador(ev.target.value)} aria-describedby="pegar-n" />
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
@@ -99,7 +99,7 @@ export function Llamada({ siguiente }: { siguiente: string }) {
                   {borrador.length} de {MAXIMO} caracteres. Se trata como dato: el modelo solo propone campos.
                 </span>
                 <button className="btn btn-p btn-sm" type="button" disabled={borrador.trim().length < 5} onClick={() => { cambiarTranscripcion(borrador.trim()); setPegar(false); }}>
-                  Usar esta llamada
+                  Usar este aviso
                 </button>
               </div>
             </div>
@@ -118,7 +118,7 @@ export function Llamada({ siguiente }: { siguiente: string }) {
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16, borderTop: "1px solid var(--bd)", paddingTop: 24 }}>
           <p className="muted" style={{ margin: 0, maxWidth: 520 }}>
-            Vía Libre lee la llamada y propone los campos de la avería. Tú los revisas antes de registrar nada.
+            Vía Libre lee el aviso y propone los campos de la avería. Tú los revisas antes de registrar nada.
           </p>
           <button className="btn btn-p" type="button" onClick={enviar} disabled={ocupado !== null || pegar} aria-describedby="cl-estado">
             {ocupado === "clasificar" ? "Clasificando…" : "Clasificar"}
@@ -126,7 +126,7 @@ export function Llamada({ siguiente }: { siguiente: string }) {
           </button>
         </div>
         <div id="cl-estado" aria-live="polite">
-          {ocupado === "clasificar" && <p className="muted fuerte" style={{ margin: 0 }}>Clasificando la llamada con el modelo…</p>}
+          {ocupado === "clasificar" && <p className="muted fuerte" style={{ margin: 0 }}>Revisando el aviso con el sistema…</p>}
           {error && (
             <p className="fuerte" role="alert" style={{ margin: 0, display: "flex", gap: 8, alignItems: "flex-start" }}>
               <Icono nombre="alerta" tam={22} color="#D62D61" style={{ flex: "none" }} />

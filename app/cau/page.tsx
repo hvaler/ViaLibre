@@ -4,7 +4,7 @@ import { VistaCau, type PasoCau } from "@/components/cau/VistaCau";
 import { escenario } from "@/datos/demo/escenario";
 import { cargarAnalisis, historialDe } from "./resultados/analisis";
 
-export const metadata: Metadata = { title: "Vía Libre · CAU" };
+export const metadata: Metadata = { title: "Vía Libre · Centro de control" };
 
 /** Elementos de los tres escenarios: su historial sale del análisis de M2 cuando existe. */
 const ELEMENTOS = ["ASCEN-03-C", "ASCEN-03", "ESCM-37"];

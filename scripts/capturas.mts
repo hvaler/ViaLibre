@@ -66,7 +66,7 @@ try {
     await foto(page, v.carpeta, "06-tres-personas", v.entera);
 
     await page.goto(`${BASE}/cau?paso=4`);
-    await page.getByRole("button", { name: "Clasificar la llamada" }).click();
+    await page.getByRole("button", { name: "Revisar el aviso" }).click();
     await page.getByRole("button", { name: "Confirmar cierre" }).waitFor({ timeout: 40_000 });
     const si = page.getByRole("button", { name: /^Sí, es/ });
     if (await si.count()) await si.click();

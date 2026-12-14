@@ -24,7 +24,7 @@ export interface ParadaBuscable { stop_id: string; nombre: string }
 /** Busca la estación en las paradas del horario. «Atocha Cercanías» → 18000 «Madrid-Atocha Cercanías». */
 export function buscarEstacion(texto: string, paradas: Record<string, { nombre: string }>): ResultadoBusqueda<ParadaBuscable> {
   const q = palabras(texto);
-  if (q.length === 0) return { estado: "duda", opciones: [], mensaje: "La llamada no dice la estación." };
+  if (q.length === 0) return { estado: "duda", opciones: [], mensaje: "El aviso no dice la estación." };
   const candidatas: (ParadaBuscable & { sobra: number })[] = [];
   for (const [stop_id, p] of Object.entries(paradas)) {
     const s = palabras(p.nombre);
@@ -60,7 +60,7 @@ const NUMEROS: Record<string, number> = { uno: 1, dos: 2, tres: 3, cuatro: 4, ci
  */
 export function buscarElemento(elementos: ElementoInventario[], texto: string): ResultadoBusqueda<ElementoInventario> {
   const n = normalizar(texto);
-  if (!n || n === "no dicho") return { estado: "duda", opciones: elementos, mensaje: "La llamada no dice qué ascensor o escalera." };
+  if (!n || n === "no dicho") return { estado: "duda", opciones: elementos, mensaje: "El aviso no dice qué ascensor o escalera." };
   const codigo = /\b(ascen|escm)\s*(\d+)(\s*c\b)?/i.exec(n);
   let tipo = TIPOS.find((t) => t.patron.test(n));
   let numero: number | null = null;

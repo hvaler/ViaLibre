@@ -62,9 +62,9 @@ export function comprobarAveria(campos: CamposLlamada, horario: Pick<Horario, "p
     const tipo = res.elemento.tipo;
     if (campos.subcategoria === NO_DICHO) c.push({ campo: "subcategoria", estado: "ok", mensaje: `${tipo}, por el código ${res.elemento.codigo}.`, valor: tipo });
     else if (campos.subcategoria === tipo) c.push({ campo: "subcategoria", estado: "ok", mensaje: `${tipo}: coincide con el código.`, valor: tipo });
-    else c.push({ campo: "subcategoria", estado: "duda", mensaje: `La llamada dice ${campos.subcategoria}, pero ${res.elemento.codigo} es ${tipo}.`, opciones: [tipo, campos.subcategoria] });
+    else c.push({ campo: "subcategoria", estado: "duda", mensaje: `El aviso dice ${campos.subcategoria}, pero ${res.elemento.codigo} es ${tipo}.`, opciones: [tipo, campos.subcategoria] });
   } else {
-    c.push({ campo: "subcategoria", estado: campos.subcategoria === NO_DICHO ? "duda" : "ok", mensaje: campos.subcategoria === NO_DICHO ? "Sin tipología." : `${campos.subcategoria}, según la llamada.`, valor: campos.subcategoria === NO_DICHO ? undefined : campos.subcategoria });
+    c.push({ campo: "subcategoria", estado: campos.subcategoria === NO_DICHO ? "duda" : "ok", mensaje: campos.subcategoria === NO_DICHO ? "Sin tipología." : `${campos.subcategoria}, según el aviso.`, valor: campos.subcategoria === NO_DICHO ? undefined : campos.subcategoria });
   }
 
   // Andén, si la llamada lo dice (la asignación de ascensores a andenes es supuesta)
@@ -75,7 +75,7 @@ export function comprobarAveria(campos: CamposLlamada, horario: Pick<Horario, "p
     c.push({
       campo: "anden",
       estado: coincide ? "ok" : "duda",
-      mensaje: coincide ? `${res.elemento.codigo} da al andén de la vía ${via}. Supuesto: sin plano oficial.` : `La llamada dice «${campos.anden}»; en el modelo, ${res.elemento.codigo} une ${da}. Supuesto: sin plano oficial.`,
+      mensaje: coincide ? `${res.elemento.codigo} da al andén de la vía ${via}. Supuesto: sin plano oficial.` : `El aviso dice «${campos.anden}»; en el modelo, ${res.elemento.codigo} une ${da}. Supuesto: sin plano oficial.`,
       supuesto: true,
     });
   }
@@ -85,19 +85,19 @@ export function comprobarAveria(campos: CamposLlamada, horario: Pick<Horario, "p
     const previa = abiertas.find((a) => !a.cerrada_en && a.stop_id === res.stop_id && a.elemento === res.elemento!.codigo);
     if (previa) {
       res.duplicada_de = previa.id;
-      c.push({ campo: "duplicado", estado: "error", mensaje: `Ya hay una avería abierta de ${previa.elemento} (${previa.id}): la llamada se suma a ella, no se crea otra.`, valor: previa.id });
+      c.push({ campo: "duplicado", estado: "error", mensaje: `Ya hay una avería abierta de ${previa.elemento} (${previa.id}): el aviso se suma a ella, no se crea otra.`, valor: previa.id });
     } else c.push({ campo: "duplicado", estado: "ok", mensaje: `No hay otra avería abierta de ${res.elemento.codigo}.` });
   }
 
   // Personas dentro (solo si el elemento lleva cabina)
   const conCabina = (res.elemento?.tipo ?? campos.subcategoria) !== "Escaleras mecánicas";
   if (conCabina) {
-    if (campos.personas_dentro === NO_DICHO) c.push({ campo: "personas_dentro", estado: "duda", mensaje: "¿Hay alguien dentro? La llamada no lo dice.", opciones: ["Sí", "No"] });
+    if (campos.personas_dentro === NO_DICHO) c.push({ campo: "personas_dentro", estado: "duda", mensaje: "¿Hay alguien dentro? El aviso no lo dice.", opciones: ["Sí", "No"] });
     else c.push({ campo: "personas_dentro", estado: "ok", mensaje: campos.personas_dentro === "si" ? "Hay personas dentro." : "No hay nadie dentro." });
   }
 
   // Confianza baja del modelo
-  const nombres: Record<CampoLlamada, string> = { tipo_llamada: "el tipo de llamada", estacion: "la estación", elemento: "el elemento", anden: "el andén", subcategoria: "la tipología", estado: "el estado", personas_dentro: "si hay personas dentro" };
+  const nombres: Record<CampoLlamada, string> = { tipo_llamada: "el tipo de aviso", estacion: "la estación", elemento: "el elemento", anden: "el andén", subcategoria: "la tipología", estado: "el estado", personas_dentro: "si hay personas dentro" };
   for (const [campo, valor] of Object.entries(campos.confianza) as [CampoLlamada, number][]) {
     if (valor >= CONFIANZA_MINIMA) continue;
     const vacio = campo !== "tipo_llamada" && campo !== "personas_dentro" && campo !== "subcategoria" && !dicho(campos[campo]);

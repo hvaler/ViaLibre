@@ -1,7 +1,7 @@
 import { Icono } from "../Icono";
 
 export type EstadoEtapa = "hecha" | "ahora" | "pendiente";
-const etapas = ["Llamada", "Clasificada", "Registrada", "Avisados", "Resuelta"];
+const etapas = ["Aviso", "Clasificada", "Registrada", "Avisados", "Resuelta"];
 
 /** Línea de progreso de la avería: cada etapa lleva número o marca y texto, nunca solo color. */
 export function Progreso({ estados }: { estados: EstadoEtapa[] }) {

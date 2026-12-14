@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atocha en 3D · Vía Libre · vista del CAU y del jurado</title>
-  <meta name="description" content="Modelo 3D de Atocha Cercanías con los datos de Vía Libre: niveles del CRTM, ascensores del inventario y estado de IRIS (simulado). Vista para el personal del CAU y para el jurado." />
+  <title>Atocha en 3D · Vía Libre · vista del centro de control y del jurado</title>
+  <meta name="description" content="Modelo 3D de Atocha Cercanías con los datos de Vía Libre: niveles del CRTM, ascensores del inventario y estado de IRIS (simulado). Vista para el personal del centro de control y para el jurado." />
   <!-- Todo se sirve desde el propio proyecto (sin CDN): el día de la final la red puede fallar. -->
   <!-- estilos.css: CSS de Tailwind generado una vez con las clases que usa esta página (sin CDN). -->
   <link rel="stylesheet" href="/atocha-3d/estilos.css" />
@@ -293,7 +293,7 @@
         <div class="flex items-center gap-3">
           <span class="font-bold tracking-tight text-xl text-white">Vía Libre</span>
           <span class="h-5 w-px bg-white/30"></span>
-          <span class="text-sm font-semibold text-white">Atocha en 3D · CAU y jurado</span>
+          <span class="text-sm font-semibold text-white">Atocha en 3D · Centro de control y jurado</span>
         </div>
 
         <!-- Orientación Norte (N) fiel al plano -->
@@ -316,7 +316,7 @@
         <p class="supuesto mt-2">Supuesto: sin plano oficial · asignación de ascensores a andenes supuesta</p>
         <div class="flex flex-wrap items-center gap-2 mt-2">
           <a href="/camino#dentro" class="renfe-btn renfe-btn-primary text-sm">Ver el esquema accesible</a>
-          <a href="/cau" class="renfe-btn renfe-btn-secondary text-sm">Volver al CAU</a>
+          <a href="/cau" class="renfe-btn renfe-btn-secondary text-sm">Volver al centro de control</a>
         </div>
         <p class="text-xs text-[#40474E] mt-2">El esquema accesible (pantalla 6, pestaña «Dentro de la estación») es la alternativa a esta vista para lector de pantalla y teclado.</p>
 
@@ -447,7 +447,7 @@
   <script>
     /**
      * ============================================================================
-     * ATOCHA EN 3D · VÍA LIBRE (vista para el personal del CAU y para el jurado)
+     * ATOCHA EN 3D · VÍA LIBRE (vista para el personal del centro de control y para el jurado)
      * Modelo 3D hecho por el equipo el 14/12, con los datos de Vía Libre:
      * - Niveles reales del CRTM (datos/estaciones.json v1): calle (0), vestíbulo (−1) y andenes (−3).
      *   Las alturas en pantalla son esquemáticas; los números de nivel son los del CRTM.
@@ -1937,8 +1937,8 @@
                 Impacto sin escalones: ${activeInc.blocksPMR ? 'corta el paso sin escalones' : 'paso sin escalones disponible con precaución'}${activeInc.confirmada ? '' : ' (propuesto, sin confirmar)'}
               </div>
               ${activeInc.confirmada
-                ? `<a href="/cau" class="renfe-btn renfe-btn-secondary w-full mt-1">Cerrar la avería en el CAU (lo confirma el operador)</a>`
-                : `<a href="/cau" class="renfe-btn renfe-btn-primary w-full mt-1">Revisar y registrar en IRIS desde el CAU</a>
+                ? `<a href="/cau" class="renfe-btn renfe-btn-secondary w-full mt-1">Cerrar la avería en el centro de control (lo confirma el operador)</a>`
+                : `<a href="/cau" class="renfe-btn renfe-btn-primary w-full mt-1">Revisar y registrar en IRIS desde el centro de control</a>
                    <button type="button" id="btn-descartar-pulso" class="renfe-btn renfe-btn-secondary w-full">Descartar este aviso de Pulso</button>`}
             </div>
           `
@@ -2003,7 +2003,7 @@
           <form id="form-incident" class="space-y-3">
             <p class="p-3 rounded-2xl bg-[#F1F2F8] border border-[#E5ECF1] text-sm text-[#0D0F12]">
               Se crea un aviso de <strong>Pulso (simulado)</strong>: queda <strong>sin confirmar</strong> y no cambia
-              las rutas hasta que el operador lo registre en IRIS desde el CAU. Nada se registra ni se avisa desde aquí.
+              las rutas hasta que el operador lo registre en IRIS desde el centro de control. Nada se registra ni se avisa desde aquí.
             </p>
             <div>
               <label for="inc-element" class="block text-xs font-bold text-[#40474E] mb-1">1. Elemento afectado</label>
@@ -2124,7 +2124,7 @@
                       <div class="text-xs text-[#40474E]">${esc(inc.type)}${inc.timestamp ? ` · ${esc(inc.timestamp)}` : ''} · ${esc(origenTexto(inc))}</div>
                       ${inc.note ? `<div class="text-xs text-[#0D0F12] italic">“${esc(inc.note)}”</div>` : ''}
                       ${inc.confirmada
-                        ? `<a href="/cau" class="renfe-btn renfe-btn-secondary w-full text-sm">Cerrar en el CAU (lo confirma el operador)</a>`
+                        ? `<a href="/cau" class="renfe-btn renfe-btn-secondary w-full text-sm">Cerrar en el centro de control (lo confirma el operador)</a>`
                         : `<button type="button" data-discard-el="${esc(inc.elementId)}" class="btn-discard-item renfe-btn renfe-btn-secondary w-full text-sm">Descartar este aviso de Pulso</button>`}
                     </li>
                   `;
@@ -2148,7 +2148,7 @@
       }
     }
 
-    // Solo se descartan avisos de Pulso (simulados) de esta vista. Las averías de IRIS se cierran en el CAU,
+    // Solo se descartan avisos de Pulso (simulados) de esta vista. Las averías de IRIS se cierran en el centro de control,
     // con la confirmación del operador.
     function discardPulso(elementId) {
       state.incidents = state.incidents.filter(i => !(i.elementId === elementId && !i.confirmada));

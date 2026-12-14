@@ -55,7 +55,7 @@ async function escenarioA(page: Page, tamano: string, tema: string) {
   await page.goto(`${BASE}/camino`);
   await medir(page, "/camino", "escenario", tamano, tema);
   await page.goto(`${BASE}/cau?paso=4`);
-  await page.getByRole("button", { name: "Clasificar la llamada" }).click();
+  await page.getByRole("button", { name: "Revisar el aviso" }).click();
   const si = page.getByRole("button", { name: /^Sí, es/ });
   await page.getByRole("button", { name: "Confirmar cierre" }).waitFor({ timeout: 40_000 });
   if (await si.count()) await si.click();
