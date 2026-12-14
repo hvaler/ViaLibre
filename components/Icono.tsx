@@ -93,6 +93,7 @@ const trazos: Record<string, ReactNode> = {
     </>
   ),
   anden: <path d="M7 4v16M17 4v16M7 9h10M7 15h10" />,
+  silla: (<><circle cx="10" cy="4" r="2" /><path d="M10 7v6h6l3 6M10 10h5M8 10.5A6 6 0 1 0 15.5 18" /></>),
   ascensor: (
     <>
       <rect x="5" y="3" width="14" height="18" rx="2" />

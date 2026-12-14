@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/cau": ["./datos-publicos/*.json", "./datos-publicos/*.csv"],
     "/api/**/*": ["./datos/*.json", "./datos/demo/*.json"],
+    // /tu-viaje (Fase 2) es dinámica (lee ?origen, ?destino y ?hora) y calcula el plan en el servidor.
+    "/tu-viaje": ["./datos/*.json", "./datos/demo/*.json"],
   },
   // Atocha en 3D: página estática en public/atocha-3d/ (three.js r128 servido desde el proyecto, sin CDN).
   async rewrites() {
