@@ -236,3 +236,18 @@ body { padding-top: 32px; }
   .main { padding-left: 16px; padding-right: 16px; }
   .h1 { font-size: 30px; }
 }
+
+/* ---------- Resultados del análisis (M2) ---------- */
+.fuente { margin: 4px 0 0; color: var(--tx2); font-size: 16px; line-height: 1.45; }
+.pendiente { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 12px; border: 2px dashed var(--tx2); color: var(--tx); }
+.esq-marco { overflow-x: auto; }
+.esq { display: block; width: 100%; min-width: 900px; height: auto; color: var(--tx2); }
+.esq-caja { fill: var(--sf); stroke: var(--tx2); stroke-width: 1.5; }
+.esq-caja.esq-marca { stroke: var(--link); stroke-width: 2; fill: var(--soft); }
+.esq-caja.esq-ok { stroke: #44846B; stroke-width: 4; }
+.esq-check { fill: none; stroke: #44846B; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.esq-flecha { fill: none; stroke: var(--tx2); stroke-width: 2; }
+.esq-t { fill: var(--tx); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 17px; }
+.esq-t1 { font-weight: 700; }
+.esq-t2 { fill: var(--tx2); }
+.esq-col { fill: var(--tx); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; }
