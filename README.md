@@ -6,7 +6,8 @@ Hackathon Renfe Digital 2026 · Reto 03, Accesibilidad e inclusión · Equipo 4 
 M3: se fija a las 17:45].
 
 > **[Maqueta M1 en Vercel](https://via-libre-one.vercel.app)** (CAU: [/cau](https://via-libre-one.vercel.app/cau) ·
-> viajera: [/](https://via-libre-one.vercel.app/)) · [Notebook M2](analisis/m2-incidencias.ipynb)
+> viajera: [/](https://via-libre-one.vercel.app/)) · [Notebook M2](analisis/m2-incidencias.ipynb) ·
+> Código: [github.com/hvaler/ViaLibre](https://github.com/hvaler/ViaLibre)
 
 ## El problema
 
