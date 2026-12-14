@@ -41,6 +41,10 @@ Horas del GTFS de Renfe del lunes 14/12:
 | `/tres-personas` | Jurado, Renfe | La misma avería para Marta (discapacidad motriz), Luis (visual: tres pasos por voz con «Escuchar» y «Siguiente paso») y Ana (auditiva: aviso visual con vibración y el texto de la megafonía), cada una con su plan real | Construido · usuarios ficticios |
 | `/` | Viajera | Alta con consentimiento y, si hay aviso, las tres respuestas en lectura fácil, con «Leer en voz alta» | Construido |
 | `/camino` | Viajera | Plan en el mapa con sus pasos y «Dentro de la estación»: esquema de niveles (supuesto, sin plano oficial) y lista numerada | Construido |
+| `/` · `/camino` | Viajera | «Pedir asistencia»: formulario para Renfe Atendo (estación, tipo de ayuda, punto de encuentro, tren y hora) y acuse «Te confirmaremos si hay personal disponible» | Construido · Renfe Atendo simulado |
+| `/` | Viajera | En el alta, «¿Por dónde quieres el aviso?» (en la app o por WhatsApp · simulado, sin número) y «Mis rutas habituales» | Construido · usuarios ficticios |
+| `/` · `/camino` | Viajera | «Texto grande y contraste alto», junto a «Lectura fácil» | Construido |
+| `/camino` | Viajera | «Otra ruta sin escalones»: origen y destino entre estaciones del piloto (C-3 y C-4), con la hora del reloj de la demo; o «No hay ruta sin escalones: pide asistencia» | Construido · solo trenes directos |
 | `/via-libre` | Viajera | «Vía libre» cuando se cierra la avería | Construido |
 
 ## Si también falla la alternativa (escenario B)
@@ -54,5 +58,7 @@ libre» de Sol y vuelve el plan por Sol mientras Atocha siga abierta.
 
 - No escucha llamadas en directo: la llamada es un texto de demo (el operador puede pegar otra).
 - No registra en el IRIS real ni envía notificaciones reales: IRIS y la app son simulados.
-- No reserva la asistencia: «Pedir asistencia» es una solicitud que Renfe confirma.
+- No reserva la asistencia: «Pedir asistencia» es una solicitud que Renfe confirma, y en la demo no se envía.
+- No envía avisos por WhatsApp ni pide el número: es una opción simulada.
+- No busca rutas con transbordo en «Otra ruta sin escalones»: solo trenes directos.
 - No tiene planos oficiales: qué ascensor une cada nivel es un supuesto y se dice en pantalla.

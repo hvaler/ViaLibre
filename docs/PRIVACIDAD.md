@@ -10,6 +10,8 @@
 |---|---|
 | Lo que elige en el alta: «Necesito acceso sin escalones», «Evito escaleras», «Avisos por voz», «Avisos visuales», «Lectura fácil» | La discapacidad o un diagnóstico |
 | El trayecto (origen y destino), el tren y la hora de salir de casa | Nombre, teléfono, correo o ubicación |
+| Por dónde quiere el aviso: «En la app» o «Por WhatsApp · simulado» (sin número) | El número de WhatsApp: no se pide; el esquema del alta descarta un campo `telefono` |
+| — | La solicitud de asistencia a Renfe Atendo: es simulada, se queda en la pantalla y no se envía |
 | — | El audio de la llamada (en la demo no hay audio: es un texto) |
 
 ## Dónde vive y cuándo se borra

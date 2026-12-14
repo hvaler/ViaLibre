@@ -6,6 +6,10 @@
 
 **7 rutas · 0 fallos graves · 14/12/2026, 13:43** (producción, `https://via-libre-one.vercel.app`).
 
+**Actualización Fase 2 · 14/12/2026, 16:30:** 96 mediciones · 0 fallos graves (build de producción en local). Se
+añaden un tercer tema, «grande» (interruptor «Texto grande y contraste alto» activado), y tres estados: formulario de
+asistencia abierto, acuse de la solicitud y ruta sin escalones calculada en `/camino`.
+
 `pnpm a11y` recorre con Playwright y axe-core (`@axe-core/playwright`, reglas WCAG 2.0, 2.1 y 2.2, niveles A y AA)
 las rutas `/`, `/camino`, `/via-libre`, `/tres-personas`, `/cau`, `/cau/resultados` y `/cau/escala`. Lo hace en
 móvil (390 × 844) y escritorio (1440 × 900), en modo claro y oscuro. Primero mide cada ruta sin estado. Después
@@ -77,4 +81,8 @@ lista de pasos.
 - **Transparencia:** cada alternativa dice qué datos usa y de cuándo; lo no confirmado dice «sin confirmar», con icono
   y texto, y el viaje no se da por accesible.
 - **Movimiento reducido** (`prefers-reduced-motion`) y modo oscuro.
+- **Texto grande y contraste alto:** interruptor junto a «Lectura fácil»: letra base de 20 px, solo texto #0D0F12
+  sobre blanco y bordes de 2 px. Se recuerda en el navegador. `pnpm a11y` lo mide también activado.
+- **Pedir asistencia a Renfe Atendo (simulado):** formulario con `<label>` en cada campo, botones de 44 px, errores
+  con ✗ y texto, foco en el título al abrir y vuelta al botón al cerrar (comprobado con Playwright el 14/12).
 - **Personal del CAU:** una pregunta cada vez y con su motivo; nada se registra sin su confirmación.

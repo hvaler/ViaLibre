@@ -131,6 +131,7 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
 | `llegare` | Hora de llegada del plan frente a la del tren habitual, con el retraso de `trip_updates` (Marta: 8:37, +14 min) |
 | `viajerosAfectados` | Solo los trayectos que llegan, salen o transbordan en el andén afectado, con su perfil («sin escalones» o «evito escaleras»); aviso a la hora de salida − 8 min; uno por avería y trayecto |
 | `estadoAveria` | Más de 24 h sin cambios → «requiere revisión» |
+| `comprobarSolicitud` (`asistencia.ts`) | **Renfe Atendo · simulado**: la solicitud de asistencia necesita estación, tipo de ayuda (cuatro), punto de encuentro (tres), tren y hora H:MM. El acuse nunca promete la asistencia: «Te confirmaremos si hay personal disponible» |
 | `agruparPulso`, `fusionarFuentes`, `sePuedeAvisar` (`pulso.ts`) | **Pulso · simulado**: con 3 viajeros distintos o más, la incidencia se valida y la alternativa se prepara sin enviarla. Si la misma avería (estación + código) está en Pulso y en IRIS, gana IRIS y no se duplica. El aviso solo sale con la confirmación de IRIS |
 
 ## 9. Seguridad
@@ -155,7 +156,10 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
     identifica al usuario);
   - **en producción, los trayectos en el dispositivo:** el servidor publica averías y la app decide si afectan
     (**Propuesta**; en la demo, el cruce se hace en el servidor con trayectos ficticios);
-  - borrado con un toque y caducidad de los avisos.
+  - borrado con un toque y caducidad de los avisos;
+  - **canal del aviso:** «En la app» o «Por WhatsApp · simulado». No se pide ni se guarda ningún número: el esquema
+    del alta descarta cualquier campo que no sea suyo (prueba en `lib/demo/rutas.test.ts`). En la app real haría
+    falta el número y un consentimiento propio (**Propuesta**).
 - En la demo, todos los usuarios son ficticios y se dice en pantalla.
 - La llamada se transcribe y no se guarda el audio.
 
@@ -169,6 +173,10 @@ Moovit o Citymapper sin desarrollar nada más. Hoy esas apps reciben texto libre
   línea de la norma UNE 153101 EX.
 - **Leer en voz alta** (Web Speech API), compatible con VoiceOver y TalkBack.
 - Movimiento reducido (`prefers-reduced-motion`), modo oscuro y texto ampliable al 200 % sin cortar contenido.
+- **Texto grande y contraste alto:** interruptor junto a «Lectura fácil» (letra base de 20 px, solo texto #0D0F12
+  sobre blanco, bordes de 2 px; anula el modo oscuro). Se recuerda en `localStorage` (`vl-grande`, con try/catch).
+- **Pedir asistencia:** formulario con `<label>` en cada campo, errores con ✗ y texto, foco en el título al abrir y
+  vuelta al botón al cerrar.
 - El aviso llega **antes de salir** (8 min antes, o en cuanto se registra si ya es más tarde). La pantalla principal se entiende en un segundo: «Tu llegada tiene un
   cambio».
 
@@ -222,6 +230,7 @@ mejore la comunidad. Eso exige revisar la licencia ODbL y la política de Renfe.
 | Duración, prioridad y duplicados de noviembre | **Real** (Excel de Renfe, M2) |
 | Asignación ascensor ↔ tramo | **Supuesto** (sin plano oficial), salvo lo confirmado por avisos reales |
 | IRIS, CAU y Pulso | **Simulado** |
+| Solicitud a Renfe Atendo y aviso por WhatsApp | **Simulado** (no se envía nada; no se pide teléfono) |
 | Modelo 3D de Atocha (geometría, entreplanta, rampa) | **Supuesto** (plano del equipo, sin plano oficial) |
 | Viajeros y trayectos | **Ficticios** |
 | Regla de prioridad | **Simulada** (Renfe lo autorizó) |
@@ -295,7 +304,8 @@ DemoProvider (sessionStorage) ──►  app/acciones.ts  ("use server", zod, l�
   escenario, reloj simulado,          ├─ accionClasificar ─► clasificar() ─► Groq (GROQ_API_KEY)
   averías y avisos de la sesión,      ├─ accionRegistrar  ─► POST /api/averias          ┐ + Authorization:
   alta de la viajera                  ├─ accionCerrar     ─► POST /api/averias/…/cerrar ┘   Bearer VL_CLAVE_OPERADOR
-                                      └─ accionViajera    ─► lib/servidor/vistas.ts ─► lib/reglas/
+                                      ├─ accionViajera    ─► lib/servidor/vistas.ts ─► lib/reglas/
+                                      └─ accionRuta       ─► rutaSinEscalones() ─► planAlternativo (Fase 2)
 ```
 
 - **Ninguna clave sale del navegador.** Registrar y cerrar los llaman Server Actions (`app/acciones.ts`): el servidor
@@ -345,6 +355,26 @@ DemoProvider (sessionStorage) ──►  app/acciones.ts  ("use server", zod, l�
   La entreplanta Metro L1 / Alta Velocidad y la rampa Oeste del plano del equipo no están en el modelo del CRTM: se
   dibujan como supuesto y la rampa no entra en el cálculo de rutas. `pnpm atocha3d [URL]` comprueba que no hay
   peticiones externas y pasa axe.
+
+### Fase 2 (14/12, tarde)
+
+Todo en la pestaña o en funciones puras; ninguna pieza nueva guarda datos en el servidor.
+
+- **Pedir asistencia a Renfe Atendo (simulado):** `components/viajera/PedirAsistencia.tsx` en las pantallas 5 y 6 y en
+  «Si Sol también falla». Estación, tren y hora salen del trayecto guardado (en «Si … también falla», la estación de la
+  pestaña). Reglas y textos en `lib/reglas/asistencia.ts`, con prueba. No llama a ninguna API.
+- **Canal del aviso y «Mis rutas habituales»:** campo `canal` (`app` | `whatsapp`, opcional) en el esquema `Alta`.
+  La lista sale de `rutasHabituales()` (`lib/demo/rutas.ts`) con el trayecto guardado en la pestaña (la demo guarda
+  uno por pestaña). El canal no cambia cómo se calcula ni se muestra el aviso.
+- **Texto grande y contraste alto:** estado `grande` en `DemoProvider`, aparte de la sesión de demo para que no se
+  pierda al cambiar de escenario; clase `.ph.grande` en `app/globals.css`. `pnpm a11y` mide un tercer tema
+  («grande»).
+- **Rutas sin escalones a cualquier estación del piloto:** `accionRuta` (Server Action, zod y límite de 60 por
+  minuto e IP) llama a `rutaSinEscalones(origen, destino, reloj, averías)` en `lib/servidor/vistas.ts`: primer tren
+  **directo** desde la hora del reloj de la demo y `planAlternativo` con las averías abiertas de la sesión. Las
+  estaciones (`opcionesRuta()`) son las de `datos/estaciones.json` y las paradas de la C-3 y la C-4 del horario.
+  Sin tren directo o con plan «solo asistencia»: «No hay ruta sin escalones: pide asistencia.». **Límite conocido:** no
+  busca trayectos con transbordo (propuesta). Prueba en `lib/servidor/ruta.test.ts`.
 
 ## 18. Decisiones y alternativas descartadas
 
