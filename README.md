@@ -51,6 +51,11 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
 5. **Cierra.** Cuando la estación confirma la reparación, «Vía libre». *Sabe que mañana puede volver a su camino de
    siempre.*
 
+**Fase 2 (14/12, tarde)**
+
+- **Pedir asistencia a Renfe Atendo (simulado):** formulario accesible en las pantallas 5 y 6 (estación, tipo de ayuda,
+  punto de encuentro, tren y hora precargados). No envía nada a Renfe ni promete la asistencia.
+
 ## Arquitectura
 
 ![Arquitectura de Vía Libre: estación, CAU, servidor, viajera y fuentes externas](docs/diagramas/arquitectura.svg)

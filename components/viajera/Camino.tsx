@@ -8,7 +8,9 @@ import { Icono } from "../Icono";
 import { Rico } from "../Rico";
 import { EsquemaNiveles } from "./EsquemaNiveles";
 import { MapaCamino } from "./MapaCamino";
-import { MarcoMovil, MensajeInfo } from "./MarcoMovil";
+import { estacionDeFalla } from "@/lib/reglas/asistencia";
+import { MarcoMovil } from "./MarcoMovil";
+import { PedirAsistencia } from "./PedirAsistencia";
 
 type Pestana = "camino" | "dentro" | "falla";
 
@@ -20,7 +22,7 @@ export function Camino({ vista, volver, siguiente, textoSiguiente, pie, cabecera
   useEffect(() => {
     if (window.location.hash === "#dentro") setPestana("dentro");
   }, []);
-  const [asistencia, setAsistencia] = useState(false);
+  const t = vista.viajera.trayecto;
   const p = vista.plan;
   const pestanas: { id: Pestana; texto: string }[] = [
     { id: "camino", texto: "Tu camino" },
@@ -123,6 +125,7 @@ export function Camino({ vista, volver, siguiente, textoSiguiente, pie, cabecera
               {vista.fuentes}
             </p>
           </div>
+          <PedirAsistencia estacion={t.destino} tren={t.linea} hora={t.sale} />
         </div>
       )}
 
@@ -153,11 +156,7 @@ export function Camino({ vista, volver, siguiente, textoSiguiente, pie, cabecera
             <p className="muted" style={{ margin: 0 }}>
               {p.siFalla.texto}
             </p>
-            <button className="btn btn-p" type="button" onClick={() => setAsistencia(true)}>
-              <Icono nombre="persona" />
-              {p.siFalla.boton}
-            </button>
-            <div aria-live="polite">{asistencia && <MensajeInfo texto={vista.viajera.asistencia} tarjeta={false} />}</div>
+            <PedirAsistencia principal etiqueta={p.siFalla.boton} estacion={estacionDeFalla(p.tabFalla) ?? t.destino} tren={t.linea} hora={t.sale} />
           </section>
         </div>
       )}

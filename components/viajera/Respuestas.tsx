@@ -6,6 +6,7 @@ import type { Escenario } from "@/lib/tipos";
 import { Icono } from "../Icono";
 import { Linea } from "../Linea";
 import { Rico } from "../Rico";
+import { PedirAsistencia } from "./PedirAsistencia";
 import { MarcoMovil, MensajeInfo, Notificacion } from "./MarcoMovil";
 
 /** Minutos desde medianoche de una hora «H:MM». */
@@ -19,7 +20,6 @@ export function Respuestas({ v, pie, siguiente, cabecera, pieExtra, facilInicial
   const r = v.respuestas;
   const [facil, setFacil] = useState(facilInicial);
   const [aviso, setAviso] = useState(false);
-  const [asistencia, setAsistencia] = useState(false);
   const [leyendo, setLeyendo] = useState(false);
   const [mensajeVoz, setMensajeVoz] = useState("");
 
@@ -159,10 +159,7 @@ export function Respuestas({ v, pie, siguiente, cabecera, pieExtra, facilInicial
           <Icono nombre="altavoz" />
           {leyendo ? "Parar" : "Leer en voz alta"}
         </button>
-        <button className="btn btn-s" type="button" onClick={() => setAsistencia(true)}>
-          <Icono nombre="persona" />
-          Pedir asistencia
-        </button>
+        <PedirAsistencia estacion={v.trayecto.destino} tren={v.trayecto.linea} hora={v.trayecto.sale} />
       </div>
       <button className="btn btn-s" type="button" onClick={() => setAviso(!aviso)} aria-expanded={aviso} aria-controls="aviso-oficial">
         <Icono nombre="documento" />
@@ -180,7 +177,6 @@ export function Respuestas({ v, pie, siguiente, cabecera, pieExtra, facilInicial
             {mensajeVoz}
           </p>
         )}
-        {asistencia && <MensajeInfo texto={v.asistencia} />}
         <div id="aviso-oficial" hidden={!aviso}>
           <div className="card fade" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: 8 }}>
             <div className="lbl">{v.avisoOficial.titulo}</div>
