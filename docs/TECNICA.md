@@ -46,6 +46,8 @@ cp .env.example .env.local    # nombres de las variables; los valores no van nun
 pnpm dev                      # http://localhost:3000/cau y http://localhost:3000/
 pnpm test                     # pruebas
 pnpm build                    # prebuild: pnpm datos (descarga GTFS y CRTM y guarda copias fechadas)
+pnpm a11y [URL]               # axe-core: 7 rutas × móvil/escritorio × claro/oscuro + escenario A
+pnpm capturas [URL]           # PNG del escenario A en presentacion/capturas/{escritorio,movil}
 ```
 
 | Variable | Dónde vive | Sin ella |

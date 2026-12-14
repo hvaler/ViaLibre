@@ -11,7 +11,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "a11y": "tsx scripts/a11y.mts"
+    "a11y": "tsx scripts/a11y.mts",
+    "capturas": "tsx scripts/capturas.mts"
   },
   "engines": {
     "node": ">=20.9"

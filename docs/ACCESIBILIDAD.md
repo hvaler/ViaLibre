@@ -1,6 +1,54 @@
 # Vía Libre · Accesibilidad
 
-> Estado a 14/12 13:35 · modalidad M3 · construido · referencia WCAG 2.2 AA (EN 301 549)
+> Estado a 14/12 13:50 · modalidad M3 · construido · referencia WCAG 2.2 AA (EN 301 549)
+
+## Medición automática con axe-core
+
+**7 rutas · 0 fallos graves · 14/12/2026, 13:43** (producción, `https://via-libre-one.vercel.app`).
+
+`pnpm a11y` recorre con Playwright y axe-core (`@axe-core/playwright`, reglas WCAG 2.0, 2.1 y 2.2, niveles A y AA)
+las rutas `/`, `/camino`, `/via-libre`, `/tres-personas`, `/cau`, `/cau/resultados` y `/cau/escala`. Lo hace en
+móvil (390 × 844) y escritorio (1440 × 900), en modo claro y oscuro. Primero mide cada ruta sin estado. Después
+recorre el escenario A completo y mide las pantallas con contenido: clasificación, afectados, aviso, nuevo camino,
+cierre y vía libre. Son 52 mediciones. El script termina con error si hay algún fallo `serious` o `critical`.
+
+| Ruta | Estado | Mediciones (2 tamaños × 2 temas) | Fallos graves | Fallos menores |
+|---|---|---|---|---|
+| `/` | sin estado (alta) y con aviso | 8 | 0 | 0 |
+| `/camino` | sin estado y con el plan de Marta | 8 | 0 | 0 |
+| `/via-libre` | sin estado y tras el cierre | 8 | 0 | 0 |
+| `/tres-personas` | — | 4 | 0 | 0 |
+| `/cau` | pasos 1, 2, 3 y 4 | 16 | 0 | 0 |
+| `/cau/resultados` | — | 4 | 0 | 0 |
+| `/cau/escala` | — | 4 | 0 | 0 |
+
+**Lo que se corrigió:** la primera pasada dio 4 fallos graves (uno por combinación) en `/camino`:
+`nested-interactive`. El contenedor del mapa tenía `role="img"`, pero dentro están los botones de zoom y los enlaces
+de atribución de Leaflet. Ahora es una región con nombre («Mapa del camino. …»). La misma información está en la
+lista de pasos.
+
+**Excepciones y límites:**
+
+- axe comprueba de forma automática una parte de WCAG. El teclado, el orden del foco, los textos alternativos con
+  sentido y la lectura fácil se revisaron a mano con Playwright (ver la tabla de abajo).
+- Las teselas de OpenStreetMap son imágenes de terceros: no se puede garantizar su contraste. Por eso el plan nunca
+  depende solo del mapa.
+- La voz depende del sistema: el idioma es-ES lo da el sistema operativo y puede no estar instalado.
+- iPhone no vibra desde la web: no existe `navigator.vibrate`. La pantalla lo dice en texto y el aviso se ve igual.
+
+## Movimiento y voz
+
+- Con `prefers-reduced-motion` no hay animaciones: la regla CSS es global (incluido Leaflet), y el mapa desactiva
+  zoom animado, fundidos e inercia. Se comprobó con `document.getAnimations()` = 0 en `/cau`, `/`, `/camino`,
+  `/via-libre` y `/cau/resultados`. La transcripción de la llamada aparece entera, sin escribirse palabra a palabra.
+- «Escuchar» (Luis, `/tres-personas`) se puede parar («Parar») y repetir («Escuchar» repite el paso actual).
+  «Siguiente paso» y «Paso anterior» leen el paso nuevo.
+- Si el navegador no tiene síntesis de voz, la pantalla dice «Este navegador no puede leer en voz alta. Los pasos
+  están escritos aquí, uno a uno.» y el botón queda como «Escuchar (no disponible)». Sin vibración dice «Este
+  navegador no puede hacer vibrar el móvil (en iPhone, la web no puede). El aviso se ve en pantalla.» Las dos cosas
+  se comprobaron con Playwright, quitando `speechSynthesis` y `navigator.vibrate`.
+
+## Criterios WCAG 2.2
 
 | Criterio WCAG 2.2 | Qué hace Vía Libre | Cómo se comprobó |
 |---|---|---|

@@ -77,6 +77,8 @@ cp .env.example .env.local   # y rellena GROQ_API_KEY y VL_CLAVE_OPERADOR (opcio
 pnpm dev          # http://localhost:3000/cau (CAU) y http://localhost:3000/ (viajera)
 pnpm test         # pruebas de las reglas, el modelo, las fuentes y la API (sin llamar a Groq)
 pnpm build        # descarga los datos (pnpm datos) y compila con comprobación de tipos
+pnpm a11y         # axe-core en 7 rutas, móvil y escritorio, claro y oscuro (por defecto, contra producción)
+pnpm capturas     # capturas del escenario A en presentacion/capturas/ (escritorio y móvil)
 ```
 
 - **Sin `GROQ_API_KEY`**, la clasificación usa las respuestas guardadas del modelo (`datos/demo/`) y lo dice
