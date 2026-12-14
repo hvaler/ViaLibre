@@ -5,7 +5,8 @@
 Hackathon Renfe Digital 2026 · Reto 03, Accesibilidad e inclusión · Equipo 4 · 14/12/2026 · Modalidad [M1 / M2 /
 M3: se fija a las 17:45].
 
-> [Enlace a la demo en Vercel] · [Enlace a la maqueta M1] · [Notebook M2](analisis/m2-incidencias.ipynb)
+> **[Maqueta M1 en Vercel](https://via-libre-one.vercel.app)** (CAU: [/cau](https://via-libre-one.vercel.app/cau) ·
+> viajera: [/](https://via-libre-one.vercel.app/)) · [Notebook M2](analisis/m2-incidencias.ipynb)
 
 ## El problema
 
@@ -30,8 +31,17 @@ accesibilidad en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## Cómo ejecutarlo
 
-[Se completa el 14/12 con los comandos reales: `pnpm install`, `pnpm test`, `pnpm dev`, y las variables de entorno
-de `.env.example`.]
+Maqueta M1 (Node 20.9 o posterior y pnpm):
+
+```bash
+pnpm install
+pnpm dev          # http://localhost:3000/cau (CAU) y http://localhost:3000/ (viajera)
+pnpm build        # compilación de producción, con comprobación de tipos
+```
+
+La maqueta no necesita variables de entorno: lee sus datos de `datos/demo/escenario-a.json`. Los logotipos de Renfe
+(`public/marca/`) no están en el repositorio; sin ellos la maqueta funciona y muestra el texto alternativo.
+[Se completa con `pnpm test` y las variables de `.env.example` cuando llegue M3.]
 
 ## Qué es real, simulado o supuesto
 

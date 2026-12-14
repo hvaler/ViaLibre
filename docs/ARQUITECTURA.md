@@ -238,3 +238,41 @@ mejore la comunidad. Eso exige revisar la licencia ODbL y la política de Renfe.
 | IRIS y CAU | **Simulado** |
 | Viajeros y trayectos | **Ficticios** |
 | Regla de prioridad | **Simulada** (Renfe lo autorizó) |
+
+## 15. La web (M1, construida el 14/12)
+
+Maqueta navegable publicada en **https://via-libre-one.vercel.app** (Vercel, producción). Es la base sobre la que M3
+engancha la lógica real.
+
+| Ruta | Pantallas | Quién |
+|---|---|---|
+| `/cau` (`?paso=1…4`) | 1 Llamada · 2 Clasificación · 3 Viajeros afectados · 4 Averías abiertas y cierre, como pasos de una misma vista, con reloj de demo (7:38 → 7:41 → 7:42 → 11:20) | Operador del CAU (escritorio) |
+| `/cau/resultados` | 8 Resultados (cifras del notebook M2) | Jurado, desde la cabecera |
+| `/cau/escala` | 9 Cómo escala | Jurado, desde la cabecera |
+| `/` · `/camino` · `/via-libre` | 5 Las tres respuestas · 6 Tu nuevo camino (mapa) · 7 Vía libre | Viajera (móvil primero) |
+
+**Pila:** Next.js 16 (App Router), React 19, TypeScript estricto, pnpm, zod 4 y Leaflet 1.9 con teselas de
+OpenStreetMap. Sin servidor propio todavía: `/cau` se genera en cada petición (lee `?paso`) y el resto es estático.
+
+**Organización:**
+- `datos/demo/escenario-a.json`: **todos** los datos de pantalla (llamada, campos y comprobaciones, viajeros,
+  averías, plan de Marta con los trazados del GTFS, horas y cifras). Se valida al cargar
+  (`datos/demo/escenario.ts`): si falta un campo, el build falla.
+- `lib/tipos.ts`: esquemas zod y tipos (`Averia`, `Comprobacion`, `Trayecto`, `Plan`, `Aviso`, `Escenario`…).
+- `components/`: una pieza por pantalla (`cau/`, `viajera/`, `Resultados`, `Escala`). **No llevan datos escritos
+  dentro**: los reciben por props. M3 solo cambia de dónde sale el `Escenario` (`lib/fuentes/`, `lib/reglas/`,
+  `app/api/`) sin tocar las pantallas.
+- `components/Demo.tsx`: estado de la demo (respuesta del operador, registro, cierre y modo oscuro), guardado en la
+  pestaña del navegador. Nada sale del navegador.
+
+**Seguridad de la maqueta:** no usa claves ni APIs propias. Cabeceras `X-Content-Type-Options`, `Referrer-Policy` y
+`X-Frame-Options: DENY`; la CSP restringida de la sección 9 queda para M3. `.vercelignore` deja fuera del despliegue
+`diseno/`, `datos-privados/`, `analisis/` y el resto del material interno.
+
+**Accesibilidad:** enlace «Saltar al contenido», foco visible, objetivos de 44 px (también el zoom del mapa), estados
+con texto e icono, pestañas con flechas del teclado, transcripción anunciada al lector de pantalla cuando termina,
+`prefers-reduced-motion`, modo oscuro y «Lectura fácil» con Atkinson Hyperlegible. El mapa tiene una descripción y
+la lista de pasos dice lo mismo en texto.
+
+**Banda «Maqueta · datos de demostración»:** fija arriba en todas las pantallas; M3 la sustituye cuando los datos
+salgan de las APIs.
