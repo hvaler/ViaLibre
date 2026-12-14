@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Escenario } from "@/lib/tipos";
 import { Icono } from "../Icono";
 import { Linea } from "../Linea";
@@ -15,8 +15,7 @@ const minutos = (h: string) => {
 };
 
 /** Pantalla 5 · las tres respuestas: qué pasa, qué hacer y ¿llegaré? */
-export function Respuestas({ e, siguiente }: { e: Escenario; siguiente: string }) {
-  const v = e.viajera;
+export function Respuestas({ v, pie, siguiente, cabecera, pieExtra }: { v: Escenario["viajera"]; pie: string; siguiente: string; cabecera?: ReactNode; pieExtra?: ReactNode }) {
   const r = v.respuestas;
   const [facil, setFacil] = useState(false);
   const [aviso, setAviso] = useState(false);
@@ -51,11 +50,13 @@ export function Respuestas({ e, siguiente }: { e: Escenario; siguiente: string }
   };
 
   // Barra «de siempre» proporcional a la duración: misma salida, llegada habitual frente a la de hoy.
-  const sale = minutos(r.barras.hoySale);
-  const ancho = Math.round(((minutos(r.barras.habitual) - sale) / (minutos(r.barras.hoyLlega) - sale)) * 100);
+  const b = r.barras;
+  const sale = b ? minutos(b.hoySale) : 0;
+  const ancho = b ? Math.min(100, Math.max(20, Math.round(((minutos(b.habitual) - sale) / Math.max(1, minutos(b.hoyLlega) - sale)) * 100))) : 100;
 
   return (
-    <MarcoMovil titulo="Cercanías · Vía Libre" facil={facil} pie={e.pie}>
+    <MarcoMovil titulo="Cercanías · Vía Libre" facil={facil} pie={pie}>
+      {cabecera}
       <Notificacion hora={v.notificacion.hora} texto={v.notificacion.texto} />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 6, padding: "4px 2px 0" }}>
@@ -126,21 +127,23 @@ export function Respuestas({ e, siguiente }: { e: Escenario; siguiente: string }
             </p>
           </div>
         </div>
-        <div role="img" aria-label={`Llegada habitual a las ${r.barras.habitual}; con el nuevo camino, a las ${r.barras.hoyLlega}`} style={{ width: "100%", display: "flex", flexDirection: "column", gap: 8 }}>
+        {b && (
+        <div role="img" aria-label={`Llegada habitual a las ${b.habitual}; con el nuevo camino, a las ${b.hoyLlega}`} style={{ width: "100%", display: "flex", flexDirection: "column", gap: 8 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <span className="muted">{r.barras.etiquetaHabitual}</span>
+            <span className="muted">{b.etiquetaHabitual}</span>
             <div className="tl" style={{ width: `${ancho}%`, background: "var(--soft)", color: "var(--tx)" }}>
-              {r.barras.habitual}
+              {b.habitual}
             </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <span className="muted">{r.barras.etiquetaHoy}</span>
+            <span className="muted">{b.etiquetaHoy}</span>
             <div className="tl" style={{ width: "100%", background: "#2C2A86", color: "#FFFFFF", justifyContent: "space-between" }}>
-              <span>{r.barras.hoySale}</span>
-              <span>{r.barras.hoyLlega}</span>
+              <span>{b.hoySale}</span>
+              <span>{b.hoyLlega}</span>
             </div>
           </div>
         </div>
+        )}
       </section>
 
       <div className="fuerte" style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -166,6 +169,7 @@ export function Respuestas({ e, siguiente }: { e: Escenario; siguiente: string }
         Ver aviso oficial
       </button>
 
+      {pieExtra}
       <div aria-live="polite" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {mensajeVoz && (
           <p className="card fade" style={{ margin: 0, padding: "14px 16px" }}>

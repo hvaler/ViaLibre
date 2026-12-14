@@ -167,7 +167,7 @@ export function planAlternativo(
     const ascensores = caminoHasta(destino, andenHabitual.anden.id, rotosDestino);
     return {
       ...base, tipo: "dentro_de_la_estacion", tramos: [tramo],
-      pasos: [`Baja en ${nomDestino} como siempre (${aHora(habitual.llega)}, ${dondeLlega(andenHabitual)}).`, ascensores.length ? `Sal por ${ascensores.join(" y ")}, que funciona${ascensores.length > 1 ? "n" : ""}.` : "El camino sin escalones de tu andén funciona.", pedirAsistencia],
+      pasos: [`Baja en ${nomDestino} como siempre (${aHora(habitual.llega)}, ${dondeLlega(andenHabitual)}).`, ascensores.length ? `Sal por ${[...ascensores].reverse().join(" y ")}, que funciona${ascensores.length > 1 ? "n" : ""}.` : "El camino sin escalones de tu andén funciona.", pedirAsistencia],
       llegada: aHora(habitual.llega), llegada_a: nombreDe(horario, trayecto.destino), supuesto: "Asignación de ascensores a andenes supuesta: sin plano oficial.",
     };
   }

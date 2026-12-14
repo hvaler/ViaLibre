@@ -3,13 +3,21 @@ import type { Escenario } from "@/lib/tipos";
 import { Icono } from "../Icono";
 import { Linea } from "../Linea";
 import { Rico } from "../Rico";
+import { EtiquetaOrigen } from "./VistaCau";
 
 const ICONO_AVISO = { avisada: "hecho", programado: "reloj", no: "menos" } as const;
 
 /** Paso 3 · cruce de la avería con los trayectos guardados. */
-export function Viajeros({ viajeros, ci, siguiente }: { viajeros: Escenario["viajeros"]; ci: string; siguiente: string }) {
+export function Viajeros({ viajeros, ci, siguiente, origen, aviso }: { viajeros: Escenario["viajeros"]; ci: string; siguiente: string; origen?: string; aviso?: string | null }) {
   return (
     <main id="contenido" className="main w1160">
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-start" }}>
+        <span className="tag">
+          <Icono nombre="persona" tam={18} />
+          Usuarios ficticios
+        </span>
+        {origen && <EtiquetaOrigen origen={origen} aviso={aviso} />}
+      </div>
       <div className="rejilla-2">
         <section className="card fade" aria-labelledby="va-t" style={{ padding: 32, display: "flex", flexDirection: "column", gap: 8 }}>
           <div className="muted fuerte">Viajeros afectados · {ci}</div>

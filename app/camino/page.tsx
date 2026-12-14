@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Camino } from "@/components/viajera/Camino";
-import { escenario } from "@/datos/demo/escenario";
+import { AppViajera } from "@/components/viajera/AppViajera";
+import { opcionesAlta } from "@/lib/servidor/vistas";
 
 export const metadata: Metadata = { title: "Vía Libre · Tu nuevo camino" };
 
+/** Pantalla 6: el plan de `planAlternativo` en el mapa, los pasos y el esquema de niveles de las estaciones. */
 export default function PaginaCamino() {
-  return <Camino e={escenario} volver="/" siguiente="/cau?paso=4" />;
+  return <AppViajera pantalla="camino" opciones={opcionesAlta()} />;
 }

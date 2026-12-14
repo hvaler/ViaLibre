@@ -34,5 +34,77 @@
         }
       ]
     }
+  },
+  {
+    "transcripcion": "Buenos días, llamo de Sol. El ascensor 3, el que baja al andén central, se ha parado con la puerta abierta. No hay nadie dentro.",
+    "nota": "Escenario B (llamada de las 7:50). Contenido escrito por el equipo como respuesta esperada, con la forma de Groq.",
+    "respuesta": {
+      "object": "chat.completion",
+      "model": "openai/gpt-oss-120b",
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"tipo_llamada\":\"apertura\",\"estacion\":\"Sol\",\"elemento\":\"ascensor 3\",\"anden\":\"andén central\",\"subcategoria\":\"Ascensor\",\"estado\":\"parado con la puerta abierta\",\"personas_dentro\":\"no\",\"confianza\":{\"tipo_llamada\":0.95,\"estacion\":0.95,\"elemento\":0.9,\"anden\":0.8,\"subcategoria\":0.9,\"estado\":0.85,\"personas_dentro\":0.9}}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "transcripcion": "Soy el jefe de estación de Sol. El ascensor 3 ya funciona.",
+    "nota": "Escenario B, llamada de cierre de las 10:05. Contenido escrito por el equipo.",
+    "respuesta": {
+      "object": "chat.completion",
+      "model": "openai/gpt-oss-120b",
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"tipo_llamada\":\"cierre\",\"estacion\":\"Sol\",\"elemento\":\"ascensor 3\",\"anden\":\"no_dicho\",\"subcategoria\":\"Ascensor\",\"estado\":\"ya funciona\",\"personas_dentro\":\"no_dicho\",\"confianza\":{\"tipo_llamada\":0.95,\"estacion\":0.95,\"elemento\":0.9,\"anden\":0.9,\"subcategoria\":0.9,\"estado\":0.85,\"personas_dentro\":0.8}}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "transcripcion": "Llamo de Atocha Cercanías. La escalera mecánica 37, la que sube del andén de las vías 5 y 6, se ha parado. No hay nadie atrapado.",
+    "nota": "Escenario C (llamada de las 7:35). Contenido escrito por el equipo.",
+    "respuesta": {
+      "object": "chat.completion",
+      "model": "openai/gpt-oss-120b",
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"tipo_llamada\":\"apertura\",\"estacion\":\"Atocha Cercanías\",\"elemento\":\"escalera mecánica 37\",\"anden\":\"vías 5 y 6\",\"subcategoria\":\"Escaleras mecánicas\",\"estado\":\"parada\",\"personas_dentro\":\"no\",\"confianza\":{\"tipo_llamada\":0.95,\"estacion\":0.95,\"elemento\":0.9,\"anden\":0.8,\"subcategoria\":0.9,\"estado\":0.85,\"personas_dentro\":0.9}}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "transcripcion": "Soy el jefe de estación de Atocha Cercanías. La escalera 37 ya funciona.",
+    "nota": "Escenario C, llamada de cierre de las 9:30. Contenido escrito por el equipo.",
+    "respuesta": {
+      "object": "chat.completion",
+      "model": "openai/gpt-oss-120b",
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"tipo_llamada\":\"cierre\",\"estacion\":\"Atocha Cercanías\",\"elemento\":\"escalera 37\",\"anden\":\"no_dicho\",\"subcategoria\":\"Escaleras mecánicas\",\"estado\":\"ya funciona\",\"personas_dentro\":\"no_dicho\",\"confianza\":{\"tipo_llamada\":0.95,\"estacion\":0.95,\"elemento\":0.9,\"anden\":0.9,\"subcategoria\":0.9,\"estado\":0.85,\"personas_dentro\":0.8}}"
+          }
+        }
+      ]
+    }
   }
 ]

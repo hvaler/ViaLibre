@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { ViaLibre } from "@/components/viajera/ViaLibre";
-import { escenario } from "@/datos/demo/escenario";
+import { AppViajera } from "@/components/viajera/AppViajera";
+import { opcionesAlta } from "@/lib/servidor/vistas";
 
 export const metadata: Metadata = { title: "Vía Libre · Vía libre" };
 
+/** Pantalla 7: «Vía libre» cuando el operador confirma el cierre. */
 export default function PaginaViaLibre() {
-  return <ViaLibre e={escenario} resultados="/cau/resultados" inicio="/cau" />;
+  return <AppViajera pantalla="via-libre" opciones={opcionesAlta()} />;
 }

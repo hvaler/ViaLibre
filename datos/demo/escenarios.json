@@ -1,0 +1,79 @@
+{
+  "nota": "Modo demo: tres escenarios con usuarios ficticios, IRIS · simulado y un reloj simulado. Las llamadas son transcripciones escritas por el equipo (sin micrófono); el operador puede pegar otra.",
+  "escenarios": [
+    {
+      "id": "A",
+      "nombre": "A · Atocha, 7:38",
+      "descripcion": "El ascensor ASCEN-03-C de Atocha Cercanías (vía 6) se para. Marta, de Parla, necesita acceso sin escalones.",
+      "llamada": {
+        "hora": "7:38",
+        "quien": "Jefe de estación",
+        "estacion": "Madrid-Atocha Cercanías",
+        "texto": "Buenos días, llamo de Atocha Cercanías. El ascensor 3, el del andén de la vía 6, se ha quedado parado y no rearma. Ya he avisado a mantenimiento."
+      },
+      "previas": [],
+      "reloj": [
+        { "hora": "7:38", "paso": 1, "evento": "Llamada del jefe de estación" },
+        { "hora": "7:41", "paso": 2, "evento": "Registro en IRIS · simulado" },
+        { "hora": "7:42", "paso": 3, "evento": "Avisos a los viajeros" },
+        { "hora": "11:20", "paso": 4, "evento": "Llamada de cierre" }
+      ],
+      "cierre": {
+        "hora": "11:20",
+        "quien": "Jefe de estación · Atocha Cercanías",
+        "texto": "Hola, soy el jefe de estación de Atocha Cercanías. El 3 ya funciona."
+      },
+      "perfil": "sin escalones"
+    },
+    {
+      "id": "B",
+      "nombre": "B · Sol también falla",
+      "descripcion": "Con el ASCEN-03-C de Atocha ya registrado (escenario A), a las 7:50 se para un ascensor de Sol, la estación donde Marta iba a cambiar de tren.",
+      "llamada": {
+        "hora": "7:50",
+        "quien": "Jefe de estación",
+        "estacion": "Sol",
+        "texto": "Buenos días, llamo de Sol. El ascensor 3, el que baja al andén central, se ha parado con la puerta abierta. No hay nadie dentro."
+      },
+      "previas": [
+        { "stop_id": "18000", "elemento": "ASCEN-03-C", "hora": "7:41", "personas_dentro": "no", "estado": "parado y no rearma", "anden": "vía 6", "nota": "Registrada en el escenario A a las 7:41" }
+      ],
+      "reloj": [
+        { "hora": "7:50", "paso": 1, "evento": "Llamada del jefe de estación de Sol" },
+        { "hora": "7:52", "paso": 2, "evento": "Registro en IRIS · simulado" },
+        { "hora": "7:53", "paso": 3, "evento": "Avisos y planes actualizados" },
+        { "hora": "10:05", "paso": 4, "evento": "Llamada de cierre" }
+      ],
+      "cierre": {
+        "hora": "10:05",
+        "quien": "Jefe de estación · Sol",
+        "texto": "Soy el jefe de estación de Sol. El ascensor 3 ya funciona."
+      },
+      "perfil": "sin escalones"
+    },
+    {
+      "id": "C",
+      "nombre": "C · Escalera ESCM-37",
+      "descripcion": "Se para la escalera mecánica ESCM-37 de Atocha (andén de las vías 5 y 6). Solo afecta a quien evita escaleras: los ascensores funcionan.",
+      "llamada": {
+        "hora": "7:35",
+        "quien": "Jefe de estación",
+        "estacion": "Madrid-Atocha Cercanías",
+        "texto": "Llamo de Atocha Cercanías. La escalera mecánica 37, la que sube del andén de las vías 5 y 6, se ha parado. No hay nadie atrapado."
+      },
+      "previas": [],
+      "reloj": [
+        { "hora": "7:35", "paso": 1, "evento": "Llamada del jefe de estación" },
+        { "hora": "7:37", "paso": 2, "evento": "Registro en IRIS · simulado" },
+        { "hora": "7:38", "paso": 3, "evento": "Avisos a quien evita escaleras" },
+        { "hora": "9:30", "paso": 4, "evento": "Llamada de cierre" }
+      ],
+      "cierre": {
+        "hora": "9:30",
+        "quien": "Jefe de estación · Atocha Cercanías",
+        "texto": "Soy el jefe de estación de Atocha Cercanías. La escalera 37 ya funciona."
+      },
+      "perfil": "evito escaleras"
+    }
+  ]
+}

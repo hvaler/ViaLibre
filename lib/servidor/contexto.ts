@@ -35,18 +35,26 @@ export function respuestasGuardadas(): RespuestaGuardada[] {
   return guardadas;
 }
 
-interface Registro { averias: Map<string, Averia>; avisos: Aviso[]; avisados: Set<string>; siguiente: number }
+interface Registro { averias: Map<string, Averia>; sesiones: Map<string, string>; avisos: Aviso[]; avisados: Set<string>; siguiente: number }
+
+/** Sesión por defecto de la API. Cada sesión de la demo (una pestaña) tiene la suya, para que no se mezclen. */
+export const SESION_API = "api";
 
 /** Registro en memoria de IRIS simulado (en `globalThis` para que no se pierda al recargar módulos en desarrollo). */
 const g = globalThis as typeof globalThis & { __irisSimulado?: Registro };
-const registro: Registro = (g.__irisSimulado ??= { averias: new Map(), avisos: [], avisados: new Set(), siguiente: 1 });
+const registro: Registro = (g.__irisSimulado ??= { averias: new Map(), sesiones: new Map(), avisos: [], avisados: new Set(), siguiente: 1 });
+registro.sesiones ??= new Map();
 
 export const iris = {
   nuevoId(): string {
     return `VL-${String(registro.siguiente++).padStart(4, "0")}`;
   },
-  guardar(a: Averia): void {
+  guardar(a: Averia, sesion: string = SESION_API): void {
     registro.averias.set(a.id, a);
+    if (!registro.sesiones.has(a.id)) registro.sesiones.set(a.id, sesion);
+  },
+  sesionDe(id: string): string {
+    return registro.sesiones.get(id) ?? SESION_API;
   },
   obtener(id: string): Averia | undefined {
     return registro.averias.get(id);
@@ -54,8 +62,9 @@ export const iris = {
   todas(): Averia[] {
     return [...registro.averias.values()];
   },
-  abiertas(): Averia[] {
-    return this.todas().filter((a) => !a.cerrada_en);
+  /** Abiertas de una sesión (por defecto, la de la API). */
+  abiertas(sesion: string = SESION_API): Averia[] {
+    return this.todas().filter((a) => !a.cerrada_en && this.sesionDe(a.id) === sesion);
   },
   avisar(avisos: Aviso[]): void {
     registro.avisos.push(...avisos);

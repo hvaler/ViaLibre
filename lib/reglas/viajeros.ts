@@ -6,7 +6,7 @@
  * «evito escaleras». El aviso sale a la hora de salir de casa − 8 min o, si ya es más tarde, en el momento. Un aviso
  * por avería y trayecto.
  */
-import type { Aviso, Efecto, Trayecto } from "../dominio";
+import type { Aviso, Efecto, Plan, Trayecto } from "../dominio";
 import { andenDeViaje, andenPorVia, estacionDelModelo, type ModeloEstaciones } from "./estaciones";
 import type { Horario } from "./horario";
 import { trenHabitual } from "./plan";
@@ -79,6 +79,38 @@ export function viajerosAfectados(averia: AveriaParaAviso, trayectos: TrayectoCo
       hora: aHora(hora),
       motivo: esEscalera ? `La escalera ${averia.elemento} de tu andén (${donde}) no funciona.` : `${paso.momento === "sale" ? "Sales" : "Llegas"} por ${donde}, que se queda sin acceso sin escalones (${averia.elemento}).`,
       tipo: "averia",
+    });
+    yaAvisados.add(clave);
+  }
+  return avisos;
+}
+
+/** Lo que hace falta de un plan para saber si ha cambiado. */
+export type PlanResumen = Pick<Plan, "tipo" | "llegada" | "tramos">;
+
+/**
+ * Aviso por cambio de plan: si el plan alternativo de un trayecto pasaba por la estación de la nueva avería (para
+ * cambiar de tren) y con la avería el plan cambia, se avisa también, aunque su andén de siempre no se vea afectado.
+ * La hora sigue la misma regla que los demás avisos. `nombreEstacion` es el nombre de la parada en el horario.
+ */
+export function avisosPorCambioDePlan(
+  averia: { id: string; stop_id: string; elemento: string },
+  nombreEstacion: string,
+  cambios: { trayecto: Trayecto; antes: PlanResumen; despues: PlanResumen }[],
+  ahora: number,
+  yaAvisados: Set<string> = new Set(),
+): Aviso[] {
+  const firma = (p: PlanResumen) => JSON.stringify([p.tipo, p.llegada, p.tramos.map((t) => t.viaje)]);
+  const avisos: Aviso[] = [];
+  for (const { trayecto: t, antes, despues } of cambios) {
+    const clave = `${averia.id}:${t.id}`;
+    if (yaAvisados.has(clave)) continue;
+    const pasaba = antes.tramos.some((x, i) => i > 0 && x.desde === nombreEstacion) || antes.tramos.slice(0, -1).some((x) => x.hasta === nombreEstacion);
+    if (!pasaba || firma(antes) === firma(despues)) continue;
+    const salida = t.sale_de_casa ? aMinutos(t.sale_de_casa) : t.sale ? aMinutos(t.sale) : ahora;
+    avisos.push({
+      averia_id: averia.id, trayecto_id: t.id, perfil: t.perfil, hora: aHora(Math.max(salida - MINUTOS_ANTES_DE_SALIR, ahora)), tipo: "averia",
+      motivo: `Tu plan cambiaba de tren en ${nombreEstacion}, que ahora tiene una avería (${averia.elemento}): hay un plan nuevo.`,
     });
     yaAvisados.add(clave);
   }

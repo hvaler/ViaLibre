@@ -276,8 +276,9 @@ con texto e icono, pestañas con flechas del teclado, transcripción anunciada a
 `prefers-reduced-motion`, modo oscuro y «Lectura fácil» con Atkinson Hyperlegible. El mapa tiene una descripción y
 la lista de pasos dice lo mismo en texto.
 
-**Banda «Maqueta · datos de demostración»:** fija arriba en todas las pantallas; M3 la sustituye cuando los datos
-salgan de las APIs.
+**Banda «Maqueta · datos de demostración»:** estuvo fija arriba en M1. En M3 se quitó: cada pantalla lleva sus
+etiquetas («IRIS · simulado», «Usuarios ficticios», «Supuesto: sin plano oficial», «Respuesta guardada») donde
+aplican, y el pie lo resume con las atribuciones.
 
 ## 16. La lógica real (M3, 14/12)
 
@@ -297,3 +298,46 @@ Detalle de cada función, fuente y endpoint en [`lib/README.md`](../lib/README.m
   ficticios.
 - **Seguridad**: clave solo en el servidor; 10 clasificaciones por minuto e IP; transcripción de 2.000 caracteres como
   máximo y delimitada como dato; registro y cierre exigen `confirmado: true`.
+
+## 17. La aplicación enganchada (M3b, 14/12)
+
+Las pantallas de M1 no cambian de diseño: solo de dónde salen sus datos.
+
+```
+Navegador (pantallas)                 Servidor (Next.js en Vercel)
+─────────────────────                 ───────────────────────────────────────────────
+DemoProvider (sessionStorage) ──►  app/acciones.ts  ("use server", zod, límite por IP)
+  escenario, reloj simulado,          ├─ accionClasificar ─► clasificar() ─► Groq (GROQ_API_KEY)
+  averías y avisos de la sesión,      ├─ accionRegistrar  ─► POST /api/averias          ┐ + Authorization:
+  alta de la viajera                  ├─ accionCerrar     ─► POST /api/averias/…/cerrar ┘   Bearer VL_CLAVE_OPERADOR
+                                      └─ accionViajera    ─► lib/servidor/vistas.ts ─► lib/reglas/
+```
+
+- **Ninguna clave sale del navegador.** Registrar y cerrar los llaman Server Actions (`app/acciones.ts`): el servidor
+  añade `Authorization: Bearer <VL_CLAVE_OPERADOR>` y llama al manejador de la ruta en el mismo proceso. Antes de cada
+  despliegue se comprueba que `gsk_`, `GROQ_API_KEY` y `VL_CLAVE_OPERADOR` no aparecen en `.next/static`.
+  **Límite conocido:** una Server Action es un punto de entrada público, así que la clave del operador protege la API
+  REST, no las pantallas de la demo. En producción haría falta inicio de sesión del operador (propuesta).
+- **Servidor sin estado.** La sesión de demo (escenario, reloj, averías, avisos y alta) vive en la pestaña. «IRIS ·
+  simulado» guarda cada avería con su `sesion`, así que dos demos a la vez no chocan. Si el cierre llega a otra
+  instancia que no tiene la avería, la pestaña envía su copia (avería y avisos, máx. 50) y se restaura.
+- **Modo demo:** tres escenarios en `datos/demo/escenarios.json` («A · Atocha, 7:38», «B · Sol también falla», «C ·
+  Escalera ESCM-37») con su llamada, reloj simulado (botón «Avanzar»), llamada de cierre y perfil de la viajera. El
+  modelo responde en directo. Si fallan la red o la API, cada paso usa la **instantánea** del escenario, calculada en
+  el servidor con las respuestas guardadas del modelo (`datos/demo/respuestas-modelo.json`), y lo dice («Respuesta
+  guardada»).
+- **Clasificación (pantalla 2):** filas con su comprobación (ok, supuesto, duda, error), efecto y prioridad por regla.
+  Las dudas son preguntas; «Registrar en IRIS · simulado» no se activa hasta responderlas. En el cierre, si el modelo
+  duda («¿se refiere a ASCEN-03-C?»), la persona lo confirma antes de «Confirmar cierre».
+- **Avisos:** la regla del andén (`viajerosAfectados`) y la del cambio de plan (`avisosPorCambioDePlan`: si tu plan
+  cambiaba de tren en una estación que ahora tiene una avería, recibes el plan nuevo).
+- **Viajera (pantallas 5–7):** alta con consentimiento (perfil, trayecto, tren del GTFS y hora de salir de casa;
+  precargada con Parla → Atocha, C-4 de las 7:55, sale a las 7:45), bandeja con las tres respuestas en lectura fácil,
+  plan en el mapa con sus pasos, «Leer en voz alta» (síntesis de voz del navegador, solo salida) y «Vía libre» al
+  cerrar.
+- **«Dentro de la estación» (pantalla 6):** esquema de niveles generado de `datos/estaciones.json` para cualquier
+  estación (`lib/reglas/esquema.ts`): calle → vestíbulo → andenes, cada ascensor o escalera como conector; averiado en
+  carmesí con ✗ y «averiado», el que funciona con ✓ y «funciona», tu camino con borde verde y el texto «tu camino»,
+  marcas de llegada, y la misma información como lista numerada. SVG accesible (`role="img"`, `<title>`, `<desc>`),
+  sin planos ni imágenes de terceros, con la etiqueta «Esquema supuesto: sin plano oficial».
+

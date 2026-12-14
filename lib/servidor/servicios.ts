@@ -3,7 +3,7 @@
  * nada; `registrar` y `cerrar` exigen `confirmado: true` del operador y vuelven a comprobar con las reglas.
  */
 import { z } from "zod";
-import { type Averia, type Aviso, type AvisoOficial, NO_DICHO, SUBCATEGORIAS } from "../dominio";
+import { Averia as AveriaEsquema, Aviso as AvisoEsquema, type Averia, type Aviso, type AvisoOficial, NO_DICHO, SUBCATEGORIAS } from "../dominio";
 import { crtm, ATRIBUCION_CRTM } from "../fuentes/crtm";
 import { avisosOficiales, retrasos } from "../fuentes/gtfsrt";
 import { clasificarLlamada, LONGITUD_MAXIMA } from "../modelo/clasificar";
@@ -13,7 +13,7 @@ import { elementoDeAviso, llegare, planAlternativo, trenHabitual } from "../regl
 import { aHora, aMinutos } from "../reglas/texto";
 import { viajerosAfectados } from "../reglas/viajeros";
 import { enMadrid } from "../fuentes/comun";
-import { datos, iris, IRIS, respuestasGuardadas, trayectos } from "./contexto";
+import { datos, iris, IRIS, respuestasGuardadas, SESION_API, trayectos } from "./contexto";
 
 export const ATRIBUCIONES = {
   renfe: "Origen de los datos: Renfe Operadora (CC BY 4.0)",
@@ -21,7 +21,9 @@ export const ATRIBUCIONES = {
   osm: "© OpenStreetMap (ODbL)",
 } as const;
 
-const HoraDemo = z.string().regex(/^\d{1,2}:\d{2}$/, "Hora en formato H:MM");
+export const HoraDemo = z.string().regex(/^\d{1,2}:\d{2}$/, "Hora en formato H:MM");
+/** Sesión de la demo: cada pestaña tiene su propio IRIS · simulado. */
+export const Sesion = z.string().regex(/^[a-z0-9-]{1,64}$/, "Sesión con letras minúsculas, números y guiones").default(SESION_API);
 
 /** Minutos «ahora» (hora de Madrid) o la hora del reloj de la demo si se pasa. */
 function minutosAhora(hora?: string): number {
@@ -34,10 +36,10 @@ export const PeticionClasificar = z.object({
   transcripcion: z.string().trim().min(5, "La transcripción está vacía.").max(LONGITUD_MAXIMA, `Máximo ${LONGITUD_MAXIMA} caracteres.`),
 });
 
-export async function clasificar(transcripcion: string) {
+export async function clasificar(transcripcion: string, opciones: { abiertas?: Averia[]; entorno?: Record<string, string | undefined> } = {}) {
   const { horario, modelo, inventario } = datos();
-  const c = await clasificarLlamada(transcripcion, { guardadas: respuestasGuardadas() });
-  const abiertas = iris.abiertas();
+  const c = await clasificarLlamada(transcripcion, { guardadas: respuestasGuardadas(), ...(opciones.entorno ? { entorno: opciones.entorno } : {}) });
+  const abiertas = opciones.abiertas ?? iris.abiertas();
   const base = { campos: c.campos, origen: c.origen, modelo: c.modelo, aviso_modelo: c.aviso, registrado: false, nota: "Propuesta: nada se registra, se avisa ni se cierra sin la confirmación del operador." };
 
   if (c.campos.tipo_llamada === "cierre") {
@@ -74,19 +76,20 @@ export const PeticionRegistrar = z.object({
   anden: z.string().max(60).optional(),
   /** Hora del reloj de la demo para calcular cuándo sale cada aviso. */
   hora: HoraDemo.optional(),
+  sesion: Sesion,
 });
 
 export function registrar(p: z.infer<typeof PeticionRegistrar>): { status: number; cuerpo: unknown } {
   const { modelo, inventario } = datos();
   const el = inventario.find((e) => e.stop_id === p.stop_id && e.codigo === p.elemento);
   if (!el) return { status: 422, cuerpo: { error: `${p.elemento} no está en el inventario de la estación ${p.stop_id}.` } };
-  const previa = iris.abiertas().find((a) => a.stop_id === p.stop_id && a.elemento === p.elemento);
+  const previa = iris.abiertas(p.sesion).find((a) => a.stop_id === p.stop_id && a.elemento === p.elemento);
   if (previa) {
     const sumada = { ...previa, llamadas: previa.llamadas + 1, actualizada_en: new Date().toISOString() };
-    iris.guardar(sumada);
+    iris.guardar(sumada, p.sesion);
     return { status: 409, cuerpo: { error: `Ya hay una avería abierta de ${p.elemento}: la llamada se suma a ella, no se crea otra.`, averia: sumada } };
   }
-  const ef = efecto({ stop_id: p.stop_id, elemento: p.elemento }, modelo, iris.abiertas());
+  const ef = efecto({ stop_id: p.stop_id, elemento: p.elemento }, modelo, iris.abiertas(p.sesion));
   const prio = prioridad({ personas_dentro: p.personas_dentro, estado: p.estado }, ef);
   const ahora = new Date().toISOString();
   const averia: Averia = {
@@ -94,7 +97,7 @@ export function registrar(p: z.infer<typeof PeticionRegistrar>): { status: numbe
     anden: p.anden ?? null, estado_texto: p.estado, personas_dentro: p.personas_dentro, prioridad: prio, efecto: ef,
     abierta_en: ahora, actualizada_en: ahora, cerrada_en: null, llamadas: 1, registro: IRIS,
   };
-  iris.guardar(averia);
+  iris.guardar(averia, p.sesion);
   const avisos = viajerosAfectados({ ...averia, conecta: el.conecta }, trayectos(), minutosAhora(p.hora), iris.yaAvisados());
   iris.avisar(avisos);
   return { status: 201, cuerpo: { averia, avisos, registro: IRIS } };
@@ -105,15 +108,32 @@ export function registrar(p: z.infer<typeof PeticionRegistrar>): { status: numbe
 export const PeticionCerrar = z.object({
   confirmado: z.literal(true, { error: "El operador tiene que confirmar el cierre (confirmado: true)." }),
   hora: HoraDemo.optional(),
+  sesion: Sesion,
+  /**
+   * IRIS · simulado vive en la memoria de cada instancia: si la instancia que recibe el cierre no tiene la avería
+   * (otra instancia, reinicio), la demo aporta su copia y sus avisos para poder cerrarla.
+   */
+  copia: z.object({ averia: AveriaEsquema, avisos: z.array(AvisoEsquema).max(50) }).optional(),
 });
 
 export function cerrar(id: string, p: z.infer<typeof PeticionCerrar>): { status: number; cuerpo: unknown } {
+  if (!iris.obtener(id) && p.copia && p.copia.averia.id === id) {
+    iris.guardar(p.copia.averia, p.sesion);
+    iris.avisar(p.copia.avisos.filter((x) => x.averia_id === id));
+  }
   const a = iris.obtener(id);
   if (!a) return { status: 404, cuerpo: { error: `No hay ninguna avería ${id} en ${IRIS}.` } };
+  if (iris.sesionDe(id) !== p.sesion) return { status: 404, cuerpo: { error: `No hay ninguna avería ${id} en esta sesión de ${IRIS}.` } };
   if (a.cerrada_en) return { status: 409, cuerpo: { error: `La avería ${id} ya está cerrada.`, averia: a } };
+  // Avisos de la copia que esta instancia no tiene (los de «tu plan cambia» se calculan en la vista): también
+  // reciben «vía libre». Solo de esta avería y una vez por trayecto.
+  if (p.copia && p.copia.averia.id === id) {
+    const ya = new Set(iris.avisos().filter((x) => x.averia_id === id && x.tipo === "averia").map((x) => x.trayecto_id));
+    iris.avisar(p.copia.avisos.filter((x) => x.averia_id === id && x.tipo === "averia" && !ya.has(x.trayecto_id)).filter((x, i, l) => l.findIndex((y) => y.trayecto_id === x.trayecto_id) === i));
+  }
   const ahora = new Date().toISOString();
   const cerrada = { ...a, cerrada_en: ahora, actualizada_en: ahora };
-  iris.guardar(cerrada);
+  iris.guardar(cerrada, p.sesion);
   const hora = aHora(minutosAhora(p.hora));
   const viaLibre: Aviso[] = iris.avisos().filter((x) => x.averia_id === id && x.tipo === "averia").map((x) => ({ ...x, hora, tipo: "via_libre", motivo: `Vía libre: ${a.elemento} de ${a.estacion} vuelve a funcionar.` }));
   iris.avisar(viaLibre);

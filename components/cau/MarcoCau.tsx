@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { Atribucion } from "../Atribucion";
 import { useDemo } from "../Demo";
 
 const secciones = [
@@ -36,7 +37,9 @@ export function MarcoCau({ pie, children }: { pie: string; children: ReactNode }
       </header>
       {children}
       <footer className="pie">
-        <p>{pie}</p>
+        <p>
+          {pie} · <Atribucion />
+        </p>
       </footer>
     </div>
   );

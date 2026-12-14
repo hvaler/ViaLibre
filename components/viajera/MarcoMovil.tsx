@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Atribucion } from "../Atribucion";
 import { useDemo } from "../Demo";
 import { Icono } from "../Icono";
 
@@ -39,7 +40,9 @@ export function MarcoMovil({
         </div>
         <main id="contenido" className="ph-cuerpo">
           {children}
-          <p className="ph-pie">{pie}</p>
+          <p className="ph-pie">
+            {pie} · <Atribucion />
+          </p>
         </main>
       </div>
     </div>

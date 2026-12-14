@@ -5,7 +5,7 @@
 Hackathon Renfe Digital 2026 · Reto 03, Accesibilidad e inclusión · Equipo 4 · 14/12/2026 · Modalidad [M1 / M2 /
 M3: se fija a las 17:45].
 
-> **[Maqueta M1 en Vercel](https://via-libre-one.vercel.app)** (CAU: [/cau](https://via-libre-one.vercel.app/cau) ·
+> **[Vía Libre en Vercel](https://via-libre-one.vercel.app)** (CAU: [/cau](https://via-libre-one.vercel.app/cau) ·
 > viajera: [/](https://via-libre-one.vercel.app/)) · [Notebook M2](analisis/m2-incidencias.ipynb) ·
 > Código: [github.com/hvaler/ViaLibre](https://github.com/hvaler/ViaLibre)
 
@@ -27,28 +27,46 @@ publica avisos de ascensores en su feed en tiempo real, pero en texto libre, por
 
 ## Arquitectura
 
-Resumen: el modelo propone, el código comprueba y la persona decide. Detalle, seguridad, privacidad y
-accesibilidad en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
+**El modelo propone, el código comprueba y la persona decide.** Detalle, seguridad, privacidad y accesibilidad en
+[docs/ARQUITECTURA.md](docs/ARQUITECTURA.md); cada función y endpoint en [lib/README.md](lib/README.md).
+
+| Quién | Qué hace | Dónde |
+|---|---|---|
+| **El modelo** (Groq, `openai/gpt-oss-120b`, salida estructurada estricta) | Lee la transcripción y propone los campos: estación, elemento, andén, estado, personas dentro, si es apertura o cierre. Nada más. | `lib/modelo/` |
+| **Las reglas** (funciones puras con pruebas) | Comprueban cada campo con el horario (GTFS), el inventario y el modelo de estaciones; detectan duplicados; calculan qué andenes se quedan sin camino sin escalones, la prioridad, a quién avisar y a qué hora, el plan alternativo con trenes reales y el esquema de la estación. | `lib/reglas/` |
+| **La persona** (operador del CAU) | Responde lo que está en duda, registra en IRIS, confirma el cierre. Sin su confirmación no se registra, avisa ni cierra nada. | Pantallas `/cau` |
+
+Las pantallas llaman al servidor con Server Actions (`app/acciones.ts`): las claves (`GROQ_API_KEY`,
+`VL_CLAVE_OPERADOR`) viven solo en las variables de entorno del servidor y nunca llegan al navegador.
 
 ## Cómo ejecutarlo
 
-Maqueta M1 (Node 20.9 o posterior y pnpm):
+Node 20.9 o posterior y pnpm:
 
 ```bash
 pnpm install
+cp .env.example .env.local   # y rellena GROQ_API_KEY y VL_CLAVE_OPERADOR (opcionales, ver abajo)
 pnpm dev          # http://localhost:3000/cau (CAU) y http://localhost:3000/ (viajera)
-pnpm build        # compilación de producción, con comprobación de tipos
+pnpm test         # pruebas de las reglas, el modelo, las fuentes y la API (sin llamar a Groq)
+pnpm build        # descarga los datos (pnpm datos) y compila con comprobación de tipos
 ```
 
-La maqueta no necesita variables de entorno: lee sus datos de `datos/demo/escenario-a.json`. Los logotipos de Renfe
-(`public/marca/`) no están en el repositorio; sin ellos la maqueta funciona y muestra el texto alternativo.
-[Se completa con `pnpm test` y las variables de `.env.example` cuando llegue M3.]
+- **Sin `GROQ_API_KEY`**, la clasificación usa las respuestas guardadas del modelo (`datos/demo/`) y lo dice
+  («Respuesta guardada»).
+- **Sin `VL_CLAVE_OPERADOR`**, registrar y cerrar responden 503 y la demo sigue con su copia guardada.
+- **Demo:** en `/cau`, elige un escenario («A · Atocha, 7:38», «B · Sol también falla», «C · Escalera ESCM-37»),
+  pulsa «Clasificar», responde lo pendiente, registra, mira los viajeros afectados y lo que recibe la viajera, y
+  cierra con la llamada de cierre. El reloj es simulado («Avanzar»). Si la red o la API fallan, cada paso sigue con
+  la respuesta guardada y lo indica.
+
+Los logotipos de Renfe (`public/marca/`) no están en el repositorio; sin ellos la web funciona y muestra el texto
+alternativo.
 
 ## Qué es real, simulado o supuesto
 
 | Real | Simulado | Supuesto |
 |---|---|---|
-| Horarios y trenes accesibles (GTFS de Renfe), avisos de hoy (GTFS-RT), andenes y accesibilidad (CRTM), códigos ASCEN, cifras de noviembre | IRIS, CAU, usuarios y trayectos, regla de prioridad | Qué ascensor une cada tramo (sin plano oficial) |
+| Horarios y trenes accesibles (GTFS de Renfe del 14/12), avisos y retrasos de hoy (GTFS-RT), andenes y accesibilidad (CRTM), códigos ASCEN, cifras de noviembre, la respuesta del modelo (en directo) | IRIS («IRIS · simulado», en memoria), el CAU, las llamadas (texto de demo, sin micrófono), los usuarios y trayectos («Usuarios ficticios»), la regla de prioridad, el reloj de la demo | Qué ascensor une cada nivel y el esquema de cada estación («Supuesto: sin plano oficial») |
 
 ## Datos y atribución
 

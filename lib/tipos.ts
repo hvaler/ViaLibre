@@ -50,7 +50,7 @@ export const Comprobacion = z.object({
   propuesta: z.string(),
   comprobacion: z.string(),
   /** `ok`: comprobado con datos · `supuesto`: sin dato oficial · `regla`: lo fija la regla de prioridad. */
-  tipo: z.enum(["ok", "supuesto", "regla"]),
+  tipo: z.enum(["ok", "supuesto", "regla", "duda", "error"]),
   confianza: z.string(),
 });
 export type Comprobacion = z.infer<typeof Comprobacion>;
@@ -154,7 +154,7 @@ export const Viajera = z.object({
     queHacer: Texto,
     llegare: z.string(),
     retraso: z.string(),
-    barras: z.object({ habitual: z.string(), hoySale: z.string(), hoyLlega: z.string(), etiquetaHabitual: z.string(), etiquetaHoy: z.string() }),
+    barras: z.object({ habitual: z.string(), hoySale: z.string(), hoyLlega: z.string(), etiquetaHabitual: z.string(), etiquetaHoy: z.string() }).nullable(),
   }),
   confirmacion: z.string(),
   voz: z.string(),

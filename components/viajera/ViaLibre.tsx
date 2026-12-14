@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Escenario } from "@/lib/tipos";
 import { useDemo } from "../Demo";
 import { Icono } from "../Icono";
 import { MarcoMovil, Notificacion } from "./MarcoMovil";
 
 /** Pantalla 7 · «Vía libre»: el ascensor vuelve a funcionar. Verde solo en borde e icono. */
-export function ViaLibre({ e, resultados, inicio }: { e: Escenario; resultados: string; inicio: string }) {
+export function ViaLibre({ v, pie, resultados, inicio, cabecera }: { v: Escenario["viajera"]["viaLibre"]; pie: string; resultados: string; inicio: string; cabecera?: ReactNode }) {
   const { reiniciar } = useDemo();
-  const v = e.viajera.viaLibre;
   return (
-    <MarcoMovil titulo="Cercanías · Vía Libre" pie={e.pie}>
+    <MarcoMovil titulo="Cercanías · Vía Libre" pie={pie}>
+      {cabecera}
       <Notificacion hora={v.hora} texto={v.notificacion} />
       <section className="vialibre pop" aria-labelledby="vl-t">
         <svg width="72" height="72" viewBox="0 0 48 48" fill="none" aria-hidden="true">

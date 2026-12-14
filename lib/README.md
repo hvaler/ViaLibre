@@ -26,6 +26,8 @@ confirmación del operador (`confirmado: true` en la API).
 | `viajerosAfectados(averia, trayectos, ahora, yaAvisados)` | Solo quien llega, sale o transborda en un andén afectado. Ascensor: los dos perfiles («sin escalones», «evito escaleras»); escalera: solo «evito escaleras». Aviso a la salida de casa − 8 min o en el momento si ya es más tarde. Uno por avería y trayecto. |
 | `estadoAveria(averia, ahora)` | `cerrada` si tiene cierre; `requiere_revision` si lleva más de 24 h sin cambios; si no, `abierta`. |
 | `esLlamadaDeCierre(texto)`, `averiaACerrar(...)` | «El 3 ya funciona» es un cierre; se busca la avería abierta de ese elemento en la estación. |
+| `avisosPorCambioDePlan(averia, estacion, cambios, ahora, yaAvisados)` | Si el plan de un trayecto cambiaba de tren en la estación de la avería y el plan nuevo es otro, aviso con el plan nuevo (salida de casa − 8 min o en el momento). |
+| `esquemaDeEstacion(estacion, averiados, recorrido)`, `caminoEntre(...)` | Esquema de niveles (calle → vestíbulo → andenes) con cada ascensor o escalera como conector, el camino sin escalones con los ascensores que funcionan (nunca escaleras), las marcas de llegada y la lista numerada. |
 | `validarModeloEstaciones(json)` | Valida `datos/estaciones.json` (la versión que haya: v0, v1…) y, si no cumple, el error dice la versión, el campo y el motivo. El andén de llegada se busca por su número de vía en `vias`. |
 
 ## Modelo (`lib/modelo/clasificar.ts`)
@@ -62,6 +64,15 @@ Cada respuesta dice `origen` («en directo» o «copia local») y `fecha`.
 | `GET /api/trayectos/[id]/plan` | Plan alternativo y «¿Llegaré?» del trayecto guardado (`marta`, `getafe`, `villaverde`, `leganes`, `sol`). |
 | `GET /api/estaciones/[stopId]/accesibilidad` | GTFS, CRTM, modelo (andenes con o sin camino sin escalones) y avisos. |
 | `GET /api/gtfsrt/alerts.json` | Las averías confirmadas como GTFS-RT Service Alerts (`ACCESSIBILITY_ISSUE`, estación, elemento, inicio y fin). |
+
+## Pantallas (`lib/servidor/vistas.ts`, `app/acciones.ts`)
+
+- `vistas.ts` convierte lo que devuelven las reglas y la API en lo que pinta cada pantalla (clasificación con
+  preguntas, viajeros afectados, las tres respuestas, plan, esquemas y «Vía libre») e `instantanea(escenario)`: el
+  escenario entero con las respuestas guardadas, para cuando fallan la red o la API.
+- `acciones.ts` (Server Actions): validan con zod, limitan por IP y, para registrar y cerrar, llaman a la API con la
+  clave del operador desde el servidor. El navegador nunca ve `GROQ_API_KEY` ni `VL_CLAVE_OPERADOR`.
+- `lib/demo/`: tipos que comparten servidor y pantallas, y los tres escenarios de `datos/demo/escenarios.json`.
 
 Simulado y supuesto: IRIS es un registro en memoria («IRIS · simulado»); los trayectos son de usuarios ficticios; la
 asignación de ascensores a andenes es un supuesto (sin plano oficial).

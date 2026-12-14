@@ -118,8 +118,24 @@ export function escenarioConAnalisis(e: Escenario, a: Pick<Analisis, "resumen" |
       ...respuestas,
       llegare: `Sí. A las ${llega}.`,
       retraso: `${min} minutos más tarde.`,
-      barras: { ...respuestas.barras, habitual: hora(tren["llega Atocha"]), hoyLlega: llega },
+      barras: respuestas.barras ? { ...respuestas.barras, habitual: hora(tren["llega Atocha"]), hoyLlega: llega } : null,
     };
   }
   return { ...e, historial, viajera: { ...e.viajera, respuestas } };
+}
+
+/** Historial de un elemento (pantalla 4): del análisis de noviembre si es el caso estudiado; si no, se dice. */
+export function historialDe(elemento: string, a: Pick<Analisis, "resumen">, base: Escenario["historial"]): Escenario["historial"] {
+  const caso = a.resumen?.caso_marta;
+  if (caso && caso.ci === elemento) {
+    const dias = Math.round(caso.duracion_real_dias);
+    return {
+      etiqueta: `Historial del ${elemento}`,
+      valor: `${dias} días`,
+      texto: `En noviembre, este mismo ascensor estuvo ${dias} días parado (${diaMes(caso.creado)} → ${diaMes(caso.resuelto)}).`,
+      fuente: `Fuente: incidencias de Renfe, noviembre de 2026 (${caso.numero}).`,
+    };
+  }
+  if (elemento === "ASCEN-03-C") return base;
+  return { etiqueta: `Historial del ${elemento}`, valor: "—", texto: "El análisis de noviembre (M2) solo detalla el caso del ASCEN-03-C de Atocha.", fuente: "Fuente: notebook M2, incidencias de noviembre de 2026." };
 }
