@@ -1,0 +1,836 @@
+{
+  "id": "escenario-a",
+  "descripcion": "Avería del ascensor ASCEN-03-C de Atocha Cercanías (vía 6) un lunes, 14/12, a las 7:38. Horarios y trazados (shapes 10_C4b_INV y 10_C3) del GTFS de Renfe del lunes 14/12; cifras de resultados del notebook M2 (incidencias de noviembre de 2026). Usuarios ficticios; IRIS y CAU simulados.",
+  "pie": "Demostración con usuarios ficticios · IRIS y CAU simulados · Origen de los datos: Renfe Operadora y CRTM",
+  "lineas": [
+    {
+      "id": "C-3",
+      "color": "#952585",
+      "texto": "#FFFFFF"
+    },
+    {
+      "id": "C-4",
+      "color": "#2C2A86",
+      "texto": "#FFFFFF"
+    },
+    {
+      "id": "C-5",
+      "color": "#FECB00",
+      "texto": "#0D0F12"
+    }
+  ],
+  "reloj": [
+    {
+      "hora": "7:38",
+      "paso": 1,
+      "evento": "Llamada del jefe de estación"
+    },
+    {
+      "hora": "7:41",
+      "paso": 2,
+      "evento": "Registrada en IRIS · simulado"
+    },
+    {
+      "hora": "7:42",
+      "paso": 3,
+      "evento": "Aviso a la viajera de Parla"
+    },
+    {
+      "hora": "11:20",
+      "paso": 4,
+      "evento": "Llamada de cierre"
+    }
+  ],
+  "llamada": {
+    "hora": "7:38",
+    "quien": "Jefe de estación",
+    "estacion": "Madrid-Atocha Cercanías",
+    "transcripcion": [
+      {
+        "t": "Buenos días, llamo de "
+      },
+      {
+        "t": "Atocha Cercanías",
+        "etiqueta": "Estación"
+      },
+      {
+        "t": ". El "
+      },
+      {
+        "t": "ascensor 3",
+        "etiqueta": "Ascensor"
+      },
+      {
+        "t": ", el del "
+      },
+      {
+        "t": "andén de la vía 6",
+        "etiqueta": "Andén"
+      },
+      {
+        "t": ", se ha quedado "
+      },
+      {
+        "t": "parado y no rearma",
+        "etiqueta": "Estado"
+      },
+      {
+        "t": ". Ya he avisado a mantenimiento."
+      }
+    ]
+  },
+  "averia": {
+    "ci": "ASCEN-03-C",
+    "estacion": "Atocha Cercanías",
+    "quien": "Jefe de estación",
+    "horaLlamada": "7:38",
+    "titulo": "Avería propuesta: ascensor ASCEN-03-C",
+    "comprobaciones": [
+      {
+        "campo": "Ubicación",
+        "propuesta": "ATOCHA ESTACION CERCANIAS",
+        "comprobacion": "Código 18000, existe en el horario",
+        "tipo": "ok",
+        "confianza": "Alta"
+      },
+      {
+        "campo": "CI afectado",
+        "propuesta": "ASCEN-03-C",
+        "comprobacion": "Está en el inventario de Renfe",
+        "tipo": "ok",
+        "confianza": "Alta"
+      },
+      {
+        "campo": "Categoría",
+        "propuesta": "Instalación Cercanías - Elevadores",
+        "comprobacion": "Categoría válida de IRIS",
+        "tipo": "ok",
+        "confianza": "Alta"
+      },
+      {
+        "campo": "Subcategoría",
+        "propuesta": "Ascensor",
+        "comprobacion": "Coincide con el tipo del CI",
+        "tipo": "ok",
+        "confianza": "Alta"
+      },
+      {
+        "campo": "Tramo",
+        "propuesta": "Vestíbulo ↔ andén vía 6 (sentido Chamartín)",
+        "comprobacion": "Supuesto: sin plano oficial",
+        "tipo": "supuesto",
+        "confianza": "Media"
+      },
+      {
+        "campo": "Efecto",
+        "propuesta": "El andén de la vía 6 se queda sin acceso sin escalones (único ascensor del andén, supuesto)",
+        "comprobacion": "Supuesto del equipo",
+        "tipo": "supuesto",
+        "confianza": "Media"
+      },
+      {
+        "campo": "Prioridad",
+        "propuesta": "",
+        "comprobacion": "",
+        "tipo": "regla",
+        "confianza": "Fija por regla"
+      },
+      {
+        "campo": "Duplicado",
+        "propuesta": "No hay otra avería abierta del ASCEN-03-C",
+        "comprobacion": "Buscado en las averías abiertas",
+        "tipo": "ok",
+        "confianza": "Alta"
+      }
+    ],
+    "pregunta": {
+      "texto": "¿Hay alguien dentro del ascensor?",
+      "motivo": "No lo ha dicho en la llamada.",
+      "respuestaNo": "No",
+      "respuestaSi": "Sí, hay personas dentro",
+      "textoNo": "No hay nadie dentro del ascensor.",
+      "textoSi": "Sí, hay personas dentro. La prioridad sube a 1 - Crítico y se sigue el protocolo de atrapamiento (simulado)."
+    },
+    "prioridad": {
+      "sinPersonas": {
+        "valor": "2 - Alto",
+        "regla": "andén sin acceso → Alto"
+      },
+      "conPersonas": {
+        "valor": "1 - Crítico",
+        "regla": "personas dentro → Crítico"
+      }
+    },
+    "registro": {
+      "sistema": "IRIS · simulado",
+      "hora": "7:41"
+    },
+    "cierre": {
+      "hora": "11:20",
+      "quien": "Jefe de estación · Atocha Cercanías",
+      "frase": "El 3 ya funciona",
+      "propuesta": "Cerrar la avería ASCEN-03-C",
+      "detalle": "El personal de estación confirma la resolución. Tú cierras.",
+      "mensaje": "Avería cerrada. Hemos avisado a 3 personas: vía libre.",
+      "avisados": 3
+    }
+  },
+  "viajeros": {
+    "afectados": "3 de 5",
+    "titulo": "trayectos guardados que llegan a Atocha esta mañana usan el andén de la vía 6",
+    "lista": "Trayectos guardados que llegan a Atocha esta mañana",
+    "destacado": {
+      "titulo": "Aviso antes de salir de casa",
+      "texto": [
+        {
+          "t": "La viajera de Parla recibe el aviso a las "
+        },
+        {
+          "t": "7:42",
+          "fuerte": true
+        },
+        {
+          "t": " y sale de casa a las "
+        },
+        {
+          "t": "7:45",
+          "fuerte": true
+        },
+        {
+          "t": "."
+        }
+      ]
+    },
+    "trayectos": [
+      {
+        "origen": "Parla",
+        "destino": "Atocha",
+        "linea": "C-4",
+        "sale": "7:55",
+        "necesidad": "Necesita acceso sin escalones · sale de casa a las 7:45",
+        "plan": "sigue hasta Sol y vuelve en la C-3",
+        "aviso": {
+          "estado": "avisada",
+          "hora": "7:42",
+          "texto": "Avisada a las 7:42"
+        }
+      },
+      {
+        "origen": "Getafe-Centro",
+        "destino": "Atocha",
+        "linea": "C-4",
+        "sale": "8:12",
+        "necesidad": "Necesita acceso sin escalones",
+        "aviso": {
+          "estado": "programado",
+          "hora": "7:53",
+          "texto": "Se avisará a las 7:53"
+        }
+      },
+      {
+        "origen": "Villaverde Alto",
+        "destino": "Atocha",
+        "linea": "C-4",
+        "sale": "8:25",
+        "necesidad": "Evita escaleras",
+        "aviso": {
+          "estado": "programado",
+          "hora": "8:06",
+          "texto": "Se avisará a las 8:06"
+        }
+      },
+      {
+        "origen": "Leganés",
+        "destino": "Atocha",
+        "linea": "C-5",
+        "aviso": {
+          "estado": "no",
+          "texto": "No se avisa: llega por la vía 9, con su ascensor en servicio"
+        }
+      },
+      {
+        "origen": "Sol",
+        "destino": "Atocha",
+        "linea": "C-3",
+        "aviso": {
+          "estado": "no",
+          "texto": "No se avisa: llega por la vía 7"
+        }
+      }
+    ],
+    "privacidad": "Solo guardamos «necesito acceso sin escalones» o «evito escaleras», el trayecto y la hora."
+  },
+  "elementos": {
+    "titulo": "Elevadores en las estaciones del trayecto",
+    "lista": [
+      {
+        "nombre": "Atocha · ASCEN-03-C",
+        "detalle": "Alto · Avisados 3 · desde las 7:38",
+        "detalleCerrada": "Alto · Avisados 3 · de 7:38 a 11:20",
+        "estado": "averia",
+        "etiqueta": "Avería · Alto",
+        "esLaDeLaDemo": true
+      },
+      {
+        "nombre": "Atocha · ESCM-37",
+        "detalle": "Moderado · Avisados 5 · evitan escaleras",
+        "estado": "averia",
+        "etiqueta": "Avería · Moderado",
+        "esLaDeLaDemo": false
+      },
+      {
+        "nombre": "Sol · ascensores",
+        "detalle": "Sin averías: la alternativa es válida",
+        "estado": "servicio",
+        "etiqueta": "En servicio",
+        "esLaDeLaDemo": false
+      }
+    ]
+  },
+  "historial": {
+    "etiqueta": "Historial del ASCEN-03-C",
+    "valor": "8 días",
+    "texto": "En noviembre, este mismo ascensor estuvo 8 días parado (5/11 → 13/11).",
+    "fuente": "Fuente: incidencias de Renfe, noviembre de 2026."
+  },
+  "viajera": {
+    "notificacion": {
+      "hora": "7:42",
+      "texto": "El ascensor de tu andén en Atocha no funciona. Tienes otro camino."
+    },
+    "trayecto": {
+      "origen": "Parla",
+      "destino": "Atocha",
+      "linea": "C-4",
+      "sale": "7:55",
+      "saleDeCasa": "7:45"
+    },
+    "respuestas": {
+      "quePasa": [
+        {
+          "t": "El ascensor de tu andén en Atocha (vía 6) no funciona."
+        }
+      ],
+      "queHacer": [
+        {
+          "t": "No bajes en Atocha. Sigue hasta Sol y vuelve en la "
+        },
+        {
+          "linea": "C-3"
+        },
+        {
+          "t": " de las 8:32: entra en Atocha por el andén de enfrente, que tiene su propio ascensor."
+        }
+      ],
+      "llegare": "Sí. A las 8:37.",
+      "retraso": "14 minutos más tarde.",
+      "barras": {
+        "habitual": "8:23",
+        "hoySale": "7:55",
+        "hoyLlega": "8:37",
+        "etiquetaHabitual": "De siempre",
+        "etiquetaHoy": "Hoy, por Sol"
+      }
+    },
+    "confirmacion": "Confirmado por el CAU · 7:41",
+    "voz": "Qué pasa: el ascensor de tu andén en Atocha, vía 6, no funciona. Qué hacer: no bajes en Atocha. Sigue hasta Sol y vuelve en la C-3 de las 8 y 32. Entra en Atocha por el andén de enfrente, que tiene su propio ascensor. ¿Llegaré? Sí. A las 8 y 37. 14 minutos más tarde.",
+    "asistencia": "Solicitud enviada. Te confirmaremos si hay personal disponible.",
+    "avisoOficial": {
+      "titulo": "Aviso oficial · así se publica hoy",
+      "texto": "Ascensor de la estación de Madrid-Atocha Cercanías, con acceso a vía 6, sentido Chamartín-Colmenar Viejo/Alcobendas, se encuentra fuera de servicio",
+      "nota": "Texto libre, sin camino alternativo. Simulado con el formato real del feed de Renfe del 13/12."
+    },
+    "viaLibre": {
+      "hora": "11:20",
+      "notificacion": "Vía libre: el ascensor de tu andén en Atocha ya funciona.",
+      "etiqueta": "Vía libre · Atocha, vía 6",
+      "titulo": "El ascensor de tu andén en Atocha ya funciona.",
+      "texto": "Mañana, tu trayecto de siempre.",
+      "confirmacion": "Confirmado por el personal de estación · 11:20"
+    }
+  },
+  "plan": {
+    "resumen": [
+      {
+        "t": "Parla"
+      },
+      {
+        "linea": "C-4"
+      },
+      {
+        "t": "→ Sol"
+      },
+      {
+        "linea": "C-3"
+      },
+      {
+        "t": "→ Atocha · 8:37"
+      }
+    ],
+    "llegada": "8:37",
+    "pasos": [
+      {
+        "hora": "Paso 1 · 7:55",
+        "icono": "tren",
+        "texto": [
+          {
+            "t": "Sube a la "
+          },
+          {
+            "linea": "C-4"
+          },
+          {
+            "t": " de las 7:55, como siempre."
+          }
+        ]
+      },
+      {
+        "hora": "Paso 2 · 8:23 → 8:27",
+        "icono": "flecha",
+        "texto": [
+          {
+            "t": "No bajes en Atocha (8:23): sigue hasta Sol (8:27)."
+          }
+        ]
+      },
+      {
+        "hora": "Paso 3 · 8:32",
+        "icono": "anden",
+        "texto": [
+          {
+            "t": "En Sol, cambia al andén de enfrente y sube a la "
+          },
+          {
+            "linea": "C-3"
+          },
+          {
+            "t": " de las 8:32: es un tren accesible."
+          }
+        ]
+      },
+      {
+        "hora": "Paso 4 · 8:37",
+        "icono": "ascensor",
+        "texto": [
+          {
+            "t": "En Atocha (8:37), sube por el ascensor del andén de la vía 7."
+          }
+        ]
+      }
+    ],
+    "supuesto": "Recorrido supuesto (sin plano oficial)",
+    "comprobado": "Hemos comprobado estación, ascensor y tren: todo el viaje es accesible.",
+    "llegadaAnden": "Atocha: llegas por la vía 7 · ascensor en servicio",
+    "mapa": {
+      "descripcion": "Mapa: la C-4 sale de Parla, pasa por Atocha sin que bajes y sigue hasta Sol; la C-3 vuelve de Sol a Atocha, donde llegas por la vía 7 con el ascensor en servicio.",
+      "estaciones": [
+        {
+          "nombre": "Parla",
+          "lat": 40.2410986,
+          "lon": -3.7692699
+        },
+        {
+          "nombre": "Sol",
+          "lat": 40.4168665,
+          "lon": -3.7028765
+        },
+        {
+          "nombre": "Atocha · vía 7",
+          "lat": 40.4066191,
+          "lon": -3.6894391,
+          "nota": "Ascensor en servicio",
+          "ok": true
+        }
+      ],
+      "tramos": [
+        {
+          "linea": "C-4",
+          "estilo": "continua",
+          "puntos": [
+            [40.24143, -3.76916],
+            [40.247, -3.76692],
+            [40.24764, -3.76646],
+            [40.24803, -3.76605],
+            [40.24868, -3.765],
+            [40.24902, -3.76408],
+            [40.2492, -3.76308],
+            [40.24922, -3.76234],
+            [40.24906, -3.76113],
+            [40.24885, -3.76043],
+            [40.24856, -3.7598],
+            [40.24814, -3.75914],
+            [40.24757, -3.75855],
+            [40.24584, -3.75704],
+            [40.24514, -3.75619],
+            [40.2446, -3.75534],
+            [40.24417, -3.75445],
+            [40.24384, -3.75355],
+            [40.24357, -3.75249],
+            [40.24343, -3.75156],
+            [40.24336, -3.75044],
+            [40.24343, -3.74912],
+            [40.24356, -3.74836],
+            [40.24366, -3.74773],
+            [40.24402, -3.74655],
+            [40.24452, -3.74544],
+            [40.24532, -3.74419],
+            [40.24601, -3.74343],
+            [40.24673, -3.74281],
+            [40.24747, -3.74235],
+            [40.24813, -3.74205],
+            [40.2489, -3.74182],
+            [40.24996, -3.74166],
+            [40.25019, -3.74168],
+            [40.25829, -3.74075],
+            [40.26843, -3.73963],
+            [40.26951, -3.73956],
+            [40.27541, -3.73888],
+            [40.29518, -3.73658],
+            [40.30437, -3.73557],
+            [40.30568, -3.73532],
+            [40.30751, -3.73477],
+            [40.31537, -3.73109],
+            [40.33332, -3.72243],
+            [40.33997, -3.71915],
+            [40.34072, -3.71832],
+            [40.34114, -3.71751],
+            [40.34135, -3.71686],
+            [40.3415, -3.71544],
+            [40.34108, -3.70578],
+            [40.34109, -3.70305],
+            [40.34137, -3.70198],
+            [40.34179, -3.70101],
+            [40.34244, -3.70003],
+            [40.34478, -3.69714],
+            [40.3453, -3.69592],
+            [40.34618, -3.69202],
+            [40.34741, -3.68741],
+            [40.34771, -3.68673],
+            [40.34821, -3.68591],
+            [40.3488, -3.68523],
+            [40.34942, -3.68472],
+            [40.35018, -3.68432],
+            [40.35076, -3.68414],
+            [40.35147, -3.68407],
+            [40.35356, -3.68406],
+            [40.35542, -3.68396],
+            [40.35642, -3.68368],
+            [40.35705, -3.6834],
+            [40.35793, -3.6828],
+            [40.36051, -3.68038],
+            [40.36117, -3.67985],
+            [40.3617, -3.67955],
+            [40.36419, -3.67859],
+            [40.36554, -3.67826],
+            [40.36682, -3.67809],
+            [40.36802, -3.67805],
+            [40.36888, -3.67818],
+            [40.3698, -3.67847],
+            [40.3716, -3.6793],
+            [40.37318, -3.68018],
+            [40.37592, -3.68194],
+            [40.37653, -3.6822],
+            [40.37947, -3.68291],
+            [40.38011, -3.68291],
+            [40.38129, -3.68261],
+            [40.38226, -3.68196],
+            [40.38294, -3.68137],
+            [40.38348, -3.68077],
+            [40.38432, -3.67946],
+            [40.3851, -3.67832],
+            [40.38794, -3.67536],
+            [40.38884, -3.67451],
+            [40.38943, -3.67407],
+            [40.39007, -3.67372],
+            [40.39077, -3.67344],
+            [40.39143, -3.67329],
+            [40.39214, -3.67323],
+            [40.39301, -3.67332],
+            [40.39509, -3.674],
+            [40.39633, -3.67461],
+            [40.39728, -3.67529],
+            [40.39798, -3.67592],
+            [40.39883, -3.67688],
+            [40.39968, -3.67798],
+            [40.39998, -3.67856],
+            [40.40034, -3.67976],
+            [40.40056, -3.68147],
+            [40.40065, -3.68196],
+            [40.40081, -3.68249],
+            [40.401, -3.68291],
+            [40.40123, -3.68328],
+            [40.40161, -3.68375],
+            [40.40297, -3.68541],
+            [40.4063, -3.68924],
+            [40.40914, -3.6924],
+            [40.40953, -3.69301],
+            [40.4109, -3.69612],
+            [40.41269, -3.69967],
+            [40.41355, -3.70172],
+            [40.41421, -3.70354],
+            [40.41458, -3.70396],
+            [40.41505, -3.70413],
+            [40.41544, -3.70406],
+            [40.41674, -3.70332]
+          ]
+        },
+        {
+          "linea": "C-3",
+          "estilo": "puntos",
+          "puntos": [
+            [40.41674, -3.70332],
+            [40.41544, -3.70406],
+            [40.4153, -3.7041],
+            [40.41505, -3.70413],
+            [40.4148, -3.70407],
+            [40.41458, -3.70396],
+            [40.41438, -3.70378],
+            [40.41421, -3.70354],
+            [40.41407, -3.70322],
+            [40.41355, -3.70172],
+            [40.41287, -3.70006],
+            [40.41269, -3.69967],
+            [40.41133, -3.69701],
+            [40.4109, -3.69612],
+            [40.40972, -3.69341],
+            [40.40953, -3.69301],
+            [40.40935, -3.6927],
+            [40.40914, -3.6924],
+            [40.40891, -3.69209],
+            [40.4063, -3.68924],
+            [40.4063, -3.68924]
+          ]
+        }
+      ]
+    },
+    "siFalla": {
+      "etiqueta": "Simulación: Sol con un ascensor averiado",
+      "titulo": "No te mandamos por allí: Sol tiene un ascensor averiado ahora.",
+      "texto": "Vía Libre solo recomienda un camino si la estación, el ascensor y el tren funcionan. Si no hay ninguno, te lo decimos y pedimos ayuda.",
+      "boton": "Pedir asistencia en Atocha"
+    }
+  },
+  "resultados": {
+    "periodo": "Incidencias de instalaciones de Cercanías · noviembre de 2026",
+    "cifras": [
+      {
+        "valor": "692",
+        "texto": [
+          {
+            "t": "averías de elevadores en noviembre: "
+          },
+          {
+            "t": "375 de ascensor",
+            "fuerte": true
+          },
+          {
+            "t": " y "
+          },
+          {
+            "t": "308 de escaleras",
+            "fuerte": true
+          }
+        ]
+      },
+      {
+        "valor": "11,8 h",
+        "texto": [
+          {
+            "t": "de mediana para reparar un ascensor"
+          }
+        ]
+      },
+      {
+        "valor": "8 días",
+        "texto": [
+          {
+            "t": "parado el ASCEN-03-C de Atocha (5/11 → 13/11)"
+          }
+        ]
+      },
+      {
+        "valor": "57 %",
+        "texto": [
+          {
+            "t": "de incidencias con duración 0 s que duraron horas"
+          }
+        ]
+      }
+    ],
+    "regla": {
+      "texto": [
+        {
+          "t": "De 124 averías que dejaron un andén sin acceso, 122 se registraron como moderadas; con la regla de Vía Libre, 95 son altas."
+        }
+      ],
+      "fuente": "Notebook M2 · regla simulada"
+    },
+    "barras": {
+      "titulo": "Averías de ascensor y escaleras, noviembre",
+      "subtitulo": "Estaciones del trayecto de la demo",
+      "series": [
+        {
+          "id": "ascensor",
+          "nombre": "Ascensor",
+          "corto": "Ascensor"
+        },
+        {
+          "id": "escaleras",
+          "nombre": "Escaleras mecánicas",
+          "corto": "Escaleras"
+        }
+      ],
+      "estaciones": [
+        {
+          "nombre": "Atocha",
+          "valores": [
+            1,
+            25
+          ]
+        },
+        {
+          "nombre": "Sol",
+          "valores": [
+            7,
+            14
+          ]
+        },
+        {
+          "nombre": "Parla",
+          "valores": [
+            3,
+            2
+          ]
+        }
+      ],
+      "nota": "Sol tuvo además 1 avería de rampa. Fuente: incidencias de Renfe, 1–30/11."
+    },
+    "hoy": [
+      {
+        "icono": "info",
+        "texto": [
+          {
+            "t": "13/12, 13:03 · 31 avisos",
+            "fuerte": true
+          },
+          {
+            "t": " de ascensores y escaleras en el feed en tiempo real de Renfe, en texto libre."
+          }
+        ]
+      },
+      {
+        "icono": "escudo",
+        "texto": [
+          {
+            "t": "Vía Libre comprueba "
+          },
+          {
+            "t": "estación, ascensor y tren",
+            "fuerte": true
+          },
+          {
+            "t": " antes de recomendar nada."
+          }
+        ]
+      }
+    ],
+    "flujo": [
+      "Llamada",
+      "IA propone",
+      "Reglas comprueban y priorizan",
+      "Operador confirma",
+      "IRIS (simulado)",
+      "Cruce con los trayectos",
+      "Plan alternativo comprobado",
+      "Aviso en la app"
+    ]
+  },
+  "escala": {
+    "hoy": {
+      "subtitulo": "Lo que funciona en la demo del 14/12.",
+      "piezas": [
+        {
+          "nombre": "3 estaciones modeladas",
+          "texto": "Parla, Atocha y Sol, con sus andenes y ascensores."
+        },
+        {
+          "nombre": "GTFS de Renfe",
+          "texto": "Horarios y qué trenes son accesibles."
+        },
+        {
+          "nombre": "GTFS-RT de Renfe",
+          "texto": "Avisos oficiales en tiempo real."
+        },
+        {
+          "nombre": "CRTM",
+          "texto": "Accesos, vestíbulos y andenes de cada estación."
+        },
+        {
+          "nombre": "API de Claude",
+          "texto": "Entiende la llamada y propone los campos."
+        }
+      ]
+    },
+    "red": {
+      "etiqueta": "Propuesta: no construido el 14/12",
+      "fuentes": [
+        {
+          "nombre": "Geofabrik",
+          "texto": "Extracto de OSM de España, de una vez."
+        },
+        {
+          "nombre": "osm2pgsql",
+          "texto": "Carga calles, aceras y estaciones en la base."
+        },
+        {
+          "nombre": "PyOsmium",
+          "texto": "Aplica los cambios diarios de OSM sin recargarlo todo."
+        },
+        {
+          "nombre": "CRTM y GTFS con levels/pathways",
+          "texto": "Niveles, andenes y pasillos de cada estación."
+        }
+      ],
+      "nucleo": {
+        "nombre": "PostgreSQL + PostGIS",
+        "texto": "Una sola base con la red, sus niveles y su geometría."
+      },
+      "salidas": [
+        {
+          "nombre": "Rutas sin escalones (pgRouting / Valhalla)",
+          "texto": "Calcula caminos que evitan escaleras."
+        },
+        {
+          "nombre": "API Vía Libre",
+          "texto": "Da planes comprobados a la app y al CAU."
+        },
+        {
+          "nombre": "Servicios internos .NET (OsmSharp)",
+          "texto": "Lleva el mismo grafo a los sistemas internos."
+        },
+        {
+          "nombre": "Avisos GTFS-RT estructurados",
+          "texto": "Llegan a Renfe Cercanías, Google Maps y Moovit."
+        }
+      ],
+      "nota": "Las flechas indican hacia dónde van los datos: las fuentes alimentan PostGIS y de PostGIS salen los cuatro servicios."
+    },
+    "principios": [
+      {
+        "icono": "escudo",
+        "titulo": "Seguridad",
+        "texto": "La IA propone, las reglas priorizan y la persona decide. Las claves, solo en el servidor."
+      },
+      {
+        "icono": "candado",
+        "titulo": "Privacidad",
+        "texto": "Solo «necesito acceso sin escalones» o «evito escaleras». Consentimiento explícito y sin nombre."
+      },
+      {
+        "icono": "persona",
+        "titulo": "Accesibilidad",
+        "texto": "WCAG 2.2 AA, lectura fácil y voz."
+      }
+    ]
+  }
+}

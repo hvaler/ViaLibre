@@ -1,0 +1,15 @@
+# Solo se sube lo necesario para compilar la web: nada privado ni de trabajo interno
+datos-privados/
+diseno/
+analisis/
+datos-publicos/
+presentacion/
+entrega/
+_hilo/
+.venv/
+.playwright-mcp/
+.sonar/
+.claude/
+*.xlsx
+*.pdf
+.env*
