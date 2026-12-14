@@ -15,9 +15,9 @@ const minutos = (h: string) => {
 };
 
 /** Pantalla 5 · las tres respuestas: qué pasa, qué hacer y ¿llegaré? */
-export function Respuestas({ v, pie, siguiente, cabecera, pieExtra }: { v: Escenario["viajera"]; pie: string; siguiente: string; cabecera?: ReactNode; pieExtra?: ReactNode }) {
+export function Respuestas({ v, pie, siguiente, cabecera, pieExtra, facilInicial = false }: { v: Escenario["viajera"]; pie: string; siguiente: string; cabecera?: ReactNode; pieExtra?: ReactNode; facilInicial?: boolean }) {
   const r = v.respuestas;
-  const [facil, setFacil] = useState(false);
+  const [facil, setFacil] = useState(facilInicial);
   const [aviso, setAviso] = useState(false);
   const [asistencia, setAsistencia] = useState(false);
   const [leyendo, setLeyendo] = useState(false);

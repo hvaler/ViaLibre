@@ -170,7 +170,9 @@ export async function vistaClasificacion(transcripcion: string, abiertas: Averia
 // ---------- Trayectos (con el alta de la viajera en lugar de Marta) ----------
 
 export function trayectoDeAlta(alta: Alta): Trayecto {
-  return { id: "marta", nombre: "Tú (ficticia)", origen: alta.origen, destino: alta.destino, linea: alta.linea, sale: alta.sale, sale_de_casa: alta.sale_de_casa, perfil: alta.perfil, ficticio: true };
+  const MAPA = { "sin escalones": "sin escalones", "evito escaleras": "evita escaleras", "avisos por voz": "avisos por voz", "avisos visuales": "avisos visuales" } as const;
+  const necesita = (alta.necesidades ?? []).flatMap((n) => (n in MAPA ? [MAPA[n as keyof typeof MAPA]] : []));
+  return { id: "marta", nombre: "Tú (ficticia)", origen: alta.origen, destino: alta.destino, linea: alta.linea, sale: alta.sale, sale_de_casa: alta.sale_de_casa, perfil: alta.perfil, ...(necesita.length ? { necesita } : {}), ficticio: true };
 }
 
 export function trayectosConAlta(alta: Alta | null): TrayectoConAndenes[] {

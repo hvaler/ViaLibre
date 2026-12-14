@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { accionViajera } from "@/app/acciones";
 import { escenarioDemo } from "@/lib/demo/escenarios";
-import type { Alta as TAlta, OpcionesAlta, VistaViajera } from "@/lib/demo/vista";
+import { NECESIDADES, type Alta as TAlta, type Necesidad, type OpcionesAlta, type VistaViajera } from "@/lib/demo/vista";
 import { PIE_DEMO } from "../Atribucion";
 import { useDemo } from "../Demo";
 import { Icono } from "../Icono";
@@ -63,11 +63,21 @@ function Origen({ vista, aviso }: { vista: VistaViajera; aviso: string | null })
   );
 }
 
+const ETIQUETA_NECESIDAD: Record<Necesidad, string> = {
+  "sin escalones": "Necesito acceso sin escalones",
+  "evito escaleras": "Evito escaleras",
+  "avisos por voz": "Avisos por voz",
+  "avisos visuales": "Avisos visuales",
+  "lectura fácil": "Lectura fácil",
+};
+
 /** Pantalla 5 (primera vez) · alta con consentimiento: necesidad, trayecto, tren y hora de salida de casa. */
 function Alta({ opciones }: { opciones: OpcionesAlta }) {
   const { escenario, guardarAlta } = useDemo();
   const e = escenarioDemo(escenario);
-  const [perfil, setPerfil] = useState<TAlta["perfil"]>(e.perfil);
+  const [necesidades, setNecesidades] = useState<Necesidad[]>([e.perfil]);
+  const perfil: TAlta["perfil"] | null = necesidades.includes("sin escalones") ? "sin escalones" : necesidades.includes("evito escaleras") ? "evito escaleras" : null;
+  const marcar = (x: Necesidad, si: boolean) => setNecesidades((n) => (si ? [...n.filter((y) => y !== x), x] : n.filter((y) => y !== x)));
   const [origen, setOrigen] = useState("37012");
   const [destino, setDestino] = useState("18000");
   const trenes = opciones.trenes[`${origen}-${destino}`] ?? [];
@@ -78,8 +88,8 @@ function Alta({ opciones }: { opciones: OpcionesAlta }) {
   const nombre = (s: string) => [...opciones.estaciones, ...opciones.destinos].find((x) => x.stop_id === s)?.nombre ?? s;
 
   const guardar = () => {
-    if (!elegido || !acepto) return;
-    guardarAlta({ perfil, origen, destino, linea: elegido.linea, sale: elegido.sale, sale_de_casa: casa, consentimiento: true });
+    if (!elegido || !acepto || !perfil) return;
+    guardarAlta({ perfil, necesidades: NECESIDADES.filter((x) => necesidades.includes(x)), origen, destino, linea: elegido.linea, sale: elegido.sale, sale_de_casa: casa, consentimiento: true });
   };
 
   return (
@@ -93,14 +103,22 @@ function Alta({ opciones }: { opciones: OpcionesAlta }) {
       <form className="card" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 16 }} onSubmit={(ev) => { ev.preventDefault(); guardar(); }}>
         <fieldset className="campo">
           <legend>Qué necesitas</legend>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 6 }}>
-            {(["sin escalones", "evito escaleras"] as const).map((x) => (
+          <p id="alta-nec" className="muted" style={{ margin: "4px 0 0" }}>
+            Marca todo lo que necesites. Para avisarte, marca «sin escalones» o «evito escaleras».
+          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 6 }} aria-describedby="alta-nec">
+            {NECESIDADES.map((x) => (
               <label key={x} className="opcion">
-                <input type="radio" name="perfil" value={x} checked={perfil === x} onChange={() => setPerfil(x)} />
-                {x === "sin escalones" ? "Necesito acceso sin escalones" : "Evito escaleras"}
+                <input type="checkbox" name="necesidades" value={x} checked={necesidades.includes(x)} onChange={(ev) => marcar(x, ev.target.checked)} />
+                {ETIQUETA_NECESIDAD[x]}
               </label>
             ))}
           </div>
+          {!perfil && (
+            <p role="status" className="fuerte" style={{ margin: "6px 0 0" }}>
+              Marca «Necesito acceso sin escalones» o «Evito escaleras» para que podamos avisarte.
+            </p>
+          )}
         </fieldset>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           <div className="campo">
@@ -138,10 +156,10 @@ function Alta({ opciones }: { opciones: OpcionesAlta }) {
         <label className="opcion" style={{ alignItems: "flex-start", fontWeight: 400 }}>
           <input type="checkbox" checked={acepto} onChange={(ev) => setAcepto(ev.target.checked)} style={{ marginTop: 2 }} />
           <span>
-            Acepto que Vía Libre guarde <strong>«{perfil === "sin escalones" ? "Necesito acceso sin escalones" : "Evito escaleras"}»</strong>, este trayecto y la hora, solo para avisarme. Puedo borrarlo cuando quiera. En la demo se guarda solo en esta pestaña.
+            Solo guardamos lo que eliges, tu trayecto y la hora, y solo para avisarte. Puedes borrarlo cuando quieras. En la demo se guarda solo en esta pestaña.
           </span>
         </label>
-        <button className="btn btn-p" type="submit" disabled={!acepto || !elegido}>
+        <button className="btn btn-p" type="submit" disabled={!acepto || !elegido || !perfil}>
           Guardar mi trayecto
         </button>
       </form>
@@ -231,5 +249,5 @@ export function AppViajera({ pantalla, opciones }: { pantalla: "respuestas" | "c
     );
   }
 
-  return <Respuestas v={vista.viajera} pie={PIE_DEMO} siguiente="/camino" cabecera={cab} pieExtra={<Borrar />} />;
+  return <Respuestas v={vista.viajera} pie={PIE_DEMO} siguiente="/camino" cabecera={cab} pieExtra={<Borrar />} facilInicial={Boolean(alta?.necesidades?.includes("lectura fácil"))} />;
 }

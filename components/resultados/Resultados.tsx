@@ -104,6 +104,7 @@ export function Resultados({ e, a }: { e: Escenario; a: Analisis }) {
           )}
         </div>
 
+        <h2 style={{ margin: "8px 0 0", fontSize: 26 }}>Cercanías · toda España · noviembre de 2026</h2>
         <div className="kpis">
           {s ? (
             <>
@@ -124,15 +125,7 @@ export function Resultados({ e, a }: { e: Escenario; a: Analisis }) {
                 <p style={{ margin: 0, fontSize: 18 }}>de mediana para reparar un ascensor</p>
                 <Fuente texto={`duración real (resuelta − creada) de ${num(s.duracion_real.ascensor.n)} averías de ascensor, sin canceladas`} />
               </section>
-              <section className="card kpi fade">
-                <div className="kn">
-                  {num(Math.round(s.caso_marta.duracion_real_dias))} días
-                </div>
-                <p style={{ margin: 0, fontSize: 18 }}>
-                  parado el {s.caso_marta.ci} de Atocha ({diaMes(s.caso_marta.creado)} → {diaMes(s.caso_marta.resuelto)})
-                </p>
-                <Fuente texto={`incidencia ${s.caso_marta.numero}`} />
-              </section>
+
               <section className="card kpi fade">
                 <div className="kn">
                   {num(Math.round(s.duracion_negocio_cero.pct_0_segundos))} %
@@ -150,6 +143,37 @@ export function Resultados({ e, a }: { e: Escenario; a: Analisis }) {
           )}
         </div>
 
+        <h2 style={{ margin: "8px 0 0", fontSize: 26 }}>Piloto · Cercanías Madrid</h2>
+        {cp && (
+          <div className="kpis">
+            <section className="card kpi fade">
+              <div className="kn">{num(cp.sin_acceso)}</div>
+              <p style={{ margin: 0, fontSize: 18 }}>averías que dejaron un andén sin acceso sin escalones</p>
+              <Fuente texto="ascensor, plataforma y rampa; sin canceladas (prioridad.json)" />
+            </section>
+            <section className="card kpi fade">
+              <div className="kn">{num(cp.registradas_moderado)}</div>
+              <p style={{ margin: 0, fontSize: 18 }}>se registraron como moderadas</p>
+              <Fuente texto="prioridad registrada en el Excel de incidencias de Renfe" />
+            </section>
+            <section className="card kpi fade">
+              <div className="kn">{num(cp.criticas)}</div>
+              <p style={{ margin: 0, fontSize: 18 }}>serían críticas con la regla de Vía Libre</p>
+              <Fuente texto={`${num(cp.en_hora_punta)} en hora punta y ${num(cp.repetidas_7_dias)} repetidas en 7 días (prioridad.json)`} />
+            </section>
+            {s && (
+                <section className="card kpi fade">
+                  <div className="kn">
+                    {num(Math.round(s.caso_marta.duracion_real_dias))} días
+                  </div>
+                  <p style={{ margin: 0, fontSize: 18 }}>
+                    parado el {s.caso_marta.ci} de Atocha ({diaMes(s.caso_marta.creado)} → {diaMes(s.caso_marta.resuelto)})
+                  </p>
+                  <Fuente texto={`incidencia ${s.caso_marta.numero}`} />
+                </section>
+            )}
+          </div>
+        )}
         <section className="card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 12 }}>
           {cp ? (
             <>

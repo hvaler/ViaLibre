@@ -10,6 +10,9 @@ import type { EsquemaEstacion } from "@/lib/reglas/esquema";
 export const Hora = z.string().regex(/^\d{1,2}:\d{2}$/, "Hora en formato H:MM");
 
 /** Alta de la viajera: lo único que se guarda (en la demo, solo en esta pestaña). */
+export const NECESIDADES = ["sin escalones", "evito escaleras", "avisos por voz", "avisos visuales", "lectura fácil"] as const;
+export type Necesidad = (typeof NECESIDADES)[number];
+
 export const Alta = z.object({
   perfil: z.enum(["sin escalones", "evito escaleras"]),
   origen: z.string().regex(/^\d{4,6}$/),
@@ -17,6 +20,8 @@ export const Alta = z.object({
   linea: z.string().regex(/^C-\d{1,2}[a-z]?$/),
   sale: Hora,
   sale_de_casa: Hora,
+  /** Lo que marca en el alta. Los avisos usan el perfil (sin escalones o evito escaleras); el resto se guarda y se muestra. */
+  necesidades: z.array(z.enum(NECESIDADES)).max(5).optional(),
   consentimiento: z.literal(true, { error: "Hace falta tu consentimiento para guardar el trayecto." }),
 });
 export type Alta = z.infer<typeof Alta>;

@@ -8,7 +8,7 @@
 
 | Se guarda (con consentimiento) | No se guarda nunca |
 |---|---|
-| La necesidad: «Necesito acceso sin escalones» o «Evito escaleras» | La discapacidad o un diagnóstico |
+| Lo que elige en el alta: «Necesito acceso sin escalones», «Evito escaleras», «Avisos por voz», «Avisos visuales», «Lectura fácil» | La discapacidad o un diagnóstico |
 | El trayecto (origen y destino), el tren y la hora de salir de casa | Nombre, teléfono, correo o ubicación |
 | — | El audio de la llamada (en la demo no hay audio: es un texto) |
 
